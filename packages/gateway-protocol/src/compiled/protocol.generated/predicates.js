@@ -1534,6 +1534,7 @@ var External = [
     /(^action$|^channelId$|^accountId$|^requestId$)/u,
     /(^action$|^channelId$|^accountId$|^requestId$)/u,
     /(^action$|^channelId$|^accountId$)/u,
+    /(^action$|^channelId$|^accountId$)/u,
     /(^minProtocol$|^maxProtocol$|^client$|^caps$|^includeSessionMessageBodies$|^commands$|^computerUse$|^workerRuns$|^permissions$|^pathEnv$|^role$|^scopes$|^modelCatalog$|^device$|^auth$|^locale$|^userAgent$)/u,
     /(^id$|^displayName$|^version$|^buildId$|^platform$|^deviceFamily$|^modelIdentifier$|^timeZone$|^mode$|^instanceId$)/u,
     /(^bundleHash$|^openclawVersion$|^protocolFeatures$|^bundlePrewarm$)/u,
@@ -17858,18 +17859,18 @@ var External = [
     check_2695(value) ||
     check_2696(value) ||
     check_2698(value) ||
-    check_2699(value),
+    check_2699(value) ||
+    check_2701(value),
   check_2694 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "action" in value &&
-    "channelId" in value &&
     Object.getOwnPropertyNames(value).every(
       (unique_1777, unique_1778) => External[906].test(unique_1777) || check_2(value[unique_1777]),
     ) &&
     check_1078(value.action) &&
-    check_853(value.channelId),
+    (value.channelId === void 0 || !("channelId" in value) || check_332(value.channelId)),
   check_2695 = (value) =>
     typeof value == "object" &&
     value !== null &&
@@ -17930,8 +17931,22 @@ var External = [
     check_853(value.channelId) &&
     check_23(value.accountId),
   check_2700 = (value) => typeof value == "string" && value === "disconnect",
-  check_2701 = (value) => check_2702(value),
-  check_2702 = (value) =>
+  check_2701 = (value) =>
+    typeof value == "object" &&
+    value !== null &&
+    !Array.isArray(value) &&
+    "action" in value &&
+    "channelId" in value &&
+    "accountId" in value &&
+    Object.getOwnPropertyNames(value).every(
+      (unique_1787, unique_1788) => External[911].test(unique_1787) || check_2(value[unique_1787]),
+    ) &&
+    check_2702(value.action) &&
+    check_853(value.channelId) &&
+    check_23(value.accountId),
+  check_2702 = (value) => typeof value == "string" && value === "code",
+  check_2703 = (value) => check_2704(value),
+  check_2704 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -17939,30 +17954,30 @@ var External = [
     "maxProtocol" in value &&
     "client" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1787, unique_1788) => External[911].test(unique_1787) || check_2(value[unique_1787]),
+      (unique_1789, unique_1790) => External[912].test(unique_1789) || check_2(value[unique_1789]),
     ) &&
     check_627(value.minProtocol) &&
     check_627(value.maxProtocol) &&
-    check_2703(value.client) &&
-    (value.caps === void 0 || !("caps" in value) || check_2706(value.caps)) &&
+    check_2705(value.client) &&
+    (value.caps === void 0 || !("caps" in value) || check_2708(value.caps)) &&
     (value.includeSessionMessageBodies === void 0 ||
       !("includeSessionMessageBodies" in value) ||
       check_64(value.includeSessionMessageBodies)) &&
     (value.commands === void 0 || !("commands" in value) || check_1217(value.commands)) &&
     (value.computerUse === void 0 || !("computerUse" in value) || check_326(value.computerUse)) &&
-    (value.workerRuns === void 0 || !("workerRuns" in value) || check_2707(value.workerRuns)) &&
+    (value.workerRuns === void 0 || !("workerRuns" in value) || check_2709(value.workerRuns)) &&
     (value.permissions === void 0 || !("permissions" in value) || check_903(value.permissions)) &&
     (value.pathEnv === void 0 || !("pathEnv" in value) || check_277(value.pathEnv)) &&
     (value.role === void 0 || !("role" in value) || check_65(value.role)) &&
     (value.scopes === void 0 || !("scopes" in value) || check_1217(value.scopes)) &&
     (value.modelCatalog === void 0 ||
       !("modelCatalog" in value) ||
-      check_2709(value.modelCatalog)) &&
-    (value.device === void 0 || !("device" in value) || check_2712(value.device)) &&
-    (value.auth === void 0 || !("auth" in value) || check_2713(value.auth)) &&
+      check_2711(value.modelCatalog)) &&
+    (value.device === void 0 || !("device" in value) || check_2714(value.device)) &&
+    (value.auth === void 0 || !("auth" in value) || check_2715(value.auth)) &&
     (value.locale === void 0 || !("locale" in value) || check_277(value.locale)) &&
     (value.userAgent === void 0 || !("userAgent" in value) || check_277(value.userAgent)),
-  check_2703 = (value) =>
+  check_2705 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -17971,9 +17986,9 @@ var External = [
     "platform" in value &&
     "mode" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1789, unique_1790) => External[912].test(unique_1789) || check_2(value[unique_1789]),
+      (unique_1791, unique_1792) => External[913].test(unique_1791) || check_2(value[unique_1791]),
     ) &&
-    check_2704(value.id) &&
+    check_2706(value.id) &&
     (value.displayName === void 0 || !("displayName" in value) || check_65(value.displayName)) &&
     check_6(value.version) &&
     (value.buildId === void 0 || !("buildId" in value) || check_2002(value.buildId)) &&
@@ -17983,9 +17998,9 @@ var External = [
       !("modelIdentifier" in value) ||
       check_65(value.modelIdentifier)) &&
     (value.timeZone === void 0 || !("timeZone" in value) || check_332(value.timeZone)) &&
-    check_2705(value.mode) &&
+    check_2707(value.mode) &&
     (value.instanceId === void 0 || !("instanceId" in value) || check_65(value.instanceId)),
-  check_2704 = (value) =>
+  check_2706 = (value) =>
     value === "webchat-ui" ||
     value === "openclaw-control-ui" ||
     value === "openclaw-browser-copilot" ||
@@ -18003,7 +18018,7 @@ var External = [
     value === "test" ||
     value === "fingerprint" ||
     value === "openclaw-probe",
-  check_2705 = (value) =>
+  check_2707 = (value) =>
     value === "webchat" ||
     value === "cli" ||
     value === "ui" ||
@@ -18012,9 +18027,9 @@ var External = [
     value === "worker" ||
     value === "probe" ||
     value === "test",
-  check_2706 = (value) =>
-    Array.isArray(value) && value.every((unique_1791, index) => check_6(unique_1791)),
-  check_2707 = (value) =>
+  check_2708 = (value) =>
+    Array.isArray(value) && value.every((unique_1793, index) => check_6(unique_1793)),
+  check_2709 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -18022,41 +18037,41 @@ var External = [
     "openclawVersion" in value &&
     "protocolFeatures" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1792, unique_1793) => External[913].test(unique_1792) || check_2(value[unique_1792]),
+      (unique_1794, unique_1795) => External[914].test(unique_1794) || check_2(value[unique_1794]),
     ) &&
     check_185(value.bundleHash) &&
     check_23(value.openclawVersion) &&
-    check_2708(value.protocolFeatures) &&
+    check_2710(value.protocolFeatures) &&
     (value.bundlePrewarm === void 0 ||
       !("bundlePrewarm" in value) ||
       check_193(value.bundlePrewarm)),
-  check_2708 = (value) =>
+  check_2710 = (value) =>
     Array.isArray(value) &&
-    value.every((unique_1794, index) => check_23(unique_1794)) &&
+    value.every((unique_1796, index) => check_23(unique_1796)) &&
     value.length <= 64 &&
     new Set(value.map(Hash)).size === value.length,
-  check_2709 = (value) => check_2710(value) || check_2711(value),
-  check_2710 = (value) =>
+  check_2711 = (value) => check_2712(value) || check_2713(value),
+  check_2712 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1795, unique_1796) => External[914].test(unique_1795) || check_2(value[unique_1795]),
+      (unique_1797, unique_1798) => External[915].test(unique_1797) || check_2(value[unique_1797]),
     ) &&
     (value.agentId === void 0 || !("agentId" in value) || check_65(value.agentId)) &&
     (value.sessionKey === void 0 || !("sessionKey" in value) || check_65(value.sessionKey)),
-  check_2711 = (value) =>
+  check_2713 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "shortId" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1797, unique_1798) => External[915].test(unique_1797) || check_2(value[unique_1797]),
+      (unique_1799, unique_1800) => External[916].test(unique_1799) || check_2(value[unique_1799]),
     ) &&
     (value.agentId === void 0 || !("agentId" in value) || check_65(value.agentId)) &&
     check_6(value.shortId) &&
     (value.slugHint === void 0 || !("slugHint" in value) || check_65(value.slugHint)),
-  check_2712 = (value) =>
+  check_2714 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -18066,19 +18081,19 @@ var External = [
     "signedAt" in value &&
     "nonce" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1799, unique_1800) => External[916].test(unique_1799) || check_2(value[unique_1799]),
+      (unique_1801, unique_1802) => External[917].test(unique_1801) || check_2(value[unique_1801]),
     ) &&
     check_6(value.id) &&
     check_6(value.publicKey) &&
     check_6(value.signature) &&
     check_8(value.signedAt) &&
     check_6(value.nonce),
-  check_2713 = (value) =>
+  check_2715 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1801, unique_1802) => External[917].test(unique_1801) || check_2(value[unique_1801]),
+      (unique_1803, unique_1804) => External[918].test(unique_1803) || check_2(value[unique_1803]),
     ) &&
     (value.token === void 0 || !("token" in value) || check_277(value.token)) &&
     (value.bootstrapToken === void 0 ||
@@ -18092,8 +18107,8 @@ var External = [
     (value.agentRuntimeIdentityToken === void 0 ||
       !("agentRuntimeIdentityToken" in value) ||
       check_277(value.agentRuntimeIdentityToken)),
-  check_2714 = (value) => check_2715(value),
-  check_2715 = (value) =>
+  check_2716 = (value) => check_2717(value),
+  check_2717 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -18101,16 +18116,16 @@ var External = [
     "openclawVersion" in value &&
     "protocolFeatures" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1803, unique_1804) => External[918].test(unique_1803) || check_2(value[unique_1803]),
+      (unique_1805, unique_1806) => External[919].test(unique_1805) || check_2(value[unique_1805]),
     ) &&
     check_185(value.bundleHash) &&
     check_23(value.openclawVersion) &&
-    check_2708(value.protocolFeatures) &&
+    check_2710(value.protocolFeatures) &&
     (value.bundlePrewarm === void 0 ||
       !("bundlePrewarm" in value) ||
       check_193(value.bundlePrewarm)),
-  check_2716 = (value) => check_2717(value),
-  check_2717 = (value) =>
+  check_2718 = (value) => check_2719(value),
+  check_2719 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -18119,15 +18134,15 @@ var External = [
     "method" in value &&
     "params" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1805, unique_1806) => External[919].test(unique_1805) || check_2(value[unique_1805]),
+      (unique_1807, unique_1808) => External[920].test(unique_1807) || check_2(value[unique_1807]),
     ) &&
-    check_2718(value.type) &&
+    check_2720(value.type) &&
     check_23(value.id) &&
-    check_2719(value.method) &&
-    check_2720(value.params),
-  check_2718 = (value) => typeof value == "string" && value === "req",
-  check_2719 = (value) => typeof value == "string" && value === "connect",
-  check_2720 = (value) =>
+    check_2721(value.method) &&
+    check_2722(value.params),
+  check_2720 = (value) => typeof value == "string" && value === "req",
+  check_2721 = (value) => typeof value == "string" && value === "connect",
+  check_2722 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -18137,14 +18152,14 @@ var External = [
     "role" in value &&
     "admission" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1807, unique_1808) => External[920].test(unique_1807) || check_2(value[unique_1807]),
+      (unique_1809, unique_1810) => External[921].test(unique_1809) || check_2(value[unique_1809]),
     ) &&
     check_627(value.minProtocol) &&
     check_627(value.maxProtocol) &&
-    check_2721(value.client) &&
+    check_2723(value.client) &&
     check_148(value.role) &&
-    check_2723(value.admission),
-  check_2721 = (value) =>
+    check_2725(value.admission),
+  check_2723 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -18153,39 +18168,14 @@ var External = [
     "platform" in value &&
     "mode" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1809, unique_1810) => External[921].test(unique_1809) || check_2(value[unique_1809]),
+      (unique_1811, unique_1812) => External[922].test(unique_1811) || check_2(value[unique_1811]),
     ) &&
-    check_2722(value.id) &&
+    check_2724(value.id) &&
     check_23(value.version) &&
     check_23(value.platform) &&
     check_148(value.mode),
-  check_2722 = (value) => typeof value == "string" && value === "openclaw-worker",
-  check_2723 = (value) => check_2724(value) || check_2726(value),
-  check_2724 = (value) =>
-    typeof value == "object" &&
-    value !== null &&
-    !Array.isArray(value) &&
-    "environmentId" in value &&
-    "credential" in value &&
-    "ownerEpoch" in value &&
-    "rpcSetVersion" in value &&
-    "handshake" in value &&
-    "sessionId" in value &&
-    "runId" in value &&
-    Object.getOwnPropertyNames(value).every(
-      (unique_1811, unique_1812) => External[922].test(unique_1811) || check_2(value[unique_1811]),
-    ) &&
-    check_292(value.environmentId) &&
-    check_2725(value.credential) &&
-    check_349(value.ownerEpoch) &&
-    check_315(value.rpcSetVersion) &&
-    check_2715(value.handshake) &&
-    check_14(value.sessionId) &&
-    check_14(value.runId),
-  check_2725 = (value) =>
-    typeof value == "string" &&
-    (value.length >= 32 || (value.length >= 16 && CodePointCount(value) >= 16)) &&
-    (value.length <= 256 || (value.length <= 512 && CodePointCount(value) <= 256)),
+  check_2724 = (value) => typeof value == "string" && value === "openclaw-worker",
+  check_2725 = (value) => check_2726(value) || check_2728(value),
   check_2726 = (value) =>
     typeof value == "object" &&
     value !== null &&
@@ -18201,56 +18191,81 @@ var External = [
       (unique_1813, unique_1814) => External[923].test(unique_1813) || check_2(value[unique_1813]),
     ) &&
     check_292(value.environmentId) &&
-    check_2725(value.credential) &&
+    check_2727(value.credential) &&
     check_349(value.ownerEpoch) &&
     check_315(value.rpcSetVersion) &&
-    check_2715(value.handshake) &&
+    check_2717(value.handshake) &&
+    check_14(value.sessionId) &&
+    check_14(value.runId),
+  check_2727 = (value) =>
+    typeof value == "string" &&
+    (value.length >= 32 || (value.length >= 16 && CodePointCount(value) >= 16)) &&
+    (value.length <= 256 || (value.length <= 512 && CodePointCount(value) <= 256)),
+  check_2728 = (value) =>
+    typeof value == "object" &&
+    value !== null &&
+    !Array.isArray(value) &&
+    "environmentId" in value &&
+    "credential" in value &&
+    "ownerEpoch" in value &&
+    "rpcSetVersion" in value &&
+    "handshake" in value &&
+    "sessionId" in value &&
+    "runId" in value &&
+    Object.getOwnPropertyNames(value).every(
+      (unique_1815, unique_1816) => External[924].test(unique_1815) || check_2(value[unique_1815]),
+    ) &&
+    check_292(value.environmentId) &&
+    check_2727(value.credential) &&
+    check_349(value.ownerEpoch) &&
+    check_315(value.rpcSetVersion) &&
+    check_2717(value.handshake) &&
     check_292(value.sessionId) &&
     check_292(value.runId),
-  check_2727 = (value) => check_2728(value),
-  check_2728 = (value) =>
+  check_2729 = (value) => check_2730(value),
+  check_2730 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "sentAtMs" in value &&
     "status" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1815, unique_1816) => External[924].test(unique_1815) || check_2(value[unique_1815]),
+      (unique_1817, unique_1818) => External[925].test(unique_1817) || check_2(value[unique_1817]),
     ) &&
     check_8(value.sentAtMs) &&
-    check_2729(value.status) &&
+    check_2731(value.status) &&
     (value.githubGeneration === void 0 ||
       !("githubGeneration" in value) ||
       check_1962(value.githubGeneration)),
-  check_2729 = (value) => check_986(value) || check_2730(value) || check_2048(value),
-  check_2730 = (value) => typeof value == "string" && value === "busy",
-  check_2731 = (value) => check_2732(value),
-  check_2732 = (value) =>
+  check_2731 = (value) => check_986(value) || check_2732(value) || check_2048(value),
+  check_2732 = (value) => typeof value == "string" && value === "busy",
+  check_2733 = (value) => check_2734(value),
+  check_2734 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "task" in value &&
     "toolCallId" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1817, unique_1818) => External[925].test(unique_1817) || check_2(value[unique_1817]),
+      (unique_1819, unique_1820) => External[926].test(unique_1819) || check_2(value[unique_1819]),
     ) &&
-    check_2733(value.task) &&
+    check_2735(value.task) &&
     (value.label === void 0 || !("label" in value) || check_104(value.label)) &&
     (value.agentId === void 0 || !("agentId" in value) || check_328(value.agentId)) &&
     (value.model === void 0 || !("model" in value) || check_104(value.model)) &&
     (value.runTimeoutSeconds === void 0 ||
       !("runTimeoutSeconds" in value) ||
-      check_2734(value.runTimeoutSeconds)) &&
+      check_2736(value.runTimeoutSeconds)) &&
     check_40(value.toolCallId),
-  check_2733 = (value) =>
+  check_2735 = (value) =>
     typeof value == "string" &&
     (value.length >= 2 || (value.length >= 1 && CodePointCount(value) >= 1)) &&
     (value.length <= 8192 || (value.length <= 16384 && CodePointCount(value) <= 8192)),
-  check_2734 = (value) =>
+  check_2736 = (value) =>
     Number.isInteger(value) &&
     (!(Number.isFinite(value) || typeof value == "bigint") || (value >= 0 && value <= 86400)),
-  check_2735 = (value) => check_2736(value),
-  check_2736 = (value) =>
+  check_2737 = (value) => check_2738(value),
+  check_2738 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -18258,44 +18273,44 @@ var External = [
     "message" in value &&
     "toolCallId" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1819, unique_1820) => External[926].test(unique_1819) || check_2(value[unique_1819]),
+      (unique_1821, unique_1822) => External[927].test(unique_1821) || check_2(value[unique_1821]),
     ) &&
     check_1074(value.sessionKey) &&
-    check_2733(value.message) &&
+    check_2735(value.message) &&
     (value.timeoutSeconds === void 0 ||
       !("timeoutSeconds" in value) ||
-      check_2734(value.timeoutSeconds)) &&
+      check_2736(value.timeoutSeconds)) &&
     check_40(value.toolCallId),
-  check_2737 = (value) => check_2738(value),
-  check_2738 = (value) =>
+  check_2739 = (value) => check_2740(value),
+  check_2740 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "toolCallId" in value &&
     "action" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1821, unique_1822) => External[927].test(unique_1821) || check_2(value[unique_1821]),
+      (unique_1823, unique_1824) => External[928].test(unique_1823) || check_2(value[unique_1823]),
     ) &&
     check_40(value.toolCallId) &&
-    check_2739(value.action) &&
+    check_2741(value.action) &&
     (value.port === void 0 || !("port" in value) || check_1216(value.port)) &&
     (value.title === void 0 || !("title" in value) || check_104(value.title)) &&
     (value.description === void 0 || !("description" in value) || check_874(value.description)) &&
-    (value.path === void 0 || !("path" in value) || check_2740(value.path)) &&
+    (value.path === void 0 || !("path" in value) || check_2742(value.path)) &&
     (value.id === void 0 || !("id" in value) || check_104(value.id)),
-  check_2739 = (value) => check_2561(value) || check_212(value) || check_2594(value),
-  check_2740 = (value) =>
+  check_2741 = (value) => check_2561(value) || check_212(value) || check_2594(value),
+  check_2742 = (value) =>
     typeof value == "string" &&
     (value.length <= 1024 || (value.length <= 2048 && CodePointCount(value) <= 1024)) &&
-    External[928].test(value),
-  check_2741 = (value) => check_2742(value),
-  check_2742 = (value) =>
+    External[929].test(value),
+  check_2743 = (value) => check_2744(value),
+  check_2744 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "toolCallId" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1823, unique_1824) => External[929].test(unique_1823) || check_2(value[unique_1823]),
+      (unique_1825, unique_1826) => External[930].test(unique_1825) || check_2(value[unique_1825]),
     ) &&
     check_40(value.toolCallId) &&
     (value.action === void 0 || !("action" in value) || check_211(value.action)) &&
@@ -18303,33 +18318,33 @@ var External = [
     (value.deviceId === void 0 || !("deviceId" in value) || check_214(value.deviceId)) &&
     (value.include === void 0 || !("include" in value) || check_215(value.include)) &&
     (value.limit === void 0 || !("limit" in value) || check_220(value.limit)),
-  check_2743 = (value) => check_2744(value),
-  check_2744 = (value) =>
+  check_2745 = (value) => check_2746(value),
+  check_2746 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "command" in value &&
     "paramsJson" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1825, unique_1826) => External[930].test(unique_1825) || check_2(value[unique_1825]),
+      (unique_1827, unique_1828) => External[931].test(unique_1827) || check_2(value[unique_1827]),
     ) &&
-    check_2745(value.command) &&
-    check_2746(value.paramsJson) &&
-    (value.timeoutMs === void 0 || !("timeoutMs" in value) || check_2747(value.timeoutMs)) &&
+    check_2747(value.command) &&
+    check_2748(value.paramsJson) &&
+    (value.timeoutMs === void 0 || !("timeoutMs" in value) || check_2749(value.timeoutMs)) &&
     (value.idempotencyKey === void 0 ||
       !("idempotencyKey" in value) ||
       check_328(value.idempotencyKey)),
-  check_2745 = (value) =>
+  check_2747 = (value) =>
     typeof value == "string" && (value === "screen.snapshot" || value === "computer.act"),
-  check_2746 = (value) =>
+  check_2748 = (value) =>
     typeof value == "string" &&
     (value.length >= 4 || (value.length >= 2 && CodePointCount(value) >= 2)) &&
     (value.length <= 65536 || (value.length <= 131072 && CodePointCount(value) <= 65536)),
-  check_2747 = (value) =>
+  check_2749 = (value) =>
     Number.isInteger(value) &&
     (!(Number.isFinite(value) || typeof value == "bigint") || (value >= 1 && value <= 12e4)),
-  check_2748 = (value) => check_2749(value),
-  check_2749 = (value) =>
+  check_2750 = (value) => check_2751(value),
+  check_2751 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -18338,21 +18353,21 @@ var External = [
     "baseLeafId" in value &&
     "messages" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1827, unique_1828) => External[931].test(unique_1827) || check_2(value[unique_1827]),
+      (unique_1829, unique_1830) => External[932].test(unique_1829) || check_2(value[unique_1829]),
     ) &&
     check_349(value.runEpoch) &&
     check_315(value.seq) &&
-    check_2750(value.baseLeafId) &&
-    check_2751(value.messages),
-  check_2750 = (value) => check_292(value) || check_14(value),
-  check_2751 = (value) =>
+    check_2752(value.baseLeafId) &&
+    check_2753(value.messages),
+  check_2752 = (value) => check_292(value) || check_14(value),
+  check_2753 = (value) =>
     Array.isArray(value) &&
-    value.every((unique_1829, index) => check_2752(unique_1829)) &&
+    value.every((unique_1831, index) => check_2754(unique_1831)) &&
     value.length >= 1 &&
     value.length <= 64,
-  check_2752 = (value) =>
-    check_2753(value) || check_2760(value) || check_2778(value) || check_2803(value),
-  check_2753 = (value) =>
+  check_2754 = (value) =>
+    check_2755(value) || check_2762(value) || check_2780(value) || check_2805(value),
+  check_2755 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -18360,35 +18375,35 @@ var External = [
     "content" in value &&
     "timestamp" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1830, unique_1831) => External[932].test(unique_1830) || check_2(value[unique_1830]),
+      (unique_1832, unique_1833) => External[933].test(unique_1832) || check_2(value[unique_1832]),
     ) &&
     check_76(value.role) &&
-    check_2754(value.content) &&
+    check_2756(value.content) &&
     check_8(value.timestamp) &&
     (value.operatorMessage === void 0 ||
       !("operatorMessage" in value) ||
-      check_2759(value.operatorMessage)),
-  check_2754 = (value) =>
+      check_2761(value.operatorMessage)),
+  check_2756 = (value) =>
     Array.isArray(value) &&
-    value.every((unique_1832, index) => check_2755(unique_1832)) &&
+    value.every((unique_1834, index) => check_2757(unique_1834)) &&
     value.length >= 1 &&
     value.length <= 128,
-  check_2755 = (value) => check_2756(value) || check_2757(value),
-  check_2756 = (value) =>
+  check_2757 = (value) => check_2758(value) || check_2759(value),
+  check_2758 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "type" in value &&
     "text" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1833, unique_1834) => External[933].test(unique_1833) || check_2(value[unique_1833]),
+      (unique_1835, unique_1836) => External[934].test(unique_1835) || check_2(value[unique_1835]),
     ) &&
     check_320(value.type) &&
     check_321(value.text) &&
     (value.textSignature === void 0 ||
       !("textSignature" in value) ||
       check_1711(value.textSignature)),
-  check_2757 = (value) =>
+  check_2759 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -18396,26 +18411,26 @@ var External = [
     "data" in value &&
     "mimeType" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1835, unique_1836) => External[934].test(unique_1835) || check_2(value[unique_1835]),
+      (unique_1837, unique_1838) => External[935].test(unique_1837) || check_2(value[unique_1837]),
     ) &&
     check_324(value.type) &&
-    check_2758(value.data) &&
+    check_2760(value.data) &&
     check_40(value.mimeType),
-  check_2758 = (value) =>
+  check_2760 = (value) =>
     typeof value == "string" &&
     (value.length >= 2 || (value.length >= 1 && CodePointCount(value) >= 1)) &&
     (value.length <= 26214400 || (value.length <= 52428800 && CodePointCount(value) <= 26214400)),
-  check_2759 = (value) =>
+  check_2761 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "turnScoped" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1837, unique_1838) => External[935].test(unique_1837) || check_2(value[unique_1837]),
+      (unique_1839, unique_1840) => External[936].test(unique_1839) || check_2(value[unique_1839]),
     ) &&
     check_99(value.turnScoped),
-  check_2760 = (value) => check_2761(value) || check_2771(value),
-  check_2761 = (value) =>
+  check_2762 = (value) => check_2763(value) || check_2773(value),
+  check_2763 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -18426,50 +18441,50 @@ var External = [
     "customType" in value &&
     "details" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1839, unique_1840) => External[936].test(unique_1839) || check_2(value[unique_1839]),
+      (unique_1841, unique_1842) => External[937].test(unique_1841) || check_2(value[unique_1841]),
     ) &&
     check_731(value.role) &&
-    check_2762(value.content) &&
+    check_2764(value.content) &&
     check_404(value.display) &&
     check_8(value.timestamp) &&
-    check_2763(value.customType) &&
-    check_2764(value.details),
-  check_2762 = (value) => check_13(value) || check_2754(value),
-  check_2763 = (value) => typeof value == "string" && value === "openclaw.runtime-context",
-  check_2764 = (value) =>
+    check_2765(value.customType) &&
+    check_2766(value.details),
+  check_2764 = (value) => check_13(value) || check_2756(value),
+  check_2765 = (value) => typeof value == "string" && value === "openclaw.runtime-context",
+  check_2766 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
-    (value.source === void 0 || !("source" in value) || check_2765(value.source)) &&
+    (value.source === void 0 || !("source" in value) || check_2767(value.source)) &&
     (value.runtimeContextCarrier === void 0 ||
       !("runtimeContextCarrier" in value) ||
       check_331(value.runtimeContextCarrier)) &&
-    (value.fragments === void 0 || !("fragments" in value) || check_2766(value.fragments)) &&
-    (check_2769(value) || check_2770(value)),
-  check_2765 = (value) => typeof value == "string" && value === "openclaw-runtime-context",
-  check_2766 = (value) =>
-    Array.isArray(value) && value.every((unique_1841, index) => check_2767(unique_1841)),
-  check_2767 = (value) =>
+    (value.fragments === void 0 || !("fragments" in value) || check_2768(value.fragments)) &&
+    (check_2771(value) || check_2772(value)),
+  check_2767 = (value) => typeof value == "string" && value === "openclaw-runtime-context",
+  check_2768 = (value) =>
+    Array.isArray(value) && value.every((unique_1843, index) => check_2769(unique_1843)),
+  check_2769 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "kind" in value &&
     "text" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1842, unique_1843) => External[937].test(unique_1842) || check_2(value[unique_1842]),
+      (unique_1844, unique_1845) => External[938].test(unique_1844) || check_2(value[unique_1844]),
     ) &&
-    check_2768(value.kind) &&
+    check_2770(value.kind) &&
     check_13(value.text),
-  check_2768 = (value) =>
+  check_2770 = (value) =>
     value === "runtime-instruction" ||
     value === "conversation-data" ||
     value === "heartbeat-outcome",
-  check_2769 = (value) =>
+  check_2771 = (value) =>
     !(typeof value == "object" && value !== null && !Array.isArray(value)) || "source" in value,
-  check_2770 = (value) =>
+  check_2772 = (value) =>
     !(typeof value == "object" && value !== null && !Array.isArray(value)) ||
     "runtimeContextCarrier" in value,
-  check_2771 = (value) =>
+  check_2773 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -18480,44 +18495,44 @@ var External = [
     "customType" in value &&
     "details" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1844, unique_1845) => External[938].test(unique_1844) || check_2(value[unique_1844]),
+      (unique_1846, unique_1847) => External[939].test(unique_1846) || check_2(value[unique_1846]),
     ) &&
     check_731(value.role) &&
-    check_2762(value.content) &&
+    check_2764(value.content) &&
     check_404(value.display) &&
     check_8(value.timestamp) &&
-    check_2772(value.customType) &&
-    check_2773(value.details),
-  check_2772 = (value) => typeof value == "string" && value === "openclaw.system-update",
-  check_2773 = (value) =>
+    check_2774(value.customType) &&
+    check_2775(value.details),
+  check_2774 = (value) => typeof value == "string" && value === "openclaw.system-update",
+  check_2775 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "kind" in value &&
     "turnScoped" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1846, unique_1847) => External[939].test(unique_1846) || check_2(value[unique_1846]),
+      (unique_1848, unique_1849) => External[940].test(unique_1848) || check_2(value[unique_1848]),
     ) &&
-    check_2774(value.kind) &&
+    check_2776(value.kind) &&
     check_99(value.turnScoped) &&
-    (value.replay === void 0 || !("replay" in value) || check_2775(value.replay)) &&
-    (value.dataRanges === void 0 || !("dataRanges" in value) || check_2776(value.dataRanges)),
-  check_2774 = (value) => value === "prompt-update" || value === "runtime-context",
-  check_2775 = (value) => typeof value == "string" && value === "append",
-  check_2776 = (value) =>
-    Array.isArray(value) && value.every((unique_1848, index) => check_2777(unique_1848)),
-  check_2777 = (value) =>
+    (value.replay === void 0 || !("replay" in value) || check_2777(value.replay)) &&
+    (value.dataRanges === void 0 || !("dataRanges" in value) || check_2778(value.dataRanges)),
+  check_2776 = (value) => value === "prompt-update" || value === "runtime-context",
+  check_2777 = (value) => typeof value == "string" && value === "append",
+  check_2778 = (value) =>
+    Array.isArray(value) && value.every((unique_1850, index) => check_2779(unique_1850)),
+  check_2779 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "start" in value &&
     "end" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1849, unique_1850) => External[940].test(unique_1849) || check_2(value[unique_1849]),
+      (unique_1851, unique_1852) => External[941].test(unique_1851) || check_2(value[unique_1851]),
     ) &&
     check_8(value.start) &&
     check_627(value.end),
-  check_2778 = (value) =>
+  check_2780 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -18530,24 +18545,24 @@ var External = [
     "timestamp" in value &&
     "stopReason" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1851, unique_1852) => External[941].test(unique_1851) || check_2(value[unique_1851]),
+      (unique_1853, unique_1854) => External[942].test(unique_1853) || check_2(value[unique_1853]),
     ) &&
     check_1071(value.role) &&
-    check_2779(value.content) &&
+    check_2781(value.content) &&
     check_292(value.api) &&
     check_292(value.provider) &&
     check_292(value.model) &&
     (value.responseModel === void 0 ||
       !("responseModel" in value) ||
       check_328(value.responseModel)) &&
-    (value.responseId === void 0 || !("responseId" in value) || check_2786(value.responseId)) &&
+    (value.responseId === void 0 || !("responseId" in value) || check_2788(value.responseId)) &&
     (value.providerReplay === void 0 ||
       !("providerReplay" in value) ||
-      check_2787(value.providerReplay)) &&
-    check_2789(value.usage) &&
+      check_2789(value.providerReplay)) &&
+    check_2791(value.usage) &&
     check_8(value.timestamp) &&
-    (value.diagnostics === void 0 || !("diagnostics" in value) || check_2797(value.diagnostics)) &&
-    check_2801(value.stopReason) &&
+    (value.diagnostics === void 0 || !("diagnostics" in value) || check_2799(value.diagnostics)) &&
+    check_2803(value.stopReason) &&
     (value.errorMessage === void 0 ||
       !("errorMessage" in value) ||
       check_322(value.errorMessage)) &&
@@ -18556,30 +18571,30 @@ var External = [
     (value.errorBody === void 0 || !("errorBody" in value) || check_322(value.errorBody)) &&
     (value.retryAfterMs === void 0 ||
       !("retryAfterMs" in value) ||
-      check_2802(value.retryAfterMs)) &&
+      check_2804(value.retryAfterMs)) &&
     (value.itemId === void 0 || !("itemId" in value) || check_328(value.itemId)),
-  check_2779 = (value) =>
-    Array.isArray(value) &&
-    value.every((unique_1853, index) => check_2780(unique_1853)) &&
-    value.length <= 128,
-  check_2780 = (value) => check_2756(value) || check_2781(value) || check_2783(value),
   check_2781 = (value) =>
+    Array.isArray(value) &&
+    value.every((unique_1855, index) => check_2782(unique_1855)) &&
+    value.length <= 128,
+  check_2782 = (value) => check_2758(value) || check_2783(value) || check_2785(value),
+  check_2783 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "type" in value &&
     "thinking" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1854, unique_1855) => External[942].test(unique_1854) || check_2(value[unique_1854]),
+      (unique_1856, unique_1857) => External[943].test(unique_1856) || check_2(value[unique_1856]),
     ) &&
-    check_2782(value.type) &&
+    check_2784(value.type) &&
     check_321(value.thinking) &&
     (value.thinkingSignature === void 0 ||
       !("thinkingSignature" in value) ||
       check_1711(value.thinkingSignature)) &&
     (value.redacted === void 0 || !("redacted" in value) || check_64(value.redacted)),
-  check_2782 = (value) => typeof value == "string" && value === "thinking",
-  check_2783 = (value) =>
+  check_2784 = (value) => typeof value == "string" && value === "thinking",
+  check_2785 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -18588,9 +18603,9 @@ var External = [
     "name" in value &&
     "arguments" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1856, unique_1857) => External[943].test(unique_1856) || check_2(value[unique_1856]),
+      (unique_1858, unique_1859) => External[944].test(unique_1858) || check_2(value[unique_1858]),
     ) &&
-    check_2784(value.type) &&
+    check_2786(value.type) &&
     check_292(value.id) &&
     check_292(value.name) &&
     check_306(value.arguments) &&
@@ -18599,15 +18614,15 @@ var External = [
       check_1711(value.thoughtSignature)) &&
     (value.executionMode === void 0 ||
       !("executionMode" in value) ||
-      check_2785(value.executionMode)),
-  check_2784 = (value) => typeof value == "string" && value === "toolCall",
-  check_2785 = (value) => value === "sequential" || value === "parallel",
-  check_2786 = (value) =>
+      check_2787(value.executionMode)),
+  check_2786 = (value) => typeof value == "string" && value === "toolCall",
+  check_2787 = (value) => value === "sequential" || value === "parallel",
+  check_2788 = (value) =>
     typeof value == "string" &&
     (value.length >= 2 || (value.length >= 1 && CodePointCount(value) >= 1)) &&
     (value.length <= 65536 || (value.length <= 131072 && CodePointCount(value) <= 65536)) &&
-    External[944].test(value),
-  check_2787 = (value) =>
+    External[945].test(value),
+  check_2789 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -18618,7 +18633,7 @@ var External = [
     "api" in value &&
     "model" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1858, unique_1859) => External[945].test(unique_1858) || check_2(value[unique_1858]),
+      (unique_1860, unique_1861) => External[946].test(unique_1860) || check_2(value[unique_1860]),
     ) &&
     check_103(value.v) &&
     check_292(value.type) &&
@@ -18628,17 +18643,17 @@ var External = [
     check_292(value.provider) &&
     check_292(value.api) &&
     check_292(value.model) &&
-    (value.baseUrlHash === void 0 || !("baseUrlHash" in value) || check_2788(value.baseUrlHash)) &&
-    (value.sessionHash === void 0 || !("sessionHash" in value) || check_2788(value.sessionHash)) &&
+    (value.baseUrlHash === void 0 || !("baseUrlHash" in value) || check_2790(value.baseUrlHash)) &&
+    (value.sessionHash === void 0 || !("sessionHash" in value) || check_2790(value.sessionHash)) &&
     (value.authProfileHash === void 0 ||
       !("authProfileHash" in value) ||
-      check_2788(value.authProfileHash)),
-  check_2788 = (value) =>
+      check_2790(value.authProfileHash)),
+  check_2790 = (value) =>
     typeof value == "string" &&
     (value.length >= 4 || (value.length >= 2 && CodePointCount(value) >= 2)) &&
     (value.length <= 16 || (value.length <= 32 && CodePointCount(value) <= 16)) &&
-    External[946].test(value),
-  check_2789 = (value) =>
+    External[947].test(value),
+  check_2791 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -18648,30 +18663,30 @@ var External = [
     "cacheWrite" in value &&
     "totalTokens" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1860, unique_1861) => External[947].test(unique_1860) || check_2(value[unique_1860]),
+      (unique_1862, unique_1863) => External[948].test(unique_1862) || check_2(value[unique_1862]),
     ) &&
     check_1402(value.input) &&
     check_1402(value.output) &&
     check_1402(value.cacheRead) &&
     check_1402(value.cacheWrite) &&
-    (value.usageReport === void 0 || !("usageReport" in value) || check_2790(value.usageReport)) &&
+    (value.usageReport === void 0 || !("usageReport" in value) || check_2792(value.usageReport)) &&
     (value.contextUsage === void 0 ||
       !("contextUsage" in value) ||
-      check_2792(value.contextUsage)) &&
+      check_2794(value.contextUsage)) &&
     check_1402(value.totalTokens) &&
-    (value.cost === void 0 || !("cost" in value) || check_2795(value.cost)),
-  check_2790 = (value) =>
+    (value.cost === void 0 || !("cost" in value) || check_2797(value.cost)),
+  check_2792 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "state" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1862, unique_1863) => External[948].test(unique_1862) || check_2(value[unique_1862]),
+      (unique_1864, unique_1865) => External[949].test(unique_1864) || check_2(value[unique_1864]),
     ) &&
-    check_2791(value.state),
-  check_2791 = (value) => check_549(value) || check_550(value),
-  check_2792 = (value) => check_2793(value) || check_2794(value),
-  check_2793 = (value) =>
+    check_2793(value.state),
+  check_2793 = (value) => check_549(value) || check_550(value),
+  check_2794 = (value) => check_2795(value) || check_2796(value),
+  check_2795 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -18679,21 +18694,21 @@ var External = [
     "promptTokens" in value &&
     "totalTokens" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1864, unique_1865) => External[949].test(unique_1864) || check_2(value[unique_1864]),
+      (unique_1866, unique_1867) => External[950].test(unique_1866) || check_2(value[unique_1866]),
     ) &&
     check_549(value.state) &&
     check_1402(value.promptTokens) &&
     check_1402(value.totalTokens),
-  check_2794 = (value) =>
+  check_2796 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "state" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1866, unique_1867) => External[950].test(unique_1866) || check_2(value[unique_1866]),
+      (unique_1868, unique_1869) => External[951].test(unique_1868) || check_2(value[unique_1868]),
     ) &&
     check_550(value.state),
-  check_2795 = (value) =>
+  check_2797 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -18703,53 +18718,53 @@ var External = [
     "cacheWrite" in value &&
     "total" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1868, unique_1869) => External[951].test(unique_1868) || check_2(value[unique_1868]),
+      (unique_1870, unique_1871) => External[952].test(unique_1870) || check_2(value[unique_1870]),
     ) &&
     check_1402(value.input) &&
     check_1402(value.output) &&
     check_1402(value.cacheRead) &&
     check_1402(value.cacheWrite) &&
     check_1402(value.total) &&
-    (value.totalOrigin === void 0 || !("totalOrigin" in value) || check_2796(value.totalOrigin)),
-  check_2796 = (value) => typeof value == "string" && value === "provider-billed",
-  check_2797 = (value) =>
+    (value.totalOrigin === void 0 || !("totalOrigin" in value) || check_2798(value.totalOrigin)),
+  check_2798 = (value) => typeof value == "string" && value === "provider-billed",
+  check_2799 = (value) =>
     Array.isArray(value) &&
-    value.every((unique_1870, index) => check_2798(unique_1870)) &&
+    value.every((unique_1872, index) => check_2800(unique_1872)) &&
     value.length <= 128,
-  check_2798 = (value) =>
+  check_2800 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "type" in value &&
     "timestamp" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1871, unique_1872) => External[952].test(unique_1871) || check_2(value[unique_1871]),
+      (unique_1873, unique_1874) => External[953].test(unique_1873) || check_2(value[unique_1873]),
     ) &&
     check_292(value.type) &&
     check_8(value.timestamp) &&
-    (value.error === void 0 || !("error" in value) || check_2799(value.error)) &&
+    (value.error === void 0 || !("error" in value) || check_2801(value.error)) &&
     (value.details === void 0 || !("details" in value) || check_460(value.details)),
-  check_2799 = (value) =>
+  check_2801 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "message" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1873, unique_1874) => External[953].test(unique_1873) || check_2(value[unique_1873]),
+      (unique_1875, unique_1876) => External[954].test(unique_1875) || check_2(value[unique_1875]),
     ) &&
     (value.name === void 0 || !("name" in value) || check_196(value.name)) &&
     check_321(value.message) &&
     (value.stack === void 0 || !("stack" in value) || check_322(value.stack)) &&
-    (value.code === void 0 || !("code" in value) || check_2800(value.code)),
-  check_2800 = (value) => check_762(value) || check_388(value),
-  check_2801 = (value) =>
+    (value.code === void 0 || !("code" in value) || check_2802(value.code)),
+  check_2802 = (value) => check_762(value) || check_388(value),
+  check_2803 = (value) =>
     value === "stop" ||
     value === "length" ||
     value === "toolUse" ||
     value === "error" ||
     value === "aborted",
-  check_2802 = (value) => check_349(value) || check_14(value),
-  check_2803 = (value) =>
+  check_2804 = (value) => check_349(value) || check_14(value),
+  check_2805 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -18760,22 +18775,22 @@ var External = [
     "isError" in value &&
     "timestamp" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1875, unique_1876) => External[954].test(unique_1875) || check_2(value[unique_1875]),
+      (unique_1877, unique_1878) => External[955].test(unique_1877) || check_2(value[unique_1877]),
     ) &&
-    check_2804(value.role) &&
+    check_2806(value.role) &&
     check_292(value.toolCallId) &&
     check_292(value.toolName) &&
-    check_2805(value.content) &&
+    check_2807(value.content) &&
     (value.details === void 0 || !("details" in value) || check_326(value.details)) &&
     check_99(value.isError) &&
     check_8(value.timestamp),
-  check_2804 = (value) => typeof value == "string" && value === "toolResult",
-  check_2805 = (value) =>
-    Array.isArray(value) &&
-    value.every((unique_1877, index) => check_2755(unique_1877)) &&
-    value.length <= 128,
-  check_2806 = (value) => check_2807(value),
+  check_2806 = (value) => typeof value == "string" && value === "toolResult",
   check_2807 = (value) =>
+    Array.isArray(value) &&
+    value.every((unique_1879, index) => check_2757(unique_1879)) &&
+    value.length <= 128,
+  check_2808 = (value) => check_2809(value),
+  check_2809 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -18785,78 +18800,55 @@ var External = [
     "runId" in value &&
     "event" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1878, unique_1879) => External[955].test(unique_1878) || check_2(value[unique_1878]),
+      (unique_1880, unique_1881) => External[956].test(unique_1880) || check_2(value[unique_1880]),
     ) &&
     check_349(value.runEpoch) &&
     check_349(value.lastAckedSeq) &&
     check_315(value.seq) &&
     check_292(value.runId) &&
-    check_2808(value.event),
-  check_2808 = (value) =>
-    check_2809(value) ||
-    check_2814(value) ||
+    check_2810(value.event),
+  check_2810 = (value) =>
+    check_2811(value) ||
     check_2816(value) ||
-    check_2822(value) ||
-    check_2832(value),
-  check_2809 = (value) =>
+    check_2818(value) ||
+    check_2824(value) ||
+    check_2834(value),
+  check_2811 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "kind" in value &&
     "payload" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1880, unique_1881) => External[956].test(unique_1880) || check_2(value[unique_1880]),
+      (unique_1882, unique_1883) => External[957].test(unique_1882) || check_2(value[unique_1882]),
     ) &&
     check_1071(value.kind) &&
-    check_2810(value.payload),
-  check_2810 = (value) =>
+    check_2812(value.payload),
+  check_2812 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "text" in value &&
     "delta" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1882, unique_1883) => External[957].test(unique_1882) || check_2(value[unique_1882]),
+      (unique_1884, unique_1885) => External[958].test(unique_1884) || check_2(value[unique_1884]),
     ) &&
     check_321(value.text) &&
     check_321(value.delta) &&
     (value.replace === void 0 || !("replace" in value) || check_331(value.replace)) &&
-    (value.mediaUrls === void 0 || !("mediaUrls" in value) || check_2811(value.mediaUrls)) &&
-    (value.phase === void 0 || !("phase" in value) || check_2813(value.phase)) &&
+    (value.mediaUrls === void 0 || !("mediaUrls" in value) || check_2813(value.mediaUrls)) &&
+    (value.phase === void 0 || !("phase" in value) || check_2815(value.phase)) &&
     (value.itemId === void 0 || !("itemId" in value) || check_328(value.itemId)),
-  check_2811 = (value) =>
+  check_2813 = (value) =>
     Array.isArray(value) &&
-    value.every((unique_1884, index) => check_2812(unique_1884)) &&
+    value.every((unique_1886, index) => check_2814(unique_1886)) &&
     value.length <= 128,
-  check_2812 = (value) =>
+  check_2814 = (value) =>
     typeof value == "string" &&
     (value.length >= 2 || (value.length >= 1 && CodePointCount(value) >= 1)) &&
     (value.length <= 65536 || (value.length <= 131072 && CodePointCount(value) <= 65536)) &&
-    External[958].test(value),
-  check_2813 = (value) => value === "commentary" || value === "final_answer",
-  check_2814 = (value) =>
-    typeof value == "object" &&
-    value !== null &&
-    !Array.isArray(value) &&
-    "kind" in value &&
-    "payload" in value &&
-    Object.getOwnPropertyNames(value).every(
-      (unique_1885, unique_1886) => External[959].test(unique_1885) || check_2(value[unique_1885]),
-    ) &&
-    check_2782(value.kind) &&
-    check_2815(value.payload),
-  check_2815 = (value) =>
-    typeof value == "object" &&
-    value !== null &&
-    !Array.isArray(value) &&
-    "text" in value &&
-    "delta" in value &&
-    Object.getOwnPropertyNames(value).every(
-      (unique_1887, unique_1888) => External[960].test(unique_1887) || check_2(value[unique_1887]),
-    ) &&
-    check_321(value.text) &&
-    check_321(value.delta) &&
-    (value.itemId === void 0 || !("itemId" in value) || check_328(value.itemId)),
+    External[959].test(value),
+  check_2815 = (value) => value === "commentary" || value === "final_answer",
   check_2816 = (value) =>
     typeof value == "object" &&
     value !== null &&
@@ -18864,12 +18856,35 @@ var External = [
     "kind" in value &&
     "payload" in value &&
     Object.getOwnPropertyNames(value).every(
+      (unique_1887, unique_1888) => External[960].test(unique_1887) || check_2(value[unique_1887]),
+    ) &&
+    check_2784(value.kind) &&
+    check_2817(value.payload),
+  check_2817 = (value) =>
+    typeof value == "object" &&
+    value !== null &&
+    !Array.isArray(value) &&
+    "text" in value &&
+    "delta" in value &&
+    Object.getOwnPropertyNames(value).every(
       (unique_1889, unique_1890) => External[961].test(unique_1889) || check_2(value[unique_1889]),
     ) &&
-    check_1203(value.kind) &&
-    check_2817(value.payload),
-  check_2817 = (value) => check_2818(value) || check_2819(value) || check_2820(value),
+    check_321(value.text) &&
+    check_321(value.delta) &&
+    (value.itemId === void 0 || !("itemId" in value) || check_328(value.itemId)),
   check_2818 = (value) =>
+    typeof value == "object" &&
+    value !== null &&
+    !Array.isArray(value) &&
+    "kind" in value &&
+    "payload" in value &&
+    Object.getOwnPropertyNames(value).every(
+      (unique_1891, unique_1892) => External[962].test(unique_1891) || check_2(value[unique_1891]),
+    ) &&
+    check_1203(value.kind) &&
+    check_2819(value.payload),
+  check_2819 = (value) => check_2820(value) || check_2821(value) || check_2822(value),
+  check_2820 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -18878,7 +18893,7 @@ var External = [
     "phase" in value &&
     "args" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1891, unique_1892) => External[962].test(unique_1891) || check_2(value[unique_1891]),
+      (unique_1893, unique_1894) => External[963].test(unique_1893) || check_2(value[unique_1893]),
     ) &&
     check_292(value.name) &&
     check_292(value.toolCallId) &&
@@ -18887,7 +18902,7 @@ var External = [
       check_331(value.hideFromChannelProgress)) &&
     check_373(value.phase) &&
     check_307(value.args),
-  check_2819 = (value) =>
+  check_2821 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -18896,7 +18911,7 @@ var External = [
     "phase" in value &&
     "partialResult" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1893, unique_1894) => External[963].test(unique_1893) || check_2(value[unique_1893]),
+      (unique_1895, unique_1896) => External[964].test(unique_1895) || check_2(value[unique_1895]),
     ) &&
     check_292(value.name) &&
     check_292(value.toolCallId) &&
@@ -18905,7 +18920,7 @@ var External = [
       check_331(value.hideFromChannelProgress)) &&
     check_18(value.phase) &&
     check_307(value.partialResult),
-  check_2820 = (value) =>
+  check_2822 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -18915,64 +18930,35 @@ var External = [
     "isError" in value &&
     "result" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1895, unique_1896) => External[964].test(unique_1895) || check_2(value[unique_1895]),
+      (unique_1897, unique_1898) => External[965].test(unique_1897) || check_2(value[unique_1897]),
     ) &&
     check_292(value.name) &&
     check_292(value.toolCallId) &&
     (value.hideFromChannelProgress === void 0 ||
       !("hideFromChannelProgress" in value) ||
       check_331(value.hideFromChannelProgress)) &&
-    check_2821(value.phase) &&
+    check_2823(value.phase) &&
     (value.meta === void 0 || !("meta" in value) || check_322(value.meta)) &&
     check_99(value.isError) &&
     check_307(value.result) &&
     (value.toolErrorSummary === void 0 ||
       !("toolErrorSummary" in value) ||
       check_322(value.toolErrorSummary)),
-  check_2821 = (value) => typeof value == "string" && value === "result",
-  check_2822 = (value) =>
+  check_2823 = (value) => typeof value == "string" && value === "result",
+  check_2824 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "kind" in value &&
     "payload" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1897, unique_1898) => External[965].test(unique_1897) || check_2(value[unique_1897]),
-    ) &&
-    check_2823(value.kind) &&
-    check_2824(value.payload),
-  check_2823 = (value) => typeof value == "string" && value === "approval",
-  check_2824 = (value) => check_2825(value) || check_2829(value),
-  check_2825 = (value) =>
-    typeof value == "object" &&
-    value !== null &&
-    !Array.isArray(value) &&
-    "kind" in value &&
-    "title" in value &&
-    "phase" in value &&
-    "status" in value &&
-    Object.getOwnPropertyNames(value).every(
       (unique_1899, unique_1900) => External[966].test(unique_1899) || check_2(value[unique_1899]),
     ) &&
-    check_2826(value.kind) &&
-    check_321(value.title) &&
-    (value.itemId === void 0 || !("itemId" in value) || check_328(value.itemId)) &&
-    (value.toolCallId === void 0 || !("toolCallId" in value) || check_328(value.toolCallId)) &&
-    (value.approvalId === void 0 || !("approvalId" in value) || check_328(value.approvalId)) &&
-    (value.approvalSlug === void 0 ||
-      !("approvalSlug" in value) ||
-      check_328(value.approvalSlug)) &&
-    (value.command === void 0 || !("command" in value) || check_322(value.command)) &&
-    (value.host === void 0 || !("host" in value) || check_322(value.host)) &&
-    (value.reason === void 0 || !("reason" in value) || check_322(value.reason)) &&
-    (value.scope === void 0 || !("scope" in value) || check_2827(value.scope)) &&
-    (value.message === void 0 || !("message" in value) || check_322(value.message)) &&
-    check_991(value.phase) &&
-    check_2828(value.status),
-  check_2826 = (value) => value === "exec" || value === "plugin" || value === "unknown",
-  check_2827 = (value) => value === "turn" || value === "session",
-  check_2828 = (value) => value === "pending" || value === "unavailable",
-  check_2829 = (value) =>
+    check_2825(value.kind) &&
+    check_2826(value.payload),
+  check_2825 = (value) => typeof value == "string" && value === "approval",
+  check_2826 = (value) => check_2827(value) || check_2831(value),
+  check_2827 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -18983,7 +18969,7 @@ var External = [
     Object.getOwnPropertyNames(value).every(
       (unique_1901, unique_1902) => External[967].test(unique_1901) || check_2(value[unique_1901]),
     ) &&
-    check_2826(value.kind) &&
+    check_2828(value.kind) &&
     check_321(value.title) &&
     (value.itemId === void 0 || !("itemId" in value) || check_328(value.itemId)) &&
     (value.toolCallId === void 0 || !("toolCallId" in value) || check_328(value.toolCallId)) &&
@@ -18994,42 +18980,71 @@ var External = [
     (value.command === void 0 || !("command" in value) || check_322(value.command)) &&
     (value.host === void 0 || !("host" in value) || check_322(value.host)) &&
     (value.reason === void 0 || !("reason" in value) || check_322(value.reason)) &&
-    (value.scope === void 0 || !("scope" in value) || check_2827(value.scope)) &&
+    (value.scope === void 0 || !("scope" in value) || check_2829(value.scope)) &&
     (value.message === void 0 || !("message" in value) || check_322(value.message)) &&
-    check_2830(value.phase) &&
-    check_2831(value.status),
-  check_2830 = (value) => typeof value == "string" && value === "resolved",
-  check_2831 = (value) => value === "approved" || value === "denied" || value === "failed",
-  check_2832 = (value) =>
+    check_991(value.phase) &&
+    check_2830(value.status),
+  check_2828 = (value) => value === "exec" || value === "plugin" || value === "unknown",
+  check_2829 = (value) => value === "turn" || value === "session",
+  check_2830 = (value) => value === "pending" || value === "unavailable",
+  check_2831 = (value) =>
+    typeof value == "object" &&
+    value !== null &&
+    !Array.isArray(value) &&
+    "kind" in value &&
+    "title" in value &&
+    "phase" in value &&
+    "status" in value &&
+    Object.getOwnPropertyNames(value).every(
+      (unique_1903, unique_1904) => External[968].test(unique_1903) || check_2(value[unique_1903]),
+    ) &&
+    check_2828(value.kind) &&
+    check_321(value.title) &&
+    (value.itemId === void 0 || !("itemId" in value) || check_328(value.itemId)) &&
+    (value.toolCallId === void 0 || !("toolCallId" in value) || check_328(value.toolCallId)) &&
+    (value.approvalId === void 0 || !("approvalId" in value) || check_328(value.approvalId)) &&
+    (value.approvalSlug === void 0 ||
+      !("approvalSlug" in value) ||
+      check_328(value.approvalSlug)) &&
+    (value.command === void 0 || !("command" in value) || check_322(value.command)) &&
+    (value.host === void 0 || !("host" in value) || check_322(value.host)) &&
+    (value.reason === void 0 || !("reason" in value) || check_322(value.reason)) &&
+    (value.scope === void 0 || !("scope" in value) || check_2829(value.scope)) &&
+    (value.message === void 0 || !("message" in value) || check_322(value.message)) &&
+    check_2832(value.phase) &&
+    check_2833(value.status),
+  check_2832 = (value) => typeof value == "string" && value === "resolved",
+  check_2833 = (value) => value === "approved" || value === "denied" || value === "failed",
+  check_2834 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "kind" in value &&
     "payload" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1903, unique_1904) => External[968].test(unique_1903) || check_2(value[unique_1903]),
+      (unique_1905, unique_1906) => External[969].test(unique_1905) || check_2(value[unique_1905]),
     ) &&
-    check_2833(value.kind) &&
-    check_2834(value.payload),
-  check_2833 = (value) => typeof value == "string" && value === "lifecycle",
-  check_2834 = (value) =>
-    check_2835(value) ||
-    check_2836(value) ||
-    check_2840(value) ||
+    check_2835(value.kind) &&
+    check_2836(value.payload),
+  check_2835 = (value) => typeof value == "string" && value === "lifecycle",
+  check_2836 = (value) =>
+    check_2837(value) ||
+    check_2838(value) ||
     check_2842(value) ||
-    check_2845(value),
-  check_2835 = (value) =>
+    check_2844(value) ||
+    check_2847(value),
+  check_2837 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "phase" in value &&
     "startedAt" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1905, unique_1906) => External[969].test(unique_1905) || check_2(value[unique_1905]),
+      (unique_1907, unique_1908) => External[970].test(unique_1907) || check_2(value[unique_1907]),
     ) &&
     check_373(value.phase) &&
     check_349(value.startedAt),
-  check_2836 = (value) =>
+  check_2838 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -19042,25 +19057,25 @@ var External = [
     "attemptSummaries" in value &&
     "attempts" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1907, unique_1908) => External[970].test(unique_1907) || check_2(value[unique_1907]),
+      (unique_1909, unique_1910) => External[971].test(unique_1909) || check_2(value[unique_1909]),
     ) &&
-    check_2812(value.selectedProvider) &&
-    check_2812(value.selectedModel) &&
-    check_2812(value.activeProvider) &&
-    check_2812(value.activeModel) &&
+    check_2814(value.selectedProvider) &&
+    check_2814(value.selectedModel) &&
+    check_2814(value.activeProvider) &&
+    check_2814(value.activeModel) &&
     check_2115(value.phase) &&
     check_321(value.reasonSummary) &&
-    check_2837(value.attemptSummaries) &&
-    check_2838(value.attempts),
-  check_2837 = (value) =>
-    Array.isArray(value) &&
-    value.every((unique_1909, index) => check_321(unique_1909)) &&
-    value.length <= 128,
-  check_2838 = (value) =>
-    Array.isArray(value) &&
-    value.every((unique_1910, index) => check_2839(unique_1910)) &&
-    value.length <= 128,
+    check_2839(value.attemptSummaries) &&
+    check_2840(value.attempts),
   check_2839 = (value) =>
+    Array.isArray(value) &&
+    value.every((unique_1911, index) => check_321(unique_1911)) &&
+    value.length <= 128,
+  check_2840 = (value) =>
+    Array.isArray(value) &&
+    value.every((unique_1912, index) => check_2841(unique_1912)) &&
+    value.length <= 128,
+  check_2841 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -19068,16 +19083,16 @@ var External = [
     "model" in value &&
     "error" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1911, unique_1912) => External[971].test(unique_1911) || check_2(value[unique_1911]),
+      (unique_1913, unique_1914) => External[972].test(unique_1913) || check_2(value[unique_1913]),
     ) &&
-    check_2812(value.provider) &&
-    check_2812(value.model) &&
+    check_2814(value.provider) &&
+    check_2814(value.model) &&
     check_321(value.error) &&
     (value.reason === void 0 || !("reason" in value) || check_1733(value.reason)) &&
-    (value.authMode === void 0 || !("authMode" in value) || check_2786(value.authMode)) &&
+    (value.authMode === void 0 || !("authMode" in value) || check_2788(value.authMode)) &&
     (value.status === void 0 || !("status" in value) || check_1962(value.status)) &&
     (value.code === void 0 || !("code" in value) || check_1711(value.code)),
-  check_2840 = (value) =>
+  check_2842 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -19087,18 +19102,18 @@ var External = [
     "activeModel" in value &&
     "phase" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1913, unique_1914) => External[972].test(unique_1913) || check_2(value[unique_1913]),
+      (unique_1915, unique_1916) => External[973].test(unique_1915) || check_2(value[unique_1915]),
     ) &&
-    check_2812(value.selectedProvider) &&
-    check_2812(value.selectedModel) &&
-    check_2812(value.activeProvider) &&
-    check_2812(value.activeModel) &&
-    check_2841(value.phase) &&
+    check_2814(value.selectedProvider) &&
+    check_2814(value.selectedModel) &&
+    check_2814(value.activeProvider) &&
+    check_2814(value.activeModel) &&
+    check_2843(value.phase) &&
     (value.previousActiveModel === void 0 ||
       !("previousActiveModel" in value) ||
-      check_2786(value.previousActiveModel)),
-  check_2841 = (value) => typeof value == "string" && value === "fallback_cleared",
-  check_2842 = (value) =>
+      check_2788(value.previousActiveModel)),
+  check_2843 = (value) => typeof value == "string" && value === "fallback_cleared",
+  check_2844 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -19107,14 +19122,14 @@ var External = [
     "fallbackStepFromModel" in value &&
     "fallbackStepFinalOutcome" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1915, unique_1916) => External[973].test(unique_1915) || check_2(value[unique_1915]),
+      (unique_1917, unique_1918) => External[974].test(unique_1917) || check_2(value[unique_1917]),
     ) &&
-    check_2843(value.phase) &&
-    check_2843(value.fallbackStepType) &&
-    check_2812(value.fallbackStepFromModel) &&
+    check_2845(value.phase) &&
+    check_2845(value.fallbackStepType) &&
+    check_2814(value.fallbackStepFromModel) &&
     (value.fallbackStepToModel === void 0 ||
       !("fallbackStepToModel" in value) ||
-      check_2786(value.fallbackStepToModel)) &&
+      check_2788(value.fallbackStepToModel)) &&
     (value.fallbackStepFromFailureReason === void 0 ||
       !("fallbackStepFromFailureReason" in value) ||
       check_1733(value.fallbackStepFromFailureReason)) &&
@@ -19124,53 +19139,12 @@ var External = [
     (value.fallbackStepChainPosition === void 0 ||
       !("fallbackStepChainPosition" in value) ||
       check_1962(value.fallbackStepChainPosition)) &&
-    check_2844(value.fallbackStepFinalOutcome),
-  check_2843 = (value) => typeof value == "string" && value === "fallback_step",
-  check_2844 = (value) =>
-    value === "next_fallback" || value === "succeeded" || value === "chain_exhausted",
-  check_2845 = (value) => check_2846(value) || check_2850(value) || check_2852(value),
+    check_2846(value.fallbackStepFinalOutcome),
+  check_2845 = (value) => typeof value == "string" && value === "fallback_step",
   check_2846 = (value) =>
-    typeof value == "object" &&
-    value !== null &&
-    !Array.isArray(value) &&
-    "endedAt" in value &&
-    "phase" in value &&
-    Object.getOwnPropertyNames(value).every(
-      (unique_1917, unique_1918) => External[974].test(unique_1917) || check_2(value[unique_1917]),
-    ) &&
-    (value.startedAt === void 0 || !("startedAt" in value) || check_1962(value.startedAt)) &&
-    check_349(value.endedAt) &&
-    (value.stopReason === void 0 || !("stopReason" in value) || check_328(value.stopReason)) &&
-    (value.yielded === void 0 || !("yielded" in value) || check_331(value.yielded)) &&
-    (value.timeoutPhase === void 0 ||
-      !("timeoutPhase" in value) ||
-      check_2847(value.timeoutPhase)) &&
-    (value.providerStarted === void 0 ||
-      !("providerStarted" in value) ||
-      check_64(value.providerStarted)) &&
-    (value.aborted === void 0 || !("aborted" in value) || check_64(value.aborted)) &&
-    (value.toolErrorSummary === void 0 ||
-      !("toolErrorSummary" in value) ||
-      check_322(value.toolErrorSummary)) &&
-    (value.livenessState === void 0 ||
-      !("livenessState" in value) ||
-      check_2848(value.livenessState)) &&
-    (value.replayInvalid === void 0 ||
-      !("replayInvalid" in value) ||
-      check_331(value.replayInvalid)) &&
-    check_2849(value.phase) &&
-    (value.error === void 0 || !("error" in value) || check_322(value.error)),
-  check_2847 = (value) =>
-    value === "queue" ||
-    value === "preflight" ||
-    value === "provider" ||
-    value === "tool_execution" ||
-    value === "post_turn" ||
-    value === "gateway_draining",
+    value === "next_fallback" || value === "succeeded" || value === "chain_exhausted",
+  check_2847 = (value) => check_2848(value) || check_2852(value) || check_2854(value),
   check_2848 = (value) =>
-    value === "working" || value === "paused" || value === "blocked" || value === "abandoned",
-  check_2849 = (value) => typeof value == "string" && value === "finishing",
-  check_2850 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -19185,7 +19159,7 @@ var External = [
     (value.yielded === void 0 || !("yielded" in value) || check_331(value.yielded)) &&
     (value.timeoutPhase === void 0 ||
       !("timeoutPhase" in value) ||
-      check_2847(value.timeoutPhase)) &&
+      check_2849(value.timeoutPhase)) &&
     (value.providerStarted === void 0 ||
       !("providerStarted" in value) ||
       check_64(value.providerStarted)) &&
@@ -19195,19 +19169,28 @@ var External = [
       check_322(value.toolErrorSummary)) &&
     (value.livenessState === void 0 ||
       !("livenessState" in value) ||
-      check_2848(value.livenessState)) &&
+      check_2850(value.livenessState)) &&
     (value.replayInvalid === void 0 ||
       !("replayInvalid" in value) ||
       check_331(value.replayInvalid)) &&
-    check_2851(value.phase),
-  check_2851 = (value) => typeof value == "string" && value === "end",
+    check_2851(value.phase) &&
+    (value.error === void 0 || !("error" in value) || check_322(value.error)),
+  check_2849 = (value) =>
+    value === "queue" ||
+    value === "preflight" ||
+    value === "provider" ||
+    value === "tool_execution" ||
+    value === "post_turn" ||
+    value === "gateway_draining",
+  check_2850 = (value) =>
+    value === "working" || value === "paused" || value === "blocked" || value === "abandoned",
+  check_2851 = (value) => typeof value == "string" && value === "finishing",
   check_2852 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "endedAt" in value &&
     "phase" in value &&
-    "error" in value &&
     Object.getOwnPropertyNames(value).every(
       (unique_1921, unique_1922) => External[976].test(unique_1921) || check_2(value[unique_1921]),
     ) &&
@@ -19217,7 +19200,7 @@ var External = [
     (value.yielded === void 0 || !("yielded" in value) || check_331(value.yielded)) &&
     (value.timeoutPhase === void 0 ||
       !("timeoutPhase" in value) ||
-      check_2847(value.timeoutPhase)) &&
+      check_2849(value.timeoutPhase)) &&
     (value.providerStarted === void 0 ||
       !("providerStarted" in value) ||
       check_64(value.providerStarted)) &&
@@ -19227,7 +19210,39 @@ var External = [
       check_322(value.toolErrorSummary)) &&
     (value.livenessState === void 0 ||
       !("livenessState" in value) ||
-      check_2848(value.livenessState)) &&
+      check_2850(value.livenessState)) &&
+    (value.replayInvalid === void 0 ||
+      !("replayInvalid" in value) ||
+      check_331(value.replayInvalid)) &&
+    check_2853(value.phase),
+  check_2853 = (value) => typeof value == "string" && value === "end",
+  check_2854 = (value) =>
+    typeof value == "object" &&
+    value !== null &&
+    !Array.isArray(value) &&
+    "endedAt" in value &&
+    "phase" in value &&
+    "error" in value &&
+    Object.getOwnPropertyNames(value).every(
+      (unique_1923, unique_1924) => External[977].test(unique_1923) || check_2(value[unique_1923]),
+    ) &&
+    (value.startedAt === void 0 || !("startedAt" in value) || check_1962(value.startedAt)) &&
+    check_349(value.endedAt) &&
+    (value.stopReason === void 0 || !("stopReason" in value) || check_328(value.stopReason)) &&
+    (value.yielded === void 0 || !("yielded" in value) || check_331(value.yielded)) &&
+    (value.timeoutPhase === void 0 ||
+      !("timeoutPhase" in value) ||
+      check_2849(value.timeoutPhase)) &&
+    (value.providerStarted === void 0 ||
+      !("providerStarted" in value) ||
+      check_64(value.providerStarted)) &&
+    (value.aborted === void 0 || !("aborted" in value) || check_64(value.aborted)) &&
+    (value.toolErrorSummary === void 0 ||
+      !("toolErrorSummary" in value) ||
+      check_322(value.toolErrorSummary)) &&
+    (value.livenessState === void 0 ||
+      !("livenessState" in value) ||
+      check_2850(value.livenessState)) &&
     (value.replayInvalid === void 0 ||
       !("replayInvalid" in value) ||
       check_331(value.replayInvalid)) &&
@@ -19236,26 +19251,26 @@ var External = [
     (value.fallbackExhaustedFailure === void 0 ||
       !("fallbackExhaustedFailure" in value) ||
       check_331(value.fallbackExhaustedFailure)),
-  check_2853 = (value) => check_2854(value),
-  check_2854 = (value) =>
+  check_2855 = (value) => check_2856(value),
+  check_2856 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "requestId" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1923, unique_1924) => External[977].test(unique_1923) || check_2(value[unique_1923]),
+      (unique_1925, unique_1926) => External[978].test(unique_1925) || check_2(value[unique_1925]),
     ) &&
     check_566(value.requestId) &&
     (value.terminalPolicy === void 0 ||
       !("terminalPolicy" in value) ||
-      check_2855(value.terminalPolicy)) &&
+      check_2857(value.terminalPolicy)) &&
     (value.drain === void 0 || !("drain" in value) || check_64(value.drain)),
-  check_2855 = (value) => check_2856(value) || check_2857(value),
-  check_2856 = (value) => typeof value == "string" && value === "preserve",
-  check_2857 = (value) => typeof value == "string" && value === "terminate",
-  check_2858 = (value) => check_2859(value),
-  check_2859 = (value) => check_2860(value) || check_2883(value) || check_2884(value),
-  check_2860 = (value) =>
+  check_2857 = (value) => check_2858(value) || check_2859(value),
+  check_2858 = (value) => typeof value == "string" && value === "preserve",
+  check_2859 = (value) => typeof value == "string" && value === "terminate",
+  check_2860 = (value) => check_2861(value),
+  check_2861 = (value) => check_2862(value) || check_2885(value) || check_2886(value),
+  check_2862 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -19265,20 +19280,20 @@ var External = [
     "activeCount" in value &&
     "blockers" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1925, unique_1926) => External[978].test(unique_1925) || check_2(value[unique_1925]),
+      (unique_1927, unique_1928) => External[979].test(unique_1927) || check_2(value[unique_1927]),
     ) &&
-    check_2730(value.status) &&
-    check_2861(value.reason) &&
+    check_2732(value.status) &&
+    check_2863(value.reason) &&
     check_8(value.retryAfterMs) &&
     check_8(value.activeCount) &&
-    check_2864(value.blockers) &&
-    (value.writeCustody === void 0 || !("writeCustody" in value) || check_2881(value.writeCustody)),
-  check_2861 = (value) => check_2862(value) || check_2863(value),
-  check_2862 = (value) => typeof value == "string" && value === "active-work",
-  check_2863 = (value) => typeof value == "string" && value === "gateway-draining",
-  check_2864 = (value) =>
-    Array.isArray(value) && value.every((unique_1927, index) => check_2865(unique_1927)),
-  check_2865 = (value) =>
+    check_2866(value.blockers) &&
+    (value.writeCustody === void 0 || !("writeCustody" in value) || check_2883(value.writeCustody)),
+  check_2863 = (value) => check_2864(value) || check_2865(value),
+  check_2864 = (value) => typeof value == "string" && value === "active-work",
+  check_2865 = (value) => typeof value == "string" && value === "gateway-draining",
+  check_2866 = (value) =>
+    Array.isArray(value) && value.every((unique_1929, index) => check_2867(unique_1929)),
+  check_2867 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -19286,15 +19301,13 @@ var External = [
     "count" in value &&
     "message" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1928, unique_1929) => External[979].test(unique_1928) || check_2(value[unique_1928]),
+      (unique_1930, unique_1931) => External[980].test(unique_1930) || check_2(value[unique_1930]),
     ) &&
-    check_2866(value.kind) &&
+    check_2868(value.kind) &&
     check_8(value.count) &&
     check_13(value.message),
-  check_2866 = (value) =>
+  check_2868 = (value) =>
     check_2340(value) ||
-    check_2867(value) ||
-    check_2868(value) ||
     check_2869(value) ||
     check_2870(value) ||
     check_2871(value) ||
@@ -19306,35 +19319,37 @@ var External = [
     check_2877(value) ||
     check_2878(value) ||
     check_2879(value) ||
-    check_2880(value),
-  check_2867 = (value) => typeof value == "string" && value === "reply",
-  check_2868 = (value) => typeof value == "string" && value === "embedded-run",
-  check_2869 = (value) => typeof value == "string" && value === "background-exec",
-  check_2870 = (value) => typeof value == "string" && value === "cron-run",
-  check_2871 = (value) => typeof value == "string" && value === "agent-run",
-  check_2872 = (value) => typeof value == "string" && value === "acp-run",
-  check_2873 = (value) => typeof value == "string" && value === "media-generation",
-  check_2874 = (value) => typeof value == "string" && value === "root-request",
-  check_2875 = (value) => typeof value == "string" && value === "session-admission",
-  check_2876 = (value) => typeof value == "string" && value === "session-mutation",
-  check_2877 = (value) => typeof value == "string" && value === "chat-run",
-  check_2878 = (value) => typeof value == "string" && value === "queued-turn",
-  check_2879 = (value) => typeof value == "string" && value === "terminal-persistence",
-  check_2880 = (value) => typeof value == "string" && value === "terminal-session",
-  check_2881 = (value) =>
-    Array.isArray(value) && value.every((unique_1930, index) => check_2882(unique_1930)),
-  check_2882 = (value) =>
+    check_2880(value) ||
+    check_2881(value) ||
+    check_2882(value),
+  check_2869 = (value) => typeof value == "string" && value === "reply",
+  check_2870 = (value) => typeof value == "string" && value === "embedded-run",
+  check_2871 = (value) => typeof value == "string" && value === "background-exec",
+  check_2872 = (value) => typeof value == "string" && value === "cron-run",
+  check_2873 = (value) => typeof value == "string" && value === "agent-run",
+  check_2874 = (value) => typeof value == "string" && value === "acp-run",
+  check_2875 = (value) => typeof value == "string" && value === "media-generation",
+  check_2876 = (value) => typeof value == "string" && value === "root-request",
+  check_2877 = (value) => typeof value == "string" && value === "session-admission",
+  check_2878 = (value) => typeof value == "string" && value === "session-mutation",
+  check_2879 = (value) => typeof value == "string" && value === "chat-run",
+  check_2880 = (value) => typeof value == "string" && value === "queued-turn",
+  check_2881 = (value) => typeof value == "string" && value === "terminal-persistence",
+  check_2882 = (value) => typeof value == "string" && value === "terminal-session",
+  check_2883 = (value) =>
+    Array.isArray(value) && value.every((unique_1932, index) => check_2884(unique_1932)),
+  check_2884 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "phase" in value &&
     "count" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1931, unique_1932) => External[980].test(unique_1931) || check_2(value[unique_1931]),
+      (unique_1933, unique_1934) => External[981].test(unique_1933) || check_2(value[unique_1933]),
     ) &&
     check_6(value.phase) &&
     check_8(value.count),
-  check_2883 = (value) =>
+  check_2885 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -19342,61 +19357,61 @@ var External = [
     "suspensionId" in value &&
     "expiresAtMs" in value &&
     "retryAfterMs" in value &&
-    "activeCount" in value &&
-    "blockers" in value &&
-    Object.getOwnPropertyNames(value).every(
-      (unique_1933, unique_1934) => External[981].test(unique_1933) || check_2(value[unique_1933]),
-    ) &&
-    check_2048(value.status) &&
-    check_566(value.suspensionId) &&
-    check_8(value.expiresAtMs) &&
-    check_8(value.retryAfterMs) &&
-    check_8(value.activeCount) &&
-    check_2864(value.blockers) &&
-    (value.writeCustody === void 0 || !("writeCustody" in value) || check_2881(value.writeCustody)),
-  check_2884 = (value) =>
-    typeof value == "object" &&
-    value !== null &&
-    !Array.isArray(value) &&
-    "status" in value &&
-    "suspensionId" in value &&
-    "expiresAtMs" in value &&
     "activeCount" in value &&
     "blockers" in value &&
     Object.getOwnPropertyNames(value).every(
       (unique_1935, unique_1936) => External[982].test(unique_1935) || check_2(value[unique_1935]),
     ) &&
+    check_2048(value.status) &&
+    check_566(value.suspensionId) &&
+    check_8(value.expiresAtMs) &&
+    check_8(value.retryAfterMs) &&
+    check_8(value.activeCount) &&
+    check_2866(value.blockers) &&
+    (value.writeCustody === void 0 || !("writeCustody" in value) || check_2883(value.writeCustody)),
+  check_2886 = (value) =>
+    typeof value == "object" &&
+    value !== null &&
+    !Array.isArray(value) &&
+    "status" in value &&
+    "suspensionId" in value &&
+    "expiresAtMs" in value &&
+    "activeCount" in value &&
+    "blockers" in value &&
+    Object.getOwnPropertyNames(value).every(
+      (unique_1937, unique_1938) => External[983].test(unique_1937) || check_2(value[unique_1937]),
+    ) &&
     check_986(value.status) &&
     check_566(value.suspensionId) &&
     check_8(value.expiresAtMs) &&
     check_8(value.activeCount) &&
-    check_2864(value.blockers) &&
-    (value.writeCustody === void 0 || !("writeCustody" in value) || check_2881(value.writeCustody)),
-  check_2885 = (value) => check_2886(value),
-  check_2886 = (value) =>
+    check_2866(value.blockers) &&
+    (value.writeCustody === void 0 || !("writeCustody" in value) || check_2883(value.writeCustody)),
+  check_2887 = (value) => check_2888(value),
+  check_2888 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "suspensionId" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1937, unique_1938) => External[983].test(unique_1937) || check_2(value[unique_1937]),
+      (unique_1939, unique_1940) => External[984].test(unique_1939) || check_2(value[unique_1939]),
     ) &&
     check_566(value.suspensionId) &&
     (value.includeLifecycle === void 0 ||
       !("includeLifecycle" in value) ||
       check_64(value.includeLifecycle)),
-  check_2887 = (value) => check_2888(value),
-  check_2888 = (value) => check_2889(value) || check_2890(value) || check_2894(value),
-  check_2889 = (value) =>
+  check_2889 = (value) => check_2890(value),
+  check_2890 = (value) => check_2891(value) || check_2892(value) || check_2896(value),
+  check_2891 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "status" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1939, unique_1940) => External[984].test(unique_1939) || check_2(value[unique_1939]),
+      (unique_1941, unique_1942) => External[985].test(unique_1941) || check_2(value[unique_1941]),
     ) &&
     check_366(value.status),
-  check_2890 = (value) =>
+  check_2892 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -19406,68 +19421,68 @@ var External = [
     "activeCount" in value &&
     "blockers" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1941, unique_1942) => External[985].test(unique_1941) || check_2(value[unique_1941]),
+      (unique_1943, unique_1944) => External[986].test(unique_1943) || check_2(value[unique_1943]),
     ) &&
     check_2048(value.status) &&
     (value.ownerId === void 0 || !("ownerId" in value) || check_775(value.ownerId)) &&
-    (value.phase === void 0 || !("phase" in value) || check_2891(value.phase)) &&
+    (value.phase === void 0 || !("phase" in value) || check_2893(value.phase)) &&
     check_8(value.expiresAtMs) &&
     check_8(value.retryAfterMs) &&
     check_8(value.activeCount) &&
-    check_2864(value.blockers) &&
-    (value.writeCustody === void 0 || !("writeCustody" in value) || check_2881(value.writeCustody)),
-  check_2891 = (value) => check_2048(value) || check_2892(value) || check_2893(value),
-  check_2892 = (value) => typeof value == "string" && value === "interrupting",
-  check_2893 = (value) => typeof value == "string" && value === "exiting",
-  check_2894 = (value) =>
+    check_2866(value.blockers) &&
+    (value.writeCustody === void 0 || !("writeCustody" in value) || check_2883(value.writeCustody)),
+  check_2893 = (value) => check_2048(value) || check_2894(value) || check_2895(value),
+  check_2894 = (value) => typeof value == "string" && value === "interrupting",
+  check_2895 = (value) => typeof value == "string" && value === "exiting",
+  check_2896 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "status" in value &&
     "expiresAtMs" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1943, unique_1944) => External[986].test(unique_1943) || check_2(value[unique_1943]),
+      (unique_1945, unique_1946) => External[987].test(unique_1945) || check_2(value[unique_1945]),
     ) &&
     check_986(value.status) &&
     (value.ownerId === void 0 || !("ownerId" in value) || check_775(value.ownerId)) &&
     check_8(value.expiresAtMs) &&
-    (value.writeCustody === void 0 || !("writeCustody" in value) || check_2881(value.writeCustody)),
-  check_2895 = (value) => check_2896(value),
-  check_2896 = (value) =>
-    typeof value == "object" &&
-    value !== null &&
-    !Array.isArray(value) &&
-    "suspensionId" in value &&
-    Object.getOwnPropertyNames(value).every(
-      (unique_1945, unique_1946) => External[987].test(unique_1945) || check_2(value[unique_1945]),
-    ) &&
-    check_566(value.suspensionId),
+    (value.writeCustody === void 0 || !("writeCustody" in value) || check_2883(value.writeCustody)),
   check_2897 = (value) => check_2898(value),
   check_2898 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "suspensionId" in value &&
-    "target" in value &&
     Object.getOwnPropertyNames(value).every(
       (unique_1947, unique_1948) => External[988].test(unique_1947) || check_2(value[unique_1947]),
     ) &&
+    check_566(value.suspensionId),
+  check_2899 = (value) => check_2900(value),
+  check_2900 = (value) =>
+    typeof value == "object" &&
+    value !== null &&
+    !Array.isArray(value) &&
+    "suspensionId" in value &&
+    "target" in value &&
+    Object.getOwnPropertyNames(value).every(
+      (unique_1949, unique_1950) => External[989].test(unique_1949) || check_2(value[unique_1949]),
+    ) &&
     check_566(value.suspensionId) &&
     (value.commit === void 0 || !("commit" in value) || check_331(value.commit)) &&
-    check_2899(value.target),
-  check_2899 = (value) =>
+    check_2901(value.target),
+  check_2901 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "pid" in value &&
     "processInstanceId" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1949, unique_1950) => External[989].test(unique_1949) || check_2(value[unique_1949]),
+      (unique_1951, unique_1952) => External[990].test(unique_1951) || check_2(value[unique_1951]),
     ) &&
     check_627(value.pid) &&
     check_566(value.processInstanceId),
-  check_2900 = (value) => check_2901(value),
-  check_2901 = (value) =>
+  check_2902 = (value) => check_2903(value),
+  check_2903 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -19475,9 +19490,9 @@ var External = [
     "id" in value &&
     "method" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1951, unique_1952) => External[990].test(unique_1951) || check_2(value[unique_1951]),
+      (unique_1953, unique_1954) => External[991].test(unique_1953) || check_2(value[unique_1953]),
     ) &&
-    check_2718(value.type) &&
+    check_2720(value.type) &&
     check_6(value.id) &&
     check_6(value.method) &&
     (value.params === void 0 || !("params" in value) || check_326(value.params)) &&
@@ -19485,45 +19500,45 @@ var External = [
     (value.expectedProfileId === void 0 ||
       !("expectedProfileId" in value) ||
       check_264(value.expectedProfileId)),
-  check_2902 = (value) => check_208(value),
-  check_2903 = (value) => check_1798(value),
-  check_2904 = (value) => check_1798(value),
-  check_2905 = (value) => check_2906(value),
-  check_2906 = (value) =>
-    typeof value == "object" &&
-    value !== null &&
-    !Array.isArray(value) &&
-    "nodeId" in value &&
-    Object.getOwnPropertyNames(value).every(
-      (unique_1953, unique_1954) => External[991].test(unique_1953) || check_2(value[unique_1953]),
-    ) &&
-    check_6(value.nodeId),
+  check_2904 = (value) => check_208(value),
+  check_2905 = (value) => check_1798(value),
+  check_2906 = (value) => check_1798(value),
   check_2907 = (value) => check_2908(value),
   check_2908 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "nodeId" in value &&
-    "displayName" in value &&
     Object.getOwnPropertyNames(value).every(
       (unique_1955, unique_1956) => External[992].test(unique_1955) || check_2(value[unique_1955]),
     ) &&
+    check_6(value.nodeId),
+  check_2909 = (value) => check_2910(value),
+  check_2910 = (value) =>
+    typeof value == "object" &&
+    value !== null &&
+    !Array.isArray(value) &&
+    "nodeId" in value &&
+    "displayName" in value &&
+    Object.getOwnPropertyNames(value).every(
+      (unique_1957, unique_1958) => External[993].test(unique_1957) || check_2(value[unique_1957]),
+    ) &&
     check_6(value.nodeId) &&
     check_6(value.displayName),
-  check_2909 = (value) => check_208(value),
-  check_2910 = (value) => check_2911(value),
-  check_2911 = (value) =>
+  check_2911 = (value) => check_208(value),
+  check_2912 = (value) => check_2913(value),
+  check_2913 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "tools" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1957, unique_1958) => External[993].test(unique_1957) || check_2(value[unique_1957]),
+      (unique_1959, unique_1960) => External[994].test(unique_1959) || check_2(value[unique_1959]),
     ) &&
-    check_2912(value.tools),
-  check_2912 = (value) =>
-    Array.isArray(value) && value.every((unique_1959, index) => check_2913(unique_1959)),
-  check_2913 = (value) =>
+    check_2914(value.tools),
+  check_2914 = (value) =>
+    Array.isArray(value) && value.every((unique_1961, index) => check_2915(unique_1961)),
+  check_2915 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -19531,45 +19546,45 @@ var External = [
     "name" in value &&
     "description" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1960, unique_1961) => External[994].test(unique_1960) || check_2(value[unique_1960]),
+      (unique_1962, unique_1963) => External[995].test(unique_1962) || check_2(value[unique_1962]),
     ) &&
     check_6(value.pluginId) &&
-    check_2914(value.name) &&
+    check_2916(value.name) &&
     check_6(value.description) &&
     (value.parameters === void 0 || !("parameters" in value) || check_460(value.parameters)) &&
     (value.command === void 0 || !("command" in value) || check_65(value.command)) &&
-    (value.mcp === void 0 || !("mcp" in value) || check_2915(value.mcp)),
-  check_2914 = (value) =>
+    (value.mcp === void 0 || !("mcp" in value) || check_2917(value.mcp)),
+  check_2916 = (value) =>
     typeof value == "string" &&
     (value.length >= 2 || (value.length >= 1 && CodePointCount(value) >= 1)) &&
     (value.length <= 64 || (value.length <= 128 && CodePointCount(value) <= 64)) &&
-    External[995].test(value),
-  check_2915 = (value) =>
+    External[996].test(value),
+  check_2917 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "server" in value &&
     "tool" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1962, unique_1963) => External[996].test(unique_1962) || check_2(value[unique_1962]),
+      (unique_1964, unique_1965) => External[997].test(unique_1964) || check_2(value[unique_1964]),
     ) &&
     check_6(value.server) &&
     check_6(value.tool),
-  check_2916 = (value) => check_2917(value),
-  check_2917 = (value) =>
+  check_2918 = (value) => check_2919(value),
+  check_2919 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "skills" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1964, unique_1965) => External[997].test(unique_1964) || check_2(value[unique_1964]),
+      (unique_1966, unique_1967) => External[998].test(unique_1966) || check_2(value[unique_1966]),
     ) &&
-    check_2918(value.skills),
-  check_2918 = (value) =>
+    check_2920(value.skills),
+  check_2920 = (value) =>
     Array.isArray(value) &&
-    value.every((unique_1966, index) => check_2919(unique_1966)) &&
+    value.every((unique_1968, index) => check_2921(unique_1968)) &&
     value.length <= 64,
-  check_2919 = (value) =>
+  check_2921 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -19577,29 +19592,29 @@ var External = [
     "description" in value &&
     "content" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1967, unique_1968) => External[998].test(unique_1967) || check_2(value[unique_1967]),
+      (unique_1969, unique_1970) => External[999].test(unique_1969) || check_2(value[unique_1969]),
     ) &&
-    check_2920(value.name) &&
+    check_2922(value.name) &&
     check_1074(value.description) &&
     check_1654(value.content),
-  check_2920 = (value) =>
+  check_2922 = (value) =>
     typeof value == "string" &&
     (value.length >= 2 || (value.length >= 1 && CodePointCount(value) >= 1)) &&
     (value.length <= 64 || (value.length <= 128 && CodePointCount(value) <= 64)) &&
-    External[999].test(value),
-  check_2921 = (value) => check_2922(value),
-  check_2922 = (value) =>
+    External[1e3].test(value),
+  check_2923 = (value) => check_2924(value),
+  check_2924 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "environmentId" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1969, unique_1970) => External[1e3].test(unique_1969) || check_2(value[unique_1969]),
+      (unique_1971, unique_1972) => External[1001].test(unique_1971) || check_2(value[unique_1971]),
     ) &&
     check_6(value.environmentId) &&
     (value.control === void 0 || !("control" in value) || check_64(value.control)),
-  check_2923 = (value) => check_2924(value),
-  check_2924 = (value) =>
+  check_2925 = (value) => check_2926(value),
+  check_2926 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -19608,7 +19623,7 @@ var External = [
     "expiresAtMs" in value &&
     "control" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1971, unique_1972) => External[1001].test(unique_1971) || check_2(value[unique_1971]),
+      (unique_1973, unique_1974) => External[1002].test(unique_1973) || check_2(value[unique_1973]),
     ) &&
     check_1373(value.transport) &&
     check_6(value.wsPath) &&
@@ -19616,43 +19631,43 @@ var External = [
     check_99(value.control) &&
     (value.canResize === void 0 || !("canResize" in value) || check_64(value.canResize)) &&
     (value.vncPassword === void 0 || !("vncPassword" in value) || check_65(value.vncPassword)),
-  check_2925 = (value) => check_2926(value),
-  check_2926 = (value) =>
+  check_2927 = (value) => check_2928(value),
+  check_2928 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "environmentId" in value &&
     "app" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1973, unique_1974) => External[1002].test(unique_1973) || check_2(value[unique_1973]),
+      (unique_1975, unique_1976) => External[1003].test(unique_1975) || check_2(value[unique_1975]),
     ) &&
     check_6(value.environmentId) &&
     check_1382(value.app),
-  check_2927 = (value) => check_2928(value),
-  check_2928 = (value) =>
+  check_2929 = (value) => check_2930(value),
+  check_2930 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "app" in value &&
     "status" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1975, unique_1976) => External[1003].test(unique_1975) || check_2(value[unique_1975]),
+      (unique_1977, unique_1978) => External[1004].test(unique_1977) || check_2(value[unique_1977]),
     ) &&
     check_1382(value.app) &&
     check_986(value.status),
-  check_2929 = (value) => check_2930(value),
-  check_2930 = (value) =>
+  check_2931 = (value) => check_2932(value),
+  check_2932 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "ids" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1977, unique_1978) => External[1004].test(unique_1977) || check_2(value[unique_1977]),
+      (unique_1979, unique_1980) => External[1005].test(unique_1979) || check_2(value[unique_1979]),
     ) &&
     check_1639(value.ids),
-  check_2931 = (value) => check_2906(value),
-  check_2932 = (value) => check_2933(value),
-  check_2933 = (value) =>
+  check_2933 = (value) => check_2908(value),
+  check_2934 = (value) => check_2935(value),
+  check_2935 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -19660,7 +19675,7 @@ var External = [
     "command" in value &&
     "idempotencyKey" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1979, unique_1980) => External[1005].test(unique_1979) || check_2(value[unique_1979]),
+      (unique_1981, unique_1982) => External[1006].test(unique_1981) || check_2(value[unique_1981]),
     ) &&
     check_6(value.nodeId) &&
     check_6(value.command) &&
@@ -19680,8 +19695,8 @@ var External = [
     (value.turnSourceThreadId === void 0 ||
       !("turnSourceThreadId" in value) ||
       check_936(value.turnSourceThreadId)),
-  check_2934 = (value) => check_2935(value),
-  check_2935 = (value) =>
+  check_2936 = (value) => check_2937(value),
+  check_2937 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -19689,48 +19704,48 @@ var External = [
     "nodeId" in value &&
     "ok" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1981, unique_1982) => External[1006].test(unique_1981) || check_2(value[unique_1981]),
+      (unique_1983, unique_1984) => External[1007].test(unique_1983) || check_2(value[unique_1983]),
     ) &&
     check_6(value.id) &&
     check_6(value.nodeId) &&
     check_99(value.ok) &&
     (value.payload === void 0 || !("payload" in value) || check_326(value.payload)) &&
     (value.payloadJSON === void 0 || !("payloadJSON" in value) || check_277(value.payloadJSON)) &&
-    (value.error === void 0 || !("error" in value) || check_2936(value.error)),
-  check_2936 = (value) =>
+    (value.error === void 0 || !("error" in value) || check_2938(value.error)),
+  check_2938 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1983, unique_1984) => External[1007].test(unique_1983) || check_2(value[unique_1983]),
+      (unique_1985, unique_1986) => External[1008].test(unique_1985) || check_2(value[unique_1985]),
     ) &&
     (value.code === void 0 || !("code" in value) || check_65(value.code)) &&
     (value.message === void 0 || !("message" in value) || check_65(value.message)) &&
-    (value.details === void 0 || !("details" in value) || check_2937(value.details)),
-  check_2937 = (value) =>
+    (value.details === void 0 || !("details" in value) || check_2939(value.details)),
+  check_2939 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "capabilities" in value &&
     "state" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1985, unique_1986) => External[1008].test(unique_1985) || check_2(value[unique_1985]),
+      (unique_1987, unique_1988) => External[1009].test(unique_1987) || check_2(value[unique_1987]),
     ) &&
-    check_2938(value.capabilities) &&
-    check_2939(value.state),
-  check_2938 = (value) =>
+    check_2940(value.capabilities) &&
+    check_2941(value.state),
+  check_2940 = (value) =>
     Array.isArray(value) &&
-    value.every((unique_1987, index) => check_6(unique_1987)) &&
+    value.every((unique_1989, index) => check_6(unique_1989)) &&
     value.length >= 1 &&
     new Set(value.map(Hash)).size === value.length,
-  check_2939 = (value) =>
+  check_2941 = (value) =>
     value === "not-determined" ||
     value === "denied" ||
     value === "restart-required" ||
     value === "stale-grant" ||
     value === "disabled-in-openclaw",
-  check_2940 = (value) => check_2941(value),
-  check_2941 = (value) =>
+  check_2942 = (value) => check_2943(value),
+  check_2943 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -19739,56 +19754,56 @@ var External = [
     "seq" in value &&
     "chunk" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1988, unique_1989) => External[1009].test(unique_1988) || check_2(value[unique_1988]),
+      (unique_1990, unique_1991) => External[1010].test(unique_1990) || check_2(value[unique_1990]),
     ) &&
     check_6(value.invokeId) &&
     check_6(value.nodeId) &&
     check_8(value.seq) &&
-    check_2942(value.chunk),
-  check_2942 = (value) =>
+    check_2944(value.chunk),
+  check_2944 = (value) =>
     typeof value == "string" &&
     (value.length <= 16384 || (value.length <= 32768 && CodePointCount(value) <= 16384)),
-  check_2943 = (value) => check_2944(value),
-  check_2944 = (value) =>
+  check_2945 = (value) => check_2946(value),
+  check_2946 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "event" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1990, unique_1991) => External[1010].test(unique_1990) || check_2(value[unique_1990]),
+      (unique_1992, unique_1993) => External[1011].test(unique_1992) || check_2(value[unique_1992]),
     ) &&
     check_6(value.event) &&
     (value.payload === void 0 || !("payload" in value) || check_326(value.payload)) &&
     (value.payloadJSON === void 0 || !("payloadJSON" in value) || check_277(value.payloadJSON)),
-  check_2945 = (value) => check_2946(value),
-  check_2946 = (value) => check_2947(value) || check_2951(value),
-  check_2947 = (value) =>
+  check_2947 = (value) => check_2948(value),
+  check_2948 = (value) => check_2949(value) || check_2953(value),
+  check_2949 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "idleSeconds" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1992, unique_1993) => External[1011].test(unique_1992) || check_2(value[unique_1992]),
+      (unique_1994, unique_1995) => External[1012].test(unique_1994) || check_2(value[unique_1994]),
     ) &&
-    check_2948(value.idleSeconds) &&
-    (value.source === void 0 || !("source" in value) || check_2949(value.source)) &&
+    check_2950(value.idleSeconds) &&
+    (value.source === void 0 || !("source" in value) || check_2951(value.source)) &&
     (value.saturated === void 0 || !("saturated" in value) || check_64(value.saturated)),
-  check_2948 = (value) =>
+  check_2950 = (value) =>
     Number.isInteger(value) &&
     (!(Number.isFinite(value) || typeof value == "bigint") || (value >= 0 && value <= 2592e3)),
-  check_2949 = (value) => check_2950(value) || check_73(value),
-  check_2950 = (value) => typeof value == "string" && value === "app",
-  check_2951 = (value) =>
+  check_2951 = (value) => check_2952(value) || check_73(value),
+  check_2952 = (value) => typeof value == "string" && value === "app",
+  check_2953 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "action" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1994, unique_1995) => External[1012].test(unique_1994) || check_2(value[unique_1994]),
+      (unique_1996, unique_1997) => External[1013].test(unique_1996) || check_2(value[unique_1996]),
     ) &&
     check_380(value.action),
-  check_2952 = (value) => check_2953(value),
-  check_2953 = (value) =>
+  check_2954 = (value) => check_2955(value),
+  check_2955 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -19796,10 +19811,10 @@ var External = [
     "memoryTotalBytes" in value &&
     "memoryFreeBytes" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_1996, unique_1997) => External[1013].test(unique_1996) || check_2(value[unique_1996]),
+      (unique_1998, unique_1999) => External[1014].test(unique_1998) || check_2(value[unique_1998]),
     ) &&
-    check_2954(value.cpuCount) &&
-    (value.loadAverage === void 0 || !("loadAverage" in value) || check_2955(value.loadAverage)) &&
+    check_2956(value.cpuCount) &&
+    (value.loadAverage === void 0 || !("loadAverage" in value) || check_2957(value.loadAverage)) &&
     check_8(value.memoryTotalBytes) &&
     check_8(value.memoryFreeBytes) &&
     (value.diskTotalBytes === void 0 ||
@@ -19808,90 +19823,90 @@ var External = [
     (value.diskAvailableBytes === void 0 ||
       !("diskAvailableBytes" in value) ||
       check_431(value.diskAvailableBytes)) &&
-    External[1014].check(value),
-  check_2954 = (value) =>
+    External[1015].check(value),
+  check_2956 = (value) =>
     Number.isInteger(value) &&
     (!(Number.isFinite(value) || typeof value == "bigint") || (value >= 1 && value <= 4096)),
-  check_2955 = (value) =>
+  check_2957 = (value) =>
     Array.isArray(value) &&
-    value.every((unique_1998, unique_1999) => unique_1999 < 3 || check_2(unique_1998)) &&
-    (value.length <= 0 || check_2956(value[0])) &&
-    (value.length <= 1 || check_2956(value[1])) &&
-    (value.length <= 2 || check_2956(value[2])) &&
+    value.every((unique_2000, unique_2001) => unique_2001 < 3 || check_2(unique_2000)) &&
+    (value.length <= 0 || check_2958(value[0])) &&
+    (value.length <= 1 || check_2958(value[1])) &&
+    (value.length <= 2 || check_2958(value[2])) &&
     value.length >= 3,
-  check_2956 = (value) => Number.isFinite(value) && value >= 0 && value <= 1e5,
-  check_2957 = (value) => check_2958(value),
-  check_2958 = (value) =>
+  check_2958 = (value) => Number.isFinite(value) && value >= 0 && value <= 1e5,
+  check_2959 = (value) => check_2960(value),
+  check_2960 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2000, unique_2001) => External[1015].test(unique_2000) || check_2(value[unique_2000]),
+      (unique_2002, unique_2003) => External[1016].test(unique_2002) || check_2(value[unique_2002]),
     ) &&
-    (value.maxItems === void 0 || !("maxItems" in value) || check_2959(value.maxItems)),
-  check_2959 = (value) =>
+    (value.maxItems === void 0 || !("maxItems" in value) || check_2961(value.maxItems)),
+  check_2961 = (value) =>
     Number.isInteger(value) &&
     (!(Number.isFinite(value) || typeof value == "bigint") || (value >= 1 && value <= 10)),
-  check_2960 = (value) => check_2961(value),
-  check_2961 = (value) =>
+  check_2962 = (value) => check_2963(value),
+  check_2963 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "nodeId" in value &&
     "type" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2002, unique_2003) => External[1016].test(unique_2002) || check_2(value[unique_2002]),
-    ) &&
-    check_6(value.nodeId) &&
-    check_2962(value.type) &&
-    (value.priority === void 0 || !("priority" in value) || check_2963(value.priority)) &&
-    (value.expiresInMs === void 0 || !("expiresInMs" in value) || check_2964(value.expiresInMs)) &&
-    (value.wake === void 0 || !("wake" in value) || check_64(value.wake)),
-  check_2962 = (value) =>
-    typeof value == "string" && (value === "status.request" || value === "location.request"),
-  check_2963 = (value) => typeof value == "string" && (value === "normal" || value === "high"),
-  check_2964 = (value) =>
-    Number.isInteger(value) &&
-    (!(Number.isFinite(value) || typeof value == "bigint") || (value >= 1e3 && value <= 864e5)),
-  check_2965 = (value) => check_208(value),
-  check_2966 = (value) => check_1798(value),
-  check_2967 = (value) => check_1798(value),
-  check_2968 = (value) => check_2969(value),
-  check_2969 = (value) =>
-    typeof value == "object" &&
-    value !== null &&
-    !Array.isArray(value) &&
-    "deviceId" in value &&
-    Object.getOwnPropertyNames(value).every(
       (unique_2004, unique_2005) => External[1017].test(unique_2004) || check_2(value[unique_2004]),
     ) &&
-    check_6(value.deviceId),
+    check_6(value.nodeId) &&
+    check_2964(value.type) &&
+    (value.priority === void 0 || !("priority" in value) || check_2965(value.priority)) &&
+    (value.expiresInMs === void 0 || !("expiresInMs" in value) || check_2966(value.expiresInMs)) &&
+    (value.wake === void 0 || !("wake" in value) || check_64(value.wake)),
+  check_2964 = (value) =>
+    typeof value == "string" && (value === "status.request" || value === "location.request"),
+  check_2965 = (value) => typeof value == "string" && (value === "normal" || value === "high"),
+  check_2966 = (value) =>
+    Number.isInteger(value) &&
+    (!(Number.isFinite(value) || typeof value == "bigint") || (value >= 1e3 && value <= 864e5)),
+  check_2967 = (value) => check_208(value),
+  check_2968 = (value) => check_1798(value),
+  check_2969 = (value) => check_1798(value),
   check_2970 = (value) => check_2971(value),
   check_2971 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
-    "code" in value &&
+    "deviceId" in value &&
     Object.getOwnPropertyNames(value).every(
       (unique_2006, unique_2007) => External[1018].test(unique_2006) || check_2(value[unique_2006]),
     ) &&
-    check_2972(value.code) &&
+    check_6(value.deviceId),
+  check_2972 = (value) => check_2973(value),
+  check_2973 = (value) =>
+    typeof value == "object" &&
+    value !== null &&
+    !Array.isArray(value) &&
+    "code" in value &&
+    Object.getOwnPropertyNames(value).every(
+      (unique_2008, unique_2009) => External[1019].test(unique_2008) || check_2(value[unique_2008]),
+    ) &&
+    check_2974(value.code) &&
     (value.requestId === void 0 || !("requestId" in value) || check_65(value.requestId)) &&
-    (value.decision === void 0 || !("decision" in value) || check_2973(value.decision)),
-  check_2972 = (value) =>
+    (value.decision === void 0 || !("decision" in value) || check_2975(value.decision)),
+  check_2974 = (value) =>
     typeof value == "string" &&
     (value.length >= 16 || (value.length >= 8 && CodePointCount(value) >= 8)) &&
     (value.length <= 16 || (value.length <= 32 && CodePointCount(value) <= 16)),
-  check_2973 = (value) => check_2974(value) || check_2975(value),
-  check_2974 = (value) => typeof value == "string" && value === "approve",
-  check_2975 = (value) => typeof value == "string" && value === "reject",
-  check_2976 = (value) => check_2977(value),
-  check_2977 = (value) =>
+  check_2975 = (value) => check_2976(value) || check_2977(value),
+  check_2976 = (value) => typeof value == "string" && value === "approve",
+  check_2977 = (value) => typeof value == "string" && value === "reject",
+  check_2978 = (value) => check_2979(value),
+  check_2979 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2008, unique_2009) => External[1019].test(unique_2008) || check_2(value[unique_2008]),
+      (unique_2010, unique_2011) => External[1020].test(unique_2010) || check_2(value[unique_2010]),
     ) &&
     (value.publicUrl === void 0 || !("publicUrl" in value) || check_65(value.publicUrl)) &&
     (value.preferRemoteUrl === void 0 ||
@@ -19900,45 +19915,32 @@ var External = [
     (value.includeQr === void 0 || !("includeQr" in value) || check_64(value.includeQr)) &&
     (value.bootstrapProfile === void 0 ||
       !("bootstrapProfile" in value) ||
-      check_2978(value.bootstrapProfile)) &&
+      check_2980(value.bootstrapProfile)) &&
     (value.joinUrl === void 0 || !("joinUrl" in value) || check_331(value.joinUrl)),
-  check_2978 = (value) =>
-    typeof value == "string" && (value === "limited" || value === "node" || value === "voice-node"),
-  check_2979 = (value) => check_2980(value),
   check_2980 = (value) =>
-    typeof value == "object" &&
-    value !== null &&
-    !Array.isArray(value) &&
-    "setupId" in value &&
-    Object.getOwnPropertyNames(value).every(
-      (unique_2010, unique_2011) => External[1020].test(unique_2010) || check_2(value[unique_2010]),
-    ) &&
-    check_23(value.setupId),
+    typeof value == "string" && (value === "limited" || value === "node" || value === "voice-node"),
   check_2981 = (value) => check_2982(value),
   check_2982 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
-    "deviceId" in value &&
-    "label" in value &&
+    "setupId" in value &&
     Object.getOwnPropertyNames(value).every(
       (unique_2012, unique_2013) => External[1021].test(unique_2012) || check_2(value[unique_2012]),
     ) &&
-    check_6(value.deviceId) &&
-    check_853(value.label),
+    check_23(value.setupId),
   check_2983 = (value) => check_2984(value),
   check_2984 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "deviceId" in value &&
-    "role" in value &&
+    "label" in value &&
     Object.getOwnPropertyNames(value).every(
       (unique_2014, unique_2015) => External[1022].test(unique_2014) || check_2(value[unique_2014]),
     ) &&
     check_6(value.deviceId) &&
-    check_6(value.role) &&
-    (value.scopes === void 0 || !("scopes" in value) || check_1217(value.scopes)),
+    check_853(value.label),
   check_2985 = (value) => check_2986(value),
   check_2986 = (value) =>
     typeof value == "object" &&
@@ -19950,107 +19952,120 @@ var External = [
       (unique_2016, unique_2017) => External[1023].test(unique_2016) || check_2(value[unique_2016]),
     ) &&
     check_6(value.deviceId) &&
+    check_6(value.role) &&
+    (value.scopes === void 0 || !("scopes" in value) || check_1217(value.scopes)),
+  check_2987 = (value) => check_2988(value),
+  check_2988 = (value) =>
+    typeof value == "object" &&
+    value !== null &&
+    !Array.isArray(value) &&
+    "deviceId" in value &&
+    "role" in value &&
+    Object.getOwnPropertyNames(value).every(
+      (unique_2018, unique_2019) => External[1024].test(unique_2018) || check_2(value[unique_2018]),
+    ) &&
+    check_6(value.deviceId) &&
     check_6(value.role),
-  check_2987 = (value) => check_2906(value),
-  check_2988 = (value) => check_2989(value),
-  check_2989 = (value) =>
+  check_2989 = (value) => check_2908(value),
+  check_2990 = (value) => check_2991(value),
+  check_2991 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "nodeId" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2018, unique_2019) => External[1024].test(unique_2018) || check_2(value[unique_2018]),
+      (unique_2020, unique_2021) => External[1025].test(unique_2020) || check_2(value[unique_2020]),
     ) &&
     check_6(value.nodeId) &&
-    (value.file === void 0 || !("file" in value) || check_2990(value.file)) &&
-    (value.native === void 0 || !("native" in value) || check_2991(value.native)) &&
+    (value.file === void 0 || !("file" in value) || check_2992(value.file)) &&
+    (value.native === void 0 || !("native" in value) || check_2993(value.native)) &&
     (value.baseHash === void 0 || !("baseHash" in value) || check_65(value.baseHash)) &&
-    [check_2997(value), check_2999(value)].reduce(
-      (result, unique_2027, _) => (unique_2027 === !0 ? result + 1 : result),
+    [check_2999(value), check_3001(value)].reduce(
+      (result, unique_2029, _) => (unique_2029 === !0 ? result + 1 : result),
       0,
     ) === 1,
-  check_2990 = (value) =>
+  check_2992 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "version" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2020, unique_2021) => External[1025].test(unique_2020) || check_2(value[unique_2020]),
+      (unique_2022, unique_2023) => External[1026].test(unique_2022) || check_2(value[unique_2022]),
     ) &&
     check_103(value.version) &&
     (value.socket === void 0 || !("socket" in value) || check_1812(value.socket)) &&
     (value.defaults === void 0 || !("defaults" in value) || check_1813(value.defaults)) &&
     (value.agents === void 0 || !("agents" in value) || check_1814(value.agents)),
-  check_2991 = (value) =>
+  check_2993 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "rules" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2022, unique_2023) => External[1026].test(unique_2022) || check_2(value[unique_2022]),
+      (unique_2024, unique_2025) => External[1027].test(unique_2024) || check_2(value[unique_2024]),
     ) &&
     (value.defaultAction === void 0 ||
       !("defaultAction" in value) ||
-      check_2992(value.defaultAction)) &&
-    check_2994(value.rules),
-  check_2992 = (value) => check_1680(value) || check_43(value) || check_2993(value),
-  check_2993 = (value) => typeof value == "string" && value === "prompt",
-  check_2994 = (value) =>
-    Array.isArray(value) && value.every((unique_2024, index) => check_2995(unique_2024)),
-  check_2995 = (value) =>
+      check_2994(value.defaultAction)) &&
+    check_2996(value.rules),
+  check_2994 = (value) => check_1680(value) || check_43(value) || check_2995(value),
+  check_2995 = (value) => typeof value == "string" && value === "prompt",
+  check_2996 = (value) =>
+    Array.isArray(value) && value.every((unique_2026, index) => check_2997(unique_2026)),
+  check_2997 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "pattern" in value &&
     "action" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2025, unique_2026) => External[1027].test(unique_2025) || check_2(value[unique_2025]),
+      (unique_2027, unique_2028) => External[1028].test(unique_2027) || check_2(value[unique_2027]),
     ) &&
     check_6(value.pattern) &&
-    check_2996(value.action) &&
+    check_2998(value.action) &&
     (value.shells === void 0 || !("shells" in value) || check_1217(value.shells)) &&
     (value.description === void 0 || !("description" in value) || check_277(value.description)) &&
     (value.enabled === void 0 || !("enabled" in value) || check_64(value.enabled)),
-  check_2996 = (value) => check_1680(value) || check_43(value) || check_2993(value),
-  check_2997 = (value) =>
-    (!(typeof value == "object" && value !== null && !Array.isArray(value)) || "file" in value) &&
-    !check_2998(value),
-  check_2998 = (value) =>
-    !(typeof value == "object" && value !== null && !Array.isArray(value)) || "native" in value,
+  check_2998 = (value) => check_1680(value) || check_43(value) || check_2995(value),
   check_2999 = (value) =>
-    (!(typeof value == "object" && value !== null && !Array.isArray(value)) ||
-      ("native" in value && "baseHash" in value)) &&
+    (!(typeof value == "object" && value !== null && !Array.isArray(value)) || "file" in value) &&
     !check_3000(value),
   check_3000 = (value) =>
-    !(typeof value == "object" && value !== null && !Array.isArray(value)) || "file" in value,
-  check_3001 = (value) => check_3002(value),
+    !(typeof value == "object" && value !== null && !Array.isArray(value)) || "native" in value,
+  check_3001 = (value) =>
+    (!(typeof value == "object" && value !== null && !Array.isArray(value)) ||
+      ("native" in value && "baseHash" in value)) &&
+    !check_3002(value),
   check_3002 = (value) =>
+    !(typeof value == "object" && value !== null && !Array.isArray(value)) || "file" in value,
+  check_3003 = (value) => check_3004(value),
+  check_3004 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2028, unique_2029) => External[1028].test(unique_2028) || check_2(value[unique_2028]),
+      (unique_2030, unique_2031) => External[1029].test(unique_2030) || check_2(value[unique_2030]),
     ) &&
     (value.path === void 0 || !("path" in value) || check_277(value.path)) &&
     (value.exists === void 0 || !("exists" in value) || check_64(value.exists)) &&
     (value.hash === void 0 || !("hash" in value) || check_277(value.hash)) &&
-    (value.file === void 0 || !("file" in value) || check_2990(value.file)) &&
+    (value.file === void 0 || !("file" in value) || check_2992(value.file)) &&
     (value.resolvedDefaults === void 0 ||
       !("resolvedDefaults" in value) ||
-      check_3003(value.resolvedDefaults)) &&
+      check_3005(value.resolvedDefaults)) &&
     (value.enabled === void 0 || !("enabled" in value) || check_64(value.enabled)) &&
     (value.baseHash === void 0 || !("baseHash" in value) || check_65(value.baseHash)) &&
     (value.defaultAction === void 0 ||
       !("defaultAction" in value) ||
-      check_2992(value.defaultAction)) &&
-    (value.rules === void 0 || !("rules" in value) || check_3004(value.rules)) &&
-    (value.constraints === void 0 || !("constraints" in value) || check_3005(value.constraints)) &&
+      check_2994(value.defaultAction)) &&
+    (value.rules === void 0 || !("rules" in value) || check_3006(value.rules)) &&
+    (value.constraints === void 0 || !("constraints" in value) || check_3007(value.constraints)) &&
     (value.message === void 0 || !("message" in value) || check_277(value.message)) &&
-    [check_3006(value), check_3014(value), check_3020(value)].reduce(
-      (result, unique_2035, _) => (unique_2035 === !0 ? result + 1 : result),
+    [check_3008(value), check_3016(value), check_3022(value)].reduce(
+      (result, unique_2037, _) => (unique_2037 === !0 ? result + 1 : result),
       0,
     ) === 1,
-  check_3003 = (value) =>
+  check_3005 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -20059,20 +20074,20 @@ var External = [
     "askFallback" in value &&
     "autoAllowSkills" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2030, unique_2031) => External[1029].test(unique_2030) || check_2(value[unique_2030]),
+      (unique_2032, unique_2033) => External[1030].test(unique_2032) || check_2(value[unique_2032]),
     ) &&
     check_1833(value.security) &&
     check_1835(value.ask) &&
     check_1833(value.askFallback) &&
     check_99(value.autoAllowSkills),
-  check_3004 = (value) =>
-    Array.isArray(value) && value.every((unique_2032, index) => check_2995(unique_2032)),
-  check_3005 = (value) =>
+  check_3006 = (value) =>
+    Array.isArray(value) && value.every((unique_2034, index) => check_2997(unique_2034)),
+  check_3007 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2033, unique_2034) => External[1030].test(unique_2033) || check_2(value[unique_2033]),
+      (unique_2035, unique_2036) => External[1031].test(unique_2035) || check_2(value[unique_2035]),
     ) &&
     (value.baseHashRequired === void 0 ||
       !("baseHashRequired" in value) ||
@@ -20086,95 +20101,95 @@ var External = [
     (value.dangerousAllowRulesAllowed === void 0 ||
       !("dangerousAllowRulesAllowed" in value) ||
       check_64(value.dangerousAllowRulesAllowed)),
-  check_3006 = (value) =>
+  check_3008 = (value) =>
     (!(typeof value == "object" && value !== null && !Array.isArray(value)) ||
       ("path" in value && "exists" in value && "hash" in value && "file" in value)) &&
-    !check_3007(value),
-  check_3007 = (value) =>
-    check_3008(value) ||
-    check_3009(value) ||
+    !check_3009(value),
+  check_3009 = (value) =>
     check_3010(value) ||
     check_3011(value) ||
     check_3012(value) ||
-    check_3013(value),
-  check_3008 = (value) =>
-    !(typeof value == "object" && value !== null && !Array.isArray(value)) || "enabled" in value,
-  check_3009 = (value) =>
-    !(typeof value == "object" && value !== null && !Array.isArray(value)) || "baseHash" in value,
+    check_3013(value) ||
+    check_3014(value) ||
+    check_3015(value),
   check_3010 = (value) =>
-    !(typeof value == "object" && value !== null && !Array.isArray(value)) ||
-    "defaultAction" in value,
+    !(typeof value == "object" && value !== null && !Array.isArray(value)) || "enabled" in value,
   check_3011 = (value) =>
-    !(typeof value == "object" && value !== null && !Array.isArray(value)) || "rules" in value,
+    !(typeof value == "object" && value !== null && !Array.isArray(value)) || "baseHash" in value,
   check_3012 = (value) =>
     !(typeof value == "object" && value !== null && !Array.isArray(value)) ||
-    "constraints" in value,
+    "defaultAction" in value,
   check_3013 = (value) =>
-    !(typeof value == "object" && value !== null && !Array.isArray(value)) || "message" in value,
+    !(typeof value == "object" && value !== null && !Array.isArray(value)) || "rules" in value,
   check_3014 = (value) =>
+    !(typeof value == "object" && value !== null && !Array.isArray(value)) ||
+    "constraints" in value,
+  check_3015 = (value) =>
+    !(typeof value == "object" && value !== null && !Array.isArray(value)) || "message" in value,
+  check_3016 = (value) =>
     (!(typeof value == "object" && value !== null && !Array.isArray(value)) ||
       ("enabled" in value &&
         "hash" in value &&
         "defaultAction" in value &&
         "rules" in value &&
         check_524(value.enabled) &&
-        check_3015(value.hash))) &&
-    !check_3016(value),
-  check_3015 = (value) =>
+        check_3017(value.hash))) &&
+    !check_3018(value),
+  check_3017 = (value) =>
     typeof value != "string" ||
     value.length >= 2 ||
     (value.length >= 1 && CodePointCount(value) >= 1),
-  check_3016 = (value) =>
-    check_3017(value) ||
-    check_3018(value) ||
-    check_3000(value) ||
-    check_3019(value) ||
-    check_3013(value),
-  check_3017 = (value) =>
-    !(typeof value == "object" && value !== null && !Array.isArray(value)) || "path" in value,
   check_3018 = (value) =>
-    !(typeof value == "object" && value !== null && !Array.isArray(value)) || "exists" in value,
+    check_3019(value) ||
+    check_3020(value) ||
+    check_3002(value) ||
+    check_3021(value) ||
+    check_3015(value),
   check_3019 = (value) =>
+    !(typeof value == "object" && value !== null && !Array.isArray(value)) || "path" in value,
+  check_3020 = (value) =>
+    !(typeof value == "object" && value !== null && !Array.isArray(value)) || "exists" in value,
+  check_3021 = (value) =>
     !(typeof value == "object" && value !== null && !Array.isArray(value)) ||
     "resolvedDefaults" in value,
-  check_3020 = (value) =>
-    (!(typeof value == "object" && value !== null && !Array.isArray(value)) ||
-      ("enabled" in value && check_3021(value.enabled))) &&
-    !check_3022(value),
-  check_3021 = (value) => value === !1,
   check_3022 = (value) =>
-    check_3017(value) ||
-    check_3018(value) ||
-    check_3023(value) ||
-    check_3000(value) ||
+    (!(typeof value == "object" && value !== null && !Array.isArray(value)) ||
+      ("enabled" in value && check_3023(value.enabled))) &&
+    !check_3024(value),
+  check_3023 = (value) => value === !1,
+  check_3024 = (value) =>
     check_3019(value) ||
-    check_3009(value) ||
-    check_3010(value) ||
+    check_3020(value) ||
+    check_3025(value) ||
+    check_3002(value) ||
+    check_3021(value) ||
     check_3011(value) ||
-    check_3012(value),
-  check_3023 = (value) =>
-    !(typeof value == "object" && value !== null && !Array.isArray(value)) || "hash" in value,
-  check_3024 = (value) => check_3025(value),
+    check_3012(value) ||
+    check_3013(value) ||
+    check_3014(value),
   check_3025 = (value) =>
+    !(typeof value == "object" && value !== null && !Array.isArray(value)) || "hash" in value,
+  check_3026 = (value) => check_3027(value),
+  check_3027 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2036, unique_2037) => External[1031].test(unique_2036) || check_2(value[unique_2036]),
+      (unique_2038, unique_2039) => External[1032].test(unique_2038) || check_2(value[unique_2038]),
     ) &&
     (value.overview === void 0 || !("overview" in value) || check_64(value.overview)) &&
     (value.includeCategoryEntries === void 0 ||
       !("includeCategoryEntries" in value) ||
       check_64(value.includeCategoryEntries)) &&
     (value.query === void 0 || !("query" in value) || check_1163(value.query)) &&
-    (value.category === void 0 || !("category" in value) || check_3026(value.category)) &&
+    (value.category === void 0 || !("category" in value) || check_3028(value.category)) &&
     (value.featured === void 0 || !("featured" in value) || check_64(value.featured)) &&
     (value.limit === void 0 || !("limit" in value) || check_644(value.limit)),
-  check_3026 = (value) =>
+  check_3028 = (value) =>
     typeof value == "string" &&
     (value.length <= 40 || (value.length <= 80 && CodePointCount(value) <= 40)),
-  check_3027 = (value) => check_3028(value),
-  check_3028 = (value) =>
+  check_3029 = (value) => check_3030(value),
+  check_3030 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -20184,19 +20199,19 @@ var External = [
     "manifest" in value &&
     "files" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2038, unique_2039) => External[1032].test(unique_2038) || check_2(value[unique_2038]),
+      (unique_2040, unique_2041) => External[1033].test(unique_2040) || check_2(value[unique_2040]),
     ) &&
     check_1004(value.name) &&
-    (value.description === void 0 || !("description" in value) || check_3029(value.description)) &&
+    (value.description === void 0 || !("description" in value) || check_3031(value.description)) &&
     check_23(value.version) &&
-    check_3030(value.scope) &&
-    check_3032(value.manifest) &&
-    check_3033(value.files) &&
+    check_3032(value.scope) &&
+    check_3034(value.manifest) &&
+    check_3035(value.files) &&
     (value.avatar === void 0 || !("avatar" in value) || check_96(value.avatar)),
-  check_3029 = (value) =>
+  check_3031 = (value) =>
     typeof value == "string" &&
     (value.length <= 64e3 || (value.length <= 128e3 && CodePointCount(value) <= 64e3)),
-  check_3030 = (value) =>
+  check_3032 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -20205,60 +20220,60 @@ var External = [
     "output" in value &&
     "authority" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2040, unique_2041) => External[1033].test(unique_2040) || check_2(value[unique_2040]),
+      (unique_2042, unique_2043) => External[1034].test(unique_2042) || check_2(value[unique_2042]),
     ) &&
-    check_3031(value.input) &&
-    check_3031(value.job) &&
-    check_3031(value.output) &&
-    check_3031(value.authority),
-  check_3031 = (value) =>
+    check_3033(value.input) &&
+    check_3033(value.job) &&
+    check_3033(value.output) &&
+    check_3033(value.authority),
+  check_3033 = (value) =>
     typeof value == "string" &&
     (value.length <= 64e3 || (value.length <= 128e3 && CodePointCount(value) <= 64e3)),
-  check_3032 = (value) =>
+  check_3034 = (value) =>
     typeof value == "string" &&
     (value.length <= 256e3 || (value.length <= 512e3 && CodePointCount(value) <= 256e3)),
-  check_3033 = (value) =>
+  check_3035 = (value) =>
     Array.isArray(value) &&
-    value.every((unique_2042, index) => check_3034(unique_2042)) &&
+    value.every((unique_2044, index) => check_3036(unique_2044)) &&
     value.length <= 64,
-  check_3034 = (value) =>
+  check_3036 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "path" in value &&
     "content" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2043, unique_2044) => External[1034].test(unique_2043) || check_2(value[unique_2043]),
-    ) &&
-    check_50(value.path) &&
-    check_3032(value.content),
-  check_3035 = (value) => check_3036(value),
-  check_3036 = (value) =>
-    typeof value == "object" &&
-    value !== null &&
-    !Array.isArray(value) &&
-    "agentId" in value &&
-    Object.getOwnPropertyNames(value).every(
       (unique_2045, unique_2046) => External[1035].test(unique_2045) || check_2(value[unique_2045]),
     ) &&
-    check_853(value.agentId) &&
-    (value.sourceSessionKey === void 0 ||
-      !("sourceSessionKey" in value) ||
-      check_96(value.sourceSessionKey)),
+    check_50(value.path) &&
+    check_3034(value.content),
   check_3037 = (value) => check_3038(value),
   check_3038 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "agentId" in value &&
-    "draftId" in value &&
     Object.getOwnPropertyNames(value).every(
       (unique_2047, unique_2048) => External[1036].test(unique_2047) || check_2(value[unique_2047]),
     ) &&
     check_853(value.agentId) &&
-    check_2150(value.draftId),
+    (value.sourceSessionKey === void 0 ||
+      !("sourceSessionKey" in value) ||
+      check_96(value.sourceSessionKey)),
   check_3039 = (value) => check_3040(value),
   check_3040 = (value) =>
+    typeof value == "object" &&
+    value !== null &&
+    !Array.isArray(value) &&
+    "agentId" in value &&
+    "draftId" in value &&
+    Object.getOwnPropertyNames(value).every(
+      (unique_2049, unique_2050) => External[1037].test(unique_2049) || check_2(value[unique_2049]),
+    ) &&
+    check_853(value.agentId) &&
+    check_2150(value.draftId),
+  check_3041 = (value) => check_3042(value),
+  check_3042 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -20267,34 +20282,19 @@ var External = [
     "content" in value &&
     "expectedRevision" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2049, unique_2050) => External[1037].test(unique_2049) || check_2(value[unique_2049]),
-    ) &&
-    check_853(value.agentId) &&
-    check_2150(value.draftId) &&
-    check_3041(value.content) &&
-    check_61(value.expectedRevision),
-  check_3041 = (value) =>
-    typeof value == "string" &&
-    (value.length <= 1e6 || (value.length <= 2e6 && CodePointCount(value) <= 1e6)),
-  check_3042 = (value) => check_3043(value),
-  check_3043 = (value) =>
-    check_3044(value) || check_3045(value) || check_3046(value) || check_3047(value),
-  check_3044 = (value) =>
-    typeof value == "object" &&
-    value !== null &&
-    !Array.isArray(value) &&
-    "agentId" in value &&
-    "draftId" in value &&
-    "sourceSessionKey" in value &&
-    "action" in value &&
-    Object.getOwnPropertyNames(value).every(
       (unique_2051, unique_2052) => External[1038].test(unique_2051) || check_2(value[unique_2051]),
     ) &&
     check_853(value.agentId) &&
     check_2150(value.draftId) &&
-    check_50(value.sourceSessionKey) &&
-    check_1078(value.action),
+    check_3043(value.content) &&
+    check_61(value.expectedRevision),
+  check_3043 = (value) =>
+    typeof value == "string" &&
+    (value.length <= 1e6 || (value.length <= 2e6 && CodePointCount(value) <= 1e6)),
+  check_3044 = (value) => check_3045(value),
   check_3045 = (value) =>
+    check_3046(value) || check_3047(value) || check_3048(value) || check_3049(value),
+  check_3046 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -20308,8 +20308,8 @@ var External = [
     check_853(value.agentId) &&
     check_2150(value.draftId) &&
     check_50(value.sourceSessionKey) &&
-    check_373(value.action),
-  check_3046 = (value) =>
+    check_1078(value.action),
+  check_3047 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -20317,16 +20317,14 @@ var External = [
     "draftId" in value &&
     "sourceSessionKey" in value &&
     "action" in value &&
-    "requestId" in value &&
     Object.getOwnPropertyNames(value).every(
       (unique_2055, unique_2056) => External[1040].test(unique_2055) || check_2(value[unique_2055]),
     ) &&
     check_853(value.agentId) &&
     check_2150(value.draftId) &&
     check_50(value.sourceSessionKey) &&
-    check_2697(value.action) &&
-    check_2150(value.requestId),
-  check_3047 = (value) =>
+    check_373(value.action),
+  check_3048 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -20341,27 +20339,44 @@ var External = [
     check_853(value.agentId) &&
     check_2150(value.draftId) &&
     check_50(value.sourceSessionKey) &&
-    check_1080(value.action) &&
+    check_2697(value.action) &&
     check_2150(value.requestId),
-  check_3048 = (value) => check_3049(value),
   check_3049 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "agentId" in value &&
     "draftId" in value &&
+    "sourceSessionKey" in value &&
+    "action" in value &&
+    "requestId" in value &&
     Object.getOwnPropertyNames(value).every(
       (unique_2059, unique_2060) => External[1042].test(unique_2059) || check_2(value[unique_2059]),
     ) &&
     check_853(value.agentId) &&
     check_2150(value.draftId) &&
-    (value.choices === void 0 || !("choices" in value) || check_3050(value.choices)) &&
+    check_50(value.sourceSessionKey) &&
+    check_1080(value.action) &&
+    check_2150(value.requestId),
+  check_3050 = (value) => check_3051(value),
+  check_3051 = (value) =>
+    typeof value == "object" &&
+    value !== null &&
+    !Array.isArray(value) &&
+    "agentId" in value &&
+    "draftId" in value &&
+    Object.getOwnPropertyNames(value).every(
+      (unique_2061, unique_2062) => External[1043].test(unique_2061) || check_2(value[unique_2061]),
+    ) &&
+    check_853(value.agentId) &&
+    check_2150(value.draftId) &&
+    (value.choices === void 0 || !("choices" in value) || check_3052(value.choices)) &&
     (value.checkPublication === void 0 ||
       !("checkPublication" in value) ||
       check_64(value.checkPublication)) &&
     (value.reviewToken === void 0 || !("reviewToken" in value) || check_230(value.reviewToken)) &&
-    (value.attemptId === void 0 || !("attemptId" in value) || check_3053(value.attemptId)),
-  check_3050 = (value) =>
+    (value.attemptId === void 0 || !("attemptId" in value) || check_3055(value.attemptId)),
+  check_3052 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -20369,23 +20384,23 @@ var External = [
     "description" in value &&
     "excluded" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2061, unique_2062) => External[1043].test(unique_2061) || check_2(value[unique_2061]),
+      (unique_2063, unique_2064) => External[1044].test(unique_2063) || check_2(value[unique_2063]),
     ) &&
     check_1004(value.name) &&
     (value.displayName === void 0 || !("displayName" in value) || check_264(value.displayName)) &&
-    check_3031(value.description) &&
-    check_3051(value.excluded),
-  check_3051 = (value) =>
+    check_3033(value.description) &&
+    check_3053(value.excluded),
+  check_3053 = (value) =>
     Array.isArray(value) &&
-    value.every((unique_2063, index) => check_3052(unique_2063)) &&
+    value.every((unique_2065, index) => check_3054(unique_2065)) &&
     value.length <= 128,
-  check_3052 = (value) =>
+  check_3054 = (value) =>
     typeof value == "string" &&
     (value.length >= 2 || (value.length >= 1 && CodePointCount(value) >= 1)) &&
     (value.length <= 640 || (value.length <= 1280 && CodePointCount(value) <= 640)),
-  check_3053 = (value) => typeof value == "string" && External[1044].test(value),
-  check_3054 = (value) => check_3055(value),
-  check_3055 = (value) =>
+  check_3055 = (value) => typeof value == "string" && External[1045].test(value),
+  check_3056 = (value) => check_3057(value),
+  check_3057 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -20393,26 +20408,26 @@ var External = [
     "draftId" in value &&
     "reviewToken" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2064, unique_2065) => External[1045].test(unique_2064) || check_2(value[unique_2064]),
+      (unique_2066, unique_2067) => External[1046].test(unique_2066) || check_2(value[unique_2066]),
     ) &&
     check_853(value.agentId) &&
     check_2150(value.draftId) &&
     check_61(value.reviewToken) &&
-    (value.choices === void 0 || !("choices" in value) || check_3050(value.choices)),
-  check_3056 = (value) => check_3057(value),
-  check_3057 = (value) =>
+    (value.choices === void 0 || !("choices" in value) || check_3052(value.choices)),
+  check_3058 = (value) => check_3059(value),
+  check_3059 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "entries" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2066, unique_2067) => External[1046].test(unique_2066) || check_2(value[unique_2066]),
+      (unique_2068, unique_2069) => External[1047].test(unique_2068) || check_2(value[unique_2068]),
     ) &&
-    check_3058(value.entries) &&
-    (value.overview === void 0 || !("overview" in value) || check_3063(value.overview)),
-  check_3058 = (value) =>
-    Array.isArray(value) && value.every((unique_2068, index) => check_3059(unique_2068)),
-  check_3059 = (value) =>
+    check_3060(value.entries) &&
+    (value.overview === void 0 || !("overview" in value) || check_3065(value.overview)),
+  check_3060 = (value) =>
+    Array.isArray(value) && value.every((unique_2070, index) => check_3061(unique_2070)),
+  check_3061 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -20424,76 +20439,76 @@ var External = [
     "installs" in value &&
     "updatedAtMs" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2069, unique_2070) => External[1047].test(unique_2069) || check_2(value[unique_2069]),
+      (unique_2071, unique_2072) => External[1048].test(unique_2071) || check_2(value[unique_2071]),
     ) &&
-    check_3060(value.packageName) &&
+    check_3062(value.packageName) &&
     check_6(value.displayName) &&
     (value.iconUrl === void 0 || !("iconUrl" in value) || check_65(value.iconUrl)) &&
     (value.summary === void 0 || !("summary" in value) || check_277(value.summary)) &&
     (value.latestVersion === void 0 ||
       !("latestVersion" in value) ||
       check_65(value.latestVersion)) &&
-    check_3061(value.channel) &&
+    check_3063(value.channel) &&
     check_99(value.official) &&
     (value.ownerHandle === void 0 || !("ownerHandle" in value) || check_65(value.ownerHandle)) &&
     check_1402(value.downloads) &&
     check_1402(value.installs) &&
     (value.featuredAt === void 0 || !("featuredAt" in value) || check_652(value.featuredAt)) &&
     check_1402(value.updatedAtMs),
-  check_3060 = (value) => typeof value == "string" && External[1048].test(value),
-  check_3061 = (value) => check_1168(value) || check_3062(value),
-  check_3062 = (value) => typeof value == "string" && value === "community",
-  check_3063 = (value) =>
+  check_3062 = (value) => typeof value == "string" && External[1049].test(value),
+  check_3063 = (value) => check_1168(value) || check_3064(value),
+  check_3064 = (value) => typeof value == "string" && value === "community",
+  check_3065 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "featured" in value &&
     "sections" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2071, unique_2072) => External[1049].test(unique_2071) || check_2(value[unique_2071]),
+      (unique_2073, unique_2074) => External[1050].test(unique_2073) || check_2(value[unique_2073]),
     ) &&
-    check_3058(value.featured) &&
-    check_3064(value.sections),
-  check_3064 = (value) =>
-    Array.isArray(value) && value.every((unique_2073, index) => check_3065(unique_2073)),
-  check_3065 = (value) =>
+    check_3060(value.featured) &&
+    check_3066(value.sections),
+  check_3066 = (value) =>
+    Array.isArray(value) && value.every((unique_2075, index) => check_3067(unique_2075)),
+  check_3067 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "category" in value &&
     "entries" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2074, unique_2075) => External[1050].test(unique_2074) || check_2(value[unique_2074]),
+      (unique_2076, unique_2077) => External[1051].test(unique_2076) || check_2(value[unique_2076]),
     ) &&
     check_6(value.category) &&
-    check_3058(value.entries) &&
+    check_3060(value.entries) &&
     (value.additionalEntries === void 0 ||
       !("additionalEntries" in value) ||
-      check_3066(value.additionalEntries)),
-  check_3066 = (value) =>
-    Array.isArray(value) && value.every((unique_2076, index) => check_3059(unique_2076)),
-  check_3067 = (value) => check_3068(value),
+      check_3068(value.additionalEntries)),
   check_3068 = (value) =>
-    typeof value == "object" &&
-    value !== null &&
-    !Array.isArray(value) &&
-    "packageName" in value &&
-    Object.getOwnPropertyNames(value).every(
-      (unique_2077, unique_2078) => External[1051].test(unique_2077) || check_2(value[unique_2077]),
-    ) &&
-    check_3060(value.packageName) &&
-    (value.version === void 0 || !("version" in value) || check_65(value.version)),
+    Array.isArray(value) && value.every((unique_2078, index) => check_3061(unique_2078)),
   check_3069 = (value) => check_3070(value),
   check_3070 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
-    "detail" in value &&
+    "packageName" in value &&
     Object.getOwnPropertyNames(value).every(
       (unique_2079, unique_2080) => External[1052].test(unique_2079) || check_2(value[unique_2079]),
     ) &&
-    check_3071(value.detail),
-  check_3071 = (value) =>
+    check_3062(value.packageName) &&
+    (value.version === void 0 || !("version" in value) || check_65(value.version)),
+  check_3071 = (value) => check_3072(value),
+  check_3072 = (value) =>
+    typeof value == "object" &&
+    value !== null &&
+    !Array.isArray(value) &&
+    "detail" in value &&
+    Object.getOwnPropertyNames(value).every(
+      (unique_2081, unique_2082) => External[1053].test(unique_2081) || check_2(value[unique_2081]),
+    ) &&
+    check_3073(value.detail),
+  check_3073 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -20511,16 +20526,16 @@ var External = [
     "mcpServers" in value &&
     "scheduledJobs" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2081, unique_2082) => External[1053].test(unique_2081) || check_2(value[unique_2081]),
+      (unique_2083, unique_2084) => External[1054].test(unique_2083) || check_2(value[unique_2083]),
     ) &&
-    check_3060(value.packageName) &&
+    check_3062(value.packageName) &&
     check_6(value.displayName) &&
     (value.iconUrl === void 0 || !("iconUrl" in value) || check_65(value.iconUrl)) &&
     (value.summary === void 0 || !("summary" in value) || check_277(value.summary)) &&
     (value.latestVersion === void 0 ||
       !("latestVersion" in value) ||
       check_65(value.latestVersion)) &&
-    check_3061(value.channel) &&
+    check_3063(value.channel) &&
     check_99(value.official) &&
     (value.ownerHandle === void 0 || !("ownerHandle" in value) || check_65(value.ownerHandle)) &&
     check_1402(value.downloads) &&
@@ -20538,11 +20553,11 @@ var External = [
     check_8(value.plugins) &&
     check_8(value.mcpServers) &&
     check_8(value.scheduledJobs) &&
-    (value.contents === void 0 || !("contents" in value) || check_3072(value.contents)) &&
+    (value.contents === void 0 || !("contents" in value) || check_3074(value.contents)) &&
     (value.createdAtMs === void 0 || !("createdAtMs" in value) || check_652(value.createdAtMs)) &&
     (value.categories === void 0 || !("categories" in value) || check_1217(value.categories)) &&
-    (value.security === void 0 || !("security" in value) || check_3087(value.security)),
-  check_3072 = (value) =>
+    (value.security === void 0 || !("security" in value) || check_3089(value.security)),
+  check_3074 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -20551,30 +20566,30 @@ var External = [
     "integrations" in value &&
     "automations" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2083, unique_2084) => External[1054].test(unique_2083) || check_2(value[unique_2083]),
+      (unique_2085, unique_2086) => External[1055].test(unique_2085) || check_2(value[unique_2085]),
     ) &&
-    check_3073(value.instructions) &&
-    check_3075(value.skills) &&
-    check_3079(value.integrations) &&
-    check_3085(value.automations),
-  check_3073 = (value) =>
-    Array.isArray(value) && value.every((unique_2085, index) => check_3074(unique_2085)),
-  check_3074 = (value) =>
+    check_3075(value.instructions) &&
+    check_3077(value.skills) &&
+    check_3081(value.integrations) &&
+    check_3087(value.automations),
+  check_3075 = (value) =>
+    Array.isArray(value) && value.every((unique_2087, index) => check_3076(unique_2087)),
+  check_3076 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "name" in value &&
     "source" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2086, unique_2087) => External[1055].test(unique_2086) || check_2(value[unique_2086]),
+      (unique_2088, unique_2089) => External[1056].test(unique_2088) || check_2(value[unique_2088]),
     ) &&
     check_6(value.name) &&
     check_6(value.source) &&
     (value.excerpt === void 0 || !("excerpt" in value) || check_277(value.excerpt)),
-  check_3075 = (value) =>
-    Array.isArray(value) && value.every((unique_2088, index) => check_3076(unique_2088)),
-  check_3076 = (value) => check_3077(value) || check_3078(value),
   check_3077 = (value) =>
+    Array.isArray(value) && value.every((unique_2090, index) => check_3078(unique_2090)),
+  check_3078 = (value) => check_3079(value) || check_3080(value),
+  check_3079 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -20583,14 +20598,14 @@ var External = [
     "ref" in value &&
     "version" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2089, unique_2090) => External[1056].test(unique_2089) || check_2(value[unique_2089]),
+      (unique_2091, unique_2092) => External[1057].test(unique_2091) || check_2(value[unique_2091]),
     ) &&
     check_6(value.name) &&
     check_263(value.source) &&
-    check_3060(value.ref) &&
+    check_3062(value.ref) &&
     check_6(value.version) &&
     (value.excerpt === void 0 || !("excerpt" in value) || check_277(value.excerpt)),
-  check_3078 = (value) =>
+  check_3080 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -20598,16 +20613,16 @@ var External = [
     "source" in value &&
     "path" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2091, unique_2092) => External[1057].test(unique_2091) || check_2(value[unique_2091]),
+      (unique_2093, unique_2094) => External[1058].test(unique_2093) || check_2(value[unique_2093]),
     ) &&
     check_6(value.name) &&
     check_1166(value.source) &&
     check_6(value.path) &&
     (value.excerpt === void 0 || !("excerpt" in value) || check_277(value.excerpt)),
-  check_3079 = (value) =>
-    Array.isArray(value) && value.every((unique_2093, index) => check_3080(unique_2093)),
-  check_3080 = (value) => check_3081(value) || check_3082(value) || check_3084(value),
   check_3081 = (value) =>
+    Array.isArray(value) && value.every((unique_2095, index) => check_3082(unique_2095)),
+  check_3082 = (value) => check_3083(value) || check_3084(value) || check_3086(value),
+  check_3083 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -20617,43 +20632,43 @@ var External = [
     "ref" in value &&
     "version" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2094, unique_2095) => External[1058].test(unique_2094) || check_2(value[unique_2094]),
+      (unique_2096, unique_2097) => External[1059].test(unique_2096) || check_2(value[unique_2096]),
     ) &&
     check_6(value.name) &&
     check_48(value.kind) &&
     check_263(value.source) &&
-    check_3060(value.ref) &&
+    check_3062(value.ref) &&
     check_6(value.version),
-  check_3082 = (value) =>
-    typeof value == "object" &&
-    value !== null &&
-    !Array.isArray(value) &&
-    "name" in value &&
-    "kind" in value &&
-    Object.getOwnPropertyNames(value).every(
-      (unique_2096, unique_2097) => External[1059].test(unique_2096) || check_2(value[unique_2096]),
-    ) &&
-    check_6(value.name) &&
-    check_3083(value.kind),
-  check_3083 = (value) => typeof value == "string" && value === "mcpServer",
   check_3084 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "name" in value &&
     "kind" in value &&
+    Object.getOwnPropertyNames(value).every(
+      (unique_2098, unique_2099) => External[1060].test(unique_2098) || check_2(value[unique_2098]),
+    ) &&
+    check_6(value.name) &&
+    check_3085(value.kind),
+  check_3085 = (value) => typeof value == "string" && value === "mcpServer",
+  check_3086 = (value) =>
+    typeof value == "object" &&
+    value !== null &&
+    !Array.isArray(value) &&
+    "name" in value &&
+    "kind" in value &&
     "source" in value &&
     "path" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2098, unique_2099) => External[1060].test(unique_2098) || check_2(value[unique_2098]),
+      (unique_2100, unique_2101) => External[1061].test(unique_2100) || check_2(value[unique_2100]),
     ) &&
     check_6(value.name) &&
     check_48(value.kind) &&
     check_1166(value.source) &&
     check_6(value.path),
-  check_3085 = (value) =>
-    Array.isArray(value) && value.every((unique_2100, index) => check_3086(unique_2100)),
-  check_3086 = (value) =>
+  check_3087 = (value) =>
+    Array.isArray(value) && value.every((unique_2102, index) => check_3088(unique_2102)),
+  check_3088 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -20663,25 +20678,25 @@ var External = [
     "timezone" in value &&
     "message" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2101, unique_2102) => External[1061].test(unique_2101) || check_2(value[unique_2101]),
+      (unique_2103, unique_2104) => External[1062].test(unique_2103) || check_2(value[unique_2103]),
     ) &&
     check_6(value.name) &&
     check_99(value.enabled) &&
     check_6(value.schedule) &&
     check_6(value.timezone) &&
     check_6(value.message),
-  check_3087 = (value) =>
+  check_3089 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "auditUrl" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2103, unique_2104) => External[1062].test(unique_2103) || check_2(value[unique_2103]),
+      (unique_2105, unique_2106) => External[1063].test(unique_2105) || check_2(value[unique_2105]),
     ) &&
     (value.verdict === void 0 || !("verdict" in value) || check_65(value.verdict)) &&
     check_6(value.auditUrl),
-  check_3088 = (value) => check_3089(value),
-  check_3089 = (value) =>
+  check_3090 = (value) => check_3091(value),
+  check_3091 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -20690,25 +20705,25 @@ var External = [
     "kind" in value &&
     "name" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2105, unique_2106) => External[1063].test(unique_2105) || check_2(value[unique_2105]),
+      (unique_2107, unique_2108) => External[1064].test(unique_2107) || check_2(value[unique_2107]),
     ) &&
-    check_3060(value.packageName) &&
+    check_3062(value.packageName) &&
     check_6(value.version) &&
-    check_3090(value.kind) &&
+    check_3092(value.kind) &&
     check_6(value.name),
-  check_3090 = (value) => check_3091(value) || check_2198(value),
-  check_3091 = (value) => typeof value == "string" && value === "instruction",
-  check_3092 = (value) => check_3093(value),
-  check_3093 = (value) =>
+  check_3092 = (value) => check_3093(value) || check_2198(value),
+  check_3093 = (value) => typeof value == "string" && value === "instruction",
+  check_3094 = (value) => check_3095(value),
+  check_3095 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "preview" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2107, unique_2108) => External[1064].test(unique_2107) || check_2(value[unique_2107]),
+      (unique_2109, unique_2110) => External[1065].test(unique_2109) || check_2(value[unique_2109]),
     ) &&
-    check_3094(value.preview),
-  check_3094 = (value) =>
+    check_3096(value.preview),
+  check_3096 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -20716,22 +20731,22 @@ var External = [
     "name" in value &&
     "content" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2109, unique_2110) => External[1065].test(unique_2109) || check_2(value[unique_2109]),
+      (unique_2111, unique_2112) => External[1066].test(unique_2111) || check_2(value[unique_2111]),
     ) &&
-    check_3090(value.kind) &&
+    check_3092(value.kind) &&
     check_6(value.name) &&
     check_13(value.content),
-  check_3095 = (value) => check_3096(value),
-  check_3096 = (value) =>
+  check_3097 = (value) => check_3098(value),
+  check_3098 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2111, unique_2112) => External[1066].test(unique_2111) || check_2(value[unique_2111]),
+      (unique_2113, unique_2114) => External[1067].test(unique_2113) || check_2(value[unique_2113]),
     ) &&
     (value.target === void 0 || !("target" in value) || check_65(value.target)),
-  check_3097 = (value) => check_3098(value),
-  check_3098 = (value) =>
+  check_3099 = (value) => check_3100(value),
+  check_3100 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -20739,16 +20754,16 @@ var External = [
     "records" in value &&
     "summary" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2113, unique_2114) => External[1067].test(unique_2113) || check_2(value[unique_2113]),
+      (unique_2115, unique_2116) => External[1068].test(unique_2115) || check_2(value[unique_2115]),
     ) &&
-    check_3099(value.schemaVersion) &&
-    check_3100(value.records) &&
-    check_3124(value.summary),
-  check_3099 = (value) =>
-    typeof value == "string" && value === "openclaw.templatesGatewayStatus.v1",
-  check_3100 = (value) =>
-    Array.isArray(value) && value.every((unique_2115, index) => check_3101(unique_2115)),
+    check_3101(value.schemaVersion) &&
+    check_3102(value.records) &&
+    check_3126(value.summary),
   check_3101 = (value) =>
+    typeof value == "string" && value === "openclaw.templatesGatewayStatus.v1",
+  check_3102 = (value) =>
+    Array.isArray(value) && value.every((unique_2117, index) => check_3103(unique_2117)),
+  check_3103 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -20764,44 +20779,44 @@ var External = [
     "updatedAtMs" in value &&
     "resources" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2116, unique_2117) => External[1068].test(unique_2116) || check_2(value[unique_2116]),
+      (unique_2118, unique_2119) => External[1069].test(unique_2118) || check_2(value[unique_2118]),
     ) &&
     check_6(value.agentId) &&
     check_6(value.name) &&
     check_6(value.version) &&
-    check_3102(value.sourceKind) &&
-    check_3104(value.status) &&
-    check_3108(value.agentState) &&
-    check_3111(value.bootstrapState) &&
+    check_3104(value.sourceKind) &&
+    check_3106(value.status) &&
+    check_3110(value.agentState) &&
+    check_3113(value.bootstrapState) &&
     check_99(value.orphaned) &&
     check_8(value.addedAtMs) &&
     check_8(value.updatedAtMs) &&
-    check_3113(value.resources),
-  check_3102 = (value) => check_2018(value) || check_3103(value),
-  check_3103 = (value) => typeof value == "string" && value === "development",
-  check_3104 = (value) =>
+    check_3115(value.resources),
+  check_3104 = (value) => check_2018(value) || check_3105(value),
+  check_3105 = (value) => typeof value == "string" && value === "development",
+  check_3106 = (value) =>
     check_63(value) ||
-    check_3105(value) ||
-    check_3106(value) ||
+    check_3107(value) ||
+    check_3108(value) ||
     check_378(value) ||
-    check_3107(value),
-  check_3105 = (value) => typeof value == "string" && value === "workspace_ready",
-  check_3106 = (value) => typeof value == "string" && value === "config_committed",
-  check_3107 = (value) => typeof value == "string" && value === "partial",
-  check_3108 = (value) => check_106(value) || check_3109(value) || check_3110(value),
-  check_3109 = (value) => typeof value == "string" && value === "modified",
-  check_3110 = (value) => typeof value == "string" && value === "missing",
-  check_3111 = (value) =>
-    check_63(value) ||
-    check_378(value) ||
-    check_3110(value) ||
-    check_3109(value) ||
-    check_3112(value) ||
-    check_114(value),
-  check_3112 = (value) => typeof value == "string" && value === "unsafe",
+    check_3109(value),
+  check_3107 = (value) => typeof value == "string" && value === "workspace_ready",
+  check_3108 = (value) => typeof value == "string" && value === "config_committed",
+  check_3109 = (value) => typeof value == "string" && value === "partial",
+  check_3110 = (value) => check_106(value) || check_3111(value) || check_3112(value),
+  check_3111 = (value) => typeof value == "string" && value === "modified",
+  check_3112 = (value) => typeof value == "string" && value === "missing",
   check_3113 = (value) =>
-    Array.isArray(value) && value.every((unique_2118, index) => check_3114(unique_2118)),
-  check_3114 = (value) =>
+    check_63(value) ||
+    check_378(value) ||
+    check_3112(value) ||
+    check_3111(value) ||
+    check_3114(value) ||
+    check_114(value),
+  check_3114 = (value) => typeof value == "string" && value === "unsafe",
+  check_3115 = (value) =>
+    Array.isArray(value) && value.every((unique_2120, index) => check_3116(unique_2120)),
+  check_3116 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -20809,35 +20824,35 @@ var External = [
     "id" in value &&
     "state" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2119, unique_2120) => External[1069].test(unique_2119) || check_2(value[unique_2119]),
+      (unique_2121, unique_2122) => External[1070].test(unique_2121) || check_2(value[unique_2121]),
     ) &&
-    check_3115(value.kind) &&
+    check_3117(value.kind) &&
     check_6(value.id) &&
     check_6(value.state) &&
     (value.reason === void 0 || !("reason" in value) || check_65(value.reason)) &&
     (value.relationship === void 0 ||
       !("relationship" in value) ||
-      check_3119(value.relationship)) &&
-    (value.origin === void 0 || !("origin" in value) || check_3121(value.origin)) &&
+      check_3121(value.relationship)) &&
+    (value.origin === void 0 || !("origin" in value) || check_3123(value.origin)) &&
     (value.independentOwner === void 0 ||
       !("independentOwner" in value) ||
       check_64(value.independentOwner)),
-  check_3115 = (value) =>
+  check_3117 = (value) =>
     check_134(value) ||
-    check_3116(value) ||
+    check_3118(value) ||
     check_2198(value) ||
     check_48(value) ||
-    check_3117(value) ||
-    check_3118(value),
-  check_3116 = (value) => typeof value == "string" && value === "workspace-file",
-  check_3117 = (value) => typeof value == "string" && value === "mcp-server",
-  check_3118 = (value) => typeof value == "string" && value === "cron-job",
-  check_3119 = (value) => check_570(value) || check_3120(value),
-  check_3120 = (value) => typeof value == "string" && value === "referenced",
-  check_3121 = (value) => check_3122(value) || check_3123(value),
-  check_3122 = (value) => typeof value == "string" && value === "template-introduced",
-  check_3123 = (value) => typeof value == "string" && value === "pre-existing",
-  check_3124 = (value) =>
+    check_3119(value) ||
+    check_3120(value),
+  check_3118 = (value) => typeof value == "string" && value === "workspace-file",
+  check_3119 = (value) => typeof value == "string" && value === "mcp-server",
+  check_3120 = (value) => typeof value == "string" && value === "cron-job",
+  check_3121 = (value) => check_570(value) || check_3122(value),
+  check_3122 = (value) => typeof value == "string" && value === "referenced",
+  check_3123 = (value) => check_3124(value) || check_3125(value),
+  check_3124 = (value) => typeof value == "string" && value === "template-introduced",
+  check_3125 = (value) => typeof value == "string" && value === "pre-existing",
+  check_3126 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -20847,73 +20862,73 @@ var External = [
     "managed" in value &&
     "referenced" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2121, unique_2122) => External[1070].test(unique_2121) || check_2(value[unique_2121]),
+      (unique_2123, unique_2124) => External[1071].test(unique_2123) || check_2(value[unique_2123]),
     ) &&
     check_8(value.templates) &&
     check_8(value.healthy) &&
     check_8(value.attention) &&
     check_8(value.managed) &&
     check_8(value.referenced),
-  check_3125 = (value) => check_3126(value),
-  check_3126 = (value) =>
+  check_3127 = (value) => check_3128(value),
+  check_3128 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "source" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2123, unique_2124) => External[1071].test(unique_2123) || check_2(value[unique_2123]),
+      (unique_2125, unique_2126) => External[1072].test(unique_2125) || check_2(value[unique_2125]),
     ) &&
-    check_3127(value.source) &&
+    check_3129(value.source) &&
     (value.agentId === void 0 || !("agentId" in value) || check_65(value.agentId)),
-  check_3127 = (value) => check_3128(value) || check_3129(value) || check_3130(value),
-  check_3128 = (value) =>
+  check_3129 = (value) => check_3130(value) || check_3131(value) || check_3132(value),
+  check_3130 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "packageName" in value &&
     "version" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2125, unique_2126) => External[1072].test(unique_2125) || check_2(value[unique_2125]),
+      (unique_2127, unique_2128) => External[1073].test(unique_2127) || check_2(value[unique_2127]),
     ) &&
-    check_3060(value.packageName) &&
+    check_3062(value.packageName) &&
     check_6(value.version),
-  check_3129 = (value) =>
+  check_3131 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "kind" in value &&
     "path" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2127, unique_2128) => External[1073].test(unique_2127) || check_2(value[unique_2127]),
+      (unique_2129, unique_2130) => External[1074].test(unique_2129) || check_2(value[unique_2129]),
     ) &&
     check_1185(value.kind) &&
     check_6(value.path),
-  check_3130 = (value) =>
+  check_3132 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "kind" in value &&
     "archiveBase64" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2129, unique_2130) => External[1074].test(unique_2129) || check_2(value[unique_2129]),
+      (unique_2131, unique_2132) => External[1075].test(unique_2131) || check_2(value[unique_2131]),
     ) &&
     check_623(value.kind) &&
-    check_3131(value.archiveBase64),
-  check_3131 = (value) =>
+    check_3133(value.archiveBase64),
+  check_3133 = (value) =>
     typeof value == "string" &&
     (value.length >= 8 || (value.length >= 4 && CodePointCount(value) >= 4)) &&
     (value.length <= 1398104 || (value.length <= 2796208 && CodePointCount(value) <= 1398104)),
-  check_3132 = (value) => check_3133(value),
-  check_3133 = (value) => check_3134(value) || check_3148(value),
-  check_3134 = (value) =>
+  check_3134 = (value) => check_3135(value),
+  check_3135 = (value) => check_3136(value) || check_3150(value),
+  check_3136 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "source" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2131, unique_2132) => External[1075].test(unique_2131) || check_2(value[unique_2131]),
+      (unique_2133, unique_2134) => External[1076].test(unique_2133) || check_2(value[unique_2133]),
     ) &&
-    check_3127(value.source) &&
+    check_3129(value.source) &&
     (value.agentId === void 0 || !("agentId" in value) || check_65(value.agentId)) &&
     (value.planIntegrity === void 0 ||
       !("planIntegrity" in value) ||
@@ -20923,13 +20938,13 @@ var External = [
       check_64(value.acknowledgeClawHubRisk)) &&
     (value.acknowledgeCapabilities === void 0 ||
       !("acknowledgeCapabilities" in value) ||
-      check_3135(value.acknowledgeCapabilities)) &&
+      check_3137(value.acknowledgeCapabilities)) &&
     (value.acknowledgeSkillWarnings === void 0 ||
       !("acknowledgeSkillWarnings" in value) ||
-      check_3143(value.acknowledgeSkillWarnings)),
-  check_3135 = (value) =>
-    Array.isArray(value) && value.every((unique_2133, index) => check_3136(unique_2133)),
-  check_3136 = (value) =>
+      check_3145(value.acknowledgeSkillWarnings)),
+  check_3137 = (value) =>
+    Array.isArray(value) && value.every((unique_2135, index) => check_3138(unique_2135)),
+  check_3138 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -20939,54 +20954,54 @@ var External = [
     "capabilityGrants" in value &&
     "capabilityGrantsByPluginId" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2134, unique_2135) => External[1076].test(unique_2134) || check_2(value[unique_2134]),
+      (unique_2136, unique_2137) => External[1077].test(unique_2136) || check_2(value[unique_2136]),
     ) &&
     check_6(value.actionId) &&
     check_6(value.pluginId) &&
     check_6(value.reviewToken) &&
-    check_3137(value.capabilityGrants) &&
-    check_3142(value.capabilityGrantsByPluginId) &&
+    check_3139(value.capabilityGrants) &&
+    check_3144(value.capabilityGrantsByPluginId) &&
     (value.acknowledgeRiskWarning === void 0 ||
       !("acknowledgeRiskWarning" in value) ||
       check_331(value.acknowledgeRiskWarning)),
-  check_3137 = (value) =>
+  check_3139 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "hooks" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2136, unique_2137) => External[1077].test(unique_2136) || check_2(value[unique_2136]),
+      (unique_2138, unique_2139) => External[1078].test(unique_2138) || check_2(value[unique_2138]),
     ) &&
-    check_3138(value.hooks) &&
-    (value.llm === void 0 || !("llm" in value) || check_3140(value.llm)) &&
-    (value.subagent === void 0 || !("subagent" in value) || check_3141(value.subagent)),
-  check_3138 = (value) =>
+    check_3140(value.hooks) &&
+    (value.llm === void 0 || !("llm" in value) || check_3142(value.llm)) &&
+    (value.subagent === void 0 || !("subagent" in value) || check_3143(value.subagent)),
+  check_3140 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "allowPromptInjection" in value &&
     "allowConversationAccess" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2138, unique_2139) => External[1078].test(unique_2138) || check_2(value[unique_2138]),
+      (unique_2140, unique_2141) => External[1079].test(unique_2140) || check_2(value[unique_2140]),
     ) &&
-    check_3139(value.allowPromptInjection) &&
-    check_3139(value.allowConversationAccess),
-  check_3139 = (value) =>
+    check_3141(value.allowPromptInjection) &&
+    check_3141(value.allowConversationAccess),
+  check_3141 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "effective" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2140, unique_2141) => External[1079].test(unique_2140) || check_2(value[unique_2140]),
+      (unique_2142, unique_2143) => External[1080].test(unique_2142) || check_2(value[unique_2142]),
     ) &&
     check_99(value.effective) &&
     (value.configured === void 0 || !("configured" in value) || check_64(value.configured)),
-  check_3140 = (value) =>
+  check_3142 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2142, unique_2143) => External[1080].test(unique_2142) || check_2(value[unique_2142]),
+      (unique_2144, unique_2145) => External[1081].test(unique_2144) || check_2(value[unique_2144]),
     ) &&
     (value.allowModelOverride === void 0 ||
       !("allowModelOverride" in value) ||
@@ -21003,12 +21018,12 @@ var External = [
     (value.allowAgentIdOverride === void 0 ||
       !("allowAgentIdOverride" in value) ||
       check_64(value.allowAgentIdOverride)),
-  check_3141 = (value) =>
+  check_3143 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2144, unique_2145) => External[1081].test(unique_2144) || check_2(value[unique_2144]),
+      (unique_2146, unique_2147) => External[1082].test(unique_2146) || check_2(value[unique_2146]),
     ) &&
     (value.allowModelOverride === void 0 ||
       !("allowModelOverride" in value) ||
@@ -21016,18 +21031,18 @@ var External = [
     (value.allowedModels === void 0 ||
       !("allowedModels" in value) ||
       check_1217(value.allowedModels)),
-  check_3142 = (value) =>
+  check_3144 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     Object.entries(value).every(
-      ([unique_2146, unique_2147], _) =>
-        !External[1082].test(unique_2146) || check_3137(unique_2147),
+      ([unique_2148, unique_2149], _) =>
+        !External[1083].test(unique_2148) || check_3139(unique_2149),
     ),
-  check_3143 = (value) =>
-    Array.isArray(value) && value.every((unique_2148, index) => check_3144(unique_2148)),
-  check_3144 = (value) => check_3145(value) || check_3146(value),
   check_3145 = (value) =>
+    Array.isArray(value) && value.every((unique_2150, index) => check_3146(unique_2150)),
+  check_3146 = (value) => check_3147(value) || check_3148(value),
+  check_3147 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -21037,14 +21052,14 @@ var External = [
     "reviewToken" in value &&
     "acknowledgeRiskWarning" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2149, unique_2150) => External[1083].test(unique_2149) || check_2(value[unique_2149]),
+      (unique_2151, unique_2152) => External[1084].test(unique_2151) || check_2(value[unique_2151]),
     ) &&
     check_6(value.actionId) &&
     check_263(value.source) &&
     check_6(value.ref) &&
     check_6(value.reviewToken) &&
     check_396(value.acknowledgeRiskWarning),
-  check_3146 = (value) =>
+  check_3148 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -21055,16 +21070,16 @@ var External = [
     "reviewToken" in value &&
     "acknowledgeRiskWarning" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2151, unique_2152) => External[1084].test(unique_2151) || check_2(value[unique_2151]),
+      (unique_2153, unique_2154) => External[1085].test(unique_2153) || check_2(value[unique_2153]),
     ) &&
     check_6(value.actionId) &&
     check_1166(value.source) &&
     check_6(value.path) &&
-    check_3147(value.digest) &&
+    check_3149(value.digest) &&
     check_6(value.reviewToken) &&
     check_396(value.acknowledgeRiskWarning),
-  check_3147 = (value) => typeof value == "string" && External[1085].test(value),
-  check_3148 = (value) =>
+  check_3149 = (value) => typeof value == "string" && External[1086].test(value),
+  check_3150 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -21072,27 +21087,15 @@ var External = [
     "source" in value &&
     "agentId" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2153, unique_2154) => External[1086].test(unique_2153) || check_2(value[unique_2153]),
+      (unique_2155, unique_2156) => External[1087].test(unique_2155) || check_2(value[unique_2155]),
     ) &&
     check_398(value.mode) &&
-    check_3128(value.source) &&
+    check_3130(value.source) &&
     check_6(value.agentId) &&
     (value.resume === void 0 || !("resume" in value) || check_331(value.resume)) &&
     (value.acknowledgeClawHubRisk === void 0 ||
       !("acknowledgeClawHubRisk" in value) ||
       check_64(value.acknowledgeClawHubRisk)),
-  check_3149 = (value) => check_3150(value),
-  check_3150 = (value) =>
-    typeof value == "object" &&
-    value !== null &&
-    !Array.isArray(value) &&
-    "agentId" in value &&
-    "source" in value &&
-    Object.getOwnPropertyNames(value).every(
-      (unique_2155, unique_2156) => External[1087].test(unique_2155) || check_2(value[unique_2155]),
-    ) &&
-    check_6(value.agentId) &&
-    check_3128(value.source),
   check_3151 = (value) => check_3152(value),
   check_3152 = (value) =>
     typeof value == "object" &&
@@ -21100,37 +21103,49 @@ var External = [
     !Array.isArray(value) &&
     "agentId" in value &&
     "source" in value &&
-    "planIntegrity" in value &&
     Object.getOwnPropertyNames(value).every(
       (unique_2157, unique_2158) => External[1088].test(unique_2157) || check_2(value[unique_2157]),
     ) &&
     check_6(value.agentId) &&
-    check_3128(value.source) &&
+    check_3130(value.source),
+  check_3153 = (value) => check_3154(value),
+  check_3154 = (value) =>
+    typeof value == "object" &&
+    value !== null &&
+    !Array.isArray(value) &&
+    "agentId" in value &&
+    "source" in value &&
+    "planIntegrity" in value &&
+    Object.getOwnPropertyNames(value).every(
+      (unique_2159, unique_2160) => External[1089].test(unique_2159) || check_2(value[unique_2159]),
+    ) &&
+    check_6(value.agentId) &&
+    check_3130(value.source) &&
     check_6(value.planIntegrity) &&
     (value.acknowledgeClawHubRisk === void 0 ||
       !("acknowledgeClawHubRisk" in value) ||
       check_64(value.acknowledgeClawHubRisk)) &&
     (value.acknowledgeCapabilities === void 0 ||
       !("acknowledgeCapabilities" in value) ||
-      check_3135(value.acknowledgeCapabilities)) &&
+      check_3137(value.acknowledgeCapabilities)) &&
     (value.acknowledgeSkillWarnings === void 0 ||
       !("acknowledgeSkillWarnings" in value) ||
-      check_3143(value.acknowledgeSkillWarnings)),
-  check_3153 = (value) => check_482(value),
-  check_3154 = (value) => check_3155(value),
-  check_3155 = (value) =>
+      check_3145(value.acknowledgeSkillWarnings)),
+  check_3155 = (value) => check_482(value),
+  check_3156 = (value) => check_3157(value),
+  check_3157 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "agentId" in value &&
     "planIntegrity" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2159, unique_2160) => External[1089].test(unique_2159) || check_2(value[unique_2159]),
+      (unique_2161, unique_2162) => External[1090].test(unique_2161) || check_2(value[unique_2161]),
     ) &&
     check_6(value.agentId) &&
     check_6(value.planIntegrity),
-  check_3156 = (value) => check_3157(value),
-  check_3157 = (value) =>
+  check_3158 = (value) => check_3159(value),
+  check_3159 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -21145,38 +21160,38 @@ var External = [
     "blockers" in value &&
     "riskAcknowledgementRequired" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2161, unique_2162) => External[1090].test(unique_2161) || check_2(value[unique_2161]),
+      (unique_2163, unique_2164) => External[1091].test(unique_2163) || check_2(value[unique_2163]),
     ) &&
-    check_3158(value.schemaVersion) &&
-    check_3159(value.operation) &&
+    check_3160(value.schemaVersion) &&
+    check_3161(value.operation) &&
     check_6(value.planIntegrity) &&
-    check_3160(value.target) &&
-    check_3161(value.actions) &&
-    check_3188(value.capabilities) &&
-    check_3190(value.pluginReviews) &&
-    check_3197(value.skillReviews) &&
-    check_3201(value.blockers) &&
+    check_3162(value.target) &&
+    check_3163(value.actions) &&
+    check_3190(value.capabilities) &&
+    check_3192(value.pluginReviews) &&
+    check_3199(value.skillReviews) &&
+    check_3203(value.blockers) &&
     (value.trustWarning === void 0 || !("trustWarning" in value) || check_65(value.trustWarning)) &&
     (value.manifestDisclosure === void 0 ||
       !("manifestDisclosure" in value) ||
-      check_3203(value.manifestDisclosure)) &&
-    (value.reviewFiles === void 0 || !("reviewFiles" in value) || check_3205(value.reviewFiles)) &&
+      check_3205(value.manifestDisclosure)) &&
+    (value.reviewFiles === void 0 || !("reviewFiles" in value) || check_3207(value.reviewFiles)) &&
     check_99(value.riskAcknowledgementRequired) &&
     (value.configuredAccess === void 0 ||
       !("configuredAccess" in value) ||
-      check_3207(value.configuredAccess)) &&
+      check_3209(value.configuredAccess)) &&
     (value.scheduledJobs === void 0 ||
       !("scheduledJobs" in value) ||
-      check_3241(value.scheduledJobs)) &&
-    (value.readiness === void 0 || !("readiness" in value) || check_3253(value.readiness)),
-  check_3158 = (value) => typeof value == "string" && value === "openclaw.templatesGatewayPlan.v1",
-  check_3159 = (value) => check_17(value) || check_18(value) || check_250(value),
-  check_3160 = (value) =>
+      check_3243(value.scheduledJobs)) &&
+    (value.readiness === void 0 || !("readiness" in value) || check_3255(value.readiness)),
+  check_3160 = (value) => typeof value == "string" && value === "openclaw.templatesGatewayPlan.v1",
+  check_3161 = (value) => check_17(value) || check_18(value) || check_250(value),
+  check_3162 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2163, unique_2164) => External[1091].test(unique_2163) || check_2(value[unique_2163]),
+      (unique_2165, unique_2166) => External[1092].test(unique_2165) || check_2(value[unique_2165]),
     ) &&
     (value.agentId === void 0 || !("agentId" in value) || check_65(value.agentId)) &&
     (value.workspace === void 0 || !("workspace" in value) || check_65(value.workspace)) &&
@@ -21187,9 +21202,9 @@ var External = [
     (value.targetVersion === void 0 ||
       !("targetVersion" in value) ||
       check_65(value.targetVersion)),
-  check_3161 = (value) =>
-    Array.isArray(value) && value.every((unique_2165, index) => check_3162(unique_2165)),
-  check_3162 = (value) =>
+  check_3163 = (value) =>
+    Array.isArray(value) && value.every((unique_2167, index) => check_3164(unique_2167)),
+  check_3164 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -21198,26 +21213,26 @@ var External = [
     "action" in value &&
     "blocked" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2166, unique_2167) => External[1092].test(unique_2166) || check_2(value[unique_2166]),
+      (unique_2168, unique_2169) => External[1093].test(unique_2168) || check_2(value[unique_2168]),
     ) &&
     check_6(value.kind) &&
     check_6(value.id) &&
     check_6(value.action) &&
     check_99(value.blocked) &&
     (value.reason === void 0 || !("reason" in value) || check_65(value.reason)) &&
-    (value.effect === void 0 || !("effect" in value) || check_3163(value.effect)),
-  check_3163 = (value) =>
-    check_3164(value) || check_3165(value) || check_3180(value) || check_3182(value),
-  check_3164 = (value) =>
+    (value.effect === void 0 || !("effect" in value) || check_3165(value.effect)),
+  check_3165 = (value) =>
+    check_3166(value) || check_3167(value) || check_3182(value) || check_3184(value),
+  check_3166 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "type" in value &&
     "destination" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2168, unique_2169) => External[1093].test(unique_2168) || check_2(value[unique_2168]),
+      (unique_2170, unique_2171) => External[1094].test(unique_2170) || check_2(value[unique_2170]),
     ) &&
-    check_3116(value.type) &&
+    check_3118(value.type) &&
     check_6(value.destination) &&
     (value.source === void 0 || !("source" in value) || check_65(value.source)) &&
     (value.currentDigest === void 0 ||
@@ -21229,33 +21244,33 @@ var External = [
     (value.currentPresent === void 0 ||
       !("currentPresent" in value) ||
       check_64(value.currentPresent)),
-  check_3165 = (value) =>
+  check_3167 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "type" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2170, unique_2171) => External[1094].test(unique_2170) || check_2(value[unique_2170]),
+      (unique_2172, unique_2173) => External[1095].test(unique_2172) || check_2(value[unique_2172]),
     ) &&
-    check_3117(value.type) &&
+    check_3119(value.type) &&
     (value.currentDigest === void 0 ||
       !("currentDigest" in value) ||
       check_65(value.currentDigest)) &&
     (value.desiredDigest === void 0 ||
       !("desiredDigest" in value) ||
       check_65(value.desiredDigest)) &&
-    (value.proposed === void 0 || !("proposed" in value) || check_3166(value.proposed)) &&
-    (value.ownership === void 0 || !("ownership" in value) || check_3177(value.ownership)),
-  check_3166 = (value) =>
+    (value.proposed === void 0 || !("proposed" in value) || check_3168(value.proposed)) &&
+    (value.ownership === void 0 || !("ownership" in value) || check_3179(value.ownership)),
+  check_3168 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "transport" in value &&
     "authentication" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2172, unique_2173) => External[1095].test(unique_2172) || check_2(value[unique_2172]),
+      (unique_2174, unique_2175) => External[1096].test(unique_2174) || check_2(value[unique_2174]),
     ) &&
-    check_3167(value.transport) &&
+    check_3169(value.transport) &&
     (value.command === void 0 || !("command" in value) || check_65(value.command)) &&
     (value.arguments === void 0 || !("arguments" in value) || check_1217(value.arguments)) &&
     (value.url === void 0 || !("url" in value) || check_65(value.url)) &&
@@ -21263,64 +21278,46 @@ var External = [
     (value.queryParameterNames === void 0 ||
       !("queryParameterNames" in value) ||
       check_1217(value.queryParameterNames)) &&
-    (value.environment === void 0 || !("environment" in value) || check_3171(value.environment)) &&
-    check_3173(value.authentication) &&
-    (value.toolFilter === void 0 || !("toolFilter" in value) || check_3175(value.toolFilter)) &&
-    (value.timeout === void 0 || !("timeout" in value) || check_3176(value.timeout)) &&
+    (value.environment === void 0 || !("environment" in value) || check_3173(value.environment)) &&
+    check_3175(value.authentication) &&
+    (value.toolFilter === void 0 || !("toolFilter" in value) || check_3177(value.toolFilter)) &&
+    (value.timeout === void 0 || !("timeout" in value) || check_3178(value.timeout)) &&
     (value.connectTimeout === void 0 ||
       !("connectTimeout" in value) ||
-      check_3176(value.connectTimeout)),
-  check_3167 = (value) => check_3168(value) || check_3169(value) || check_3170(value),
-  check_3168 = (value) => typeof value == "string" && value === "stdio",
-  check_3169 = (value) => typeof value == "string" && value === "sse",
-  check_3170 = (value) => typeof value == "string" && value === "streamable-http",
-  check_3171 = (value) =>
-    Array.isArray(value) && value.every((unique_2174, index) => check_3172(unique_2174)),
-  check_3172 = (value) =>
+      check_3178(value.connectTimeout)),
+  check_3169 = (value) => check_3170(value) || check_3171(value) || check_3172(value),
+  check_3170 = (value) => typeof value == "string" && value === "stdio",
+  check_3171 = (value) => typeof value == "string" && value === "sse",
+  check_3172 = (value) => typeof value == "string" && value === "streamable-http",
+  check_3173 = (value) =>
+    Array.isArray(value) && value.every((unique_2176, index) => check_3174(unique_2176)),
+  check_3174 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "name" in value &&
     "sourceName" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2175, unique_2176) => External[1096].test(unique_2175) || check_2(value[unique_2175]),
+      (unique_2177, unique_2178) => External[1097].test(unique_2177) || check_2(value[unique_2177]),
     ) &&
     check_6(value.name) &&
     check_6(value.sourceName),
-  check_3173 = (value) => check_435(value) || check_3174(value),
-  check_3174 = (value) => typeof value == "string" && value === "oauth",
-  check_3175 = (value) =>
-    typeof value == "object" &&
-    value !== null &&
-    !Array.isArray(value) &&
-    Object.getOwnPropertyNames(value).every(
-      (unique_2177, unique_2178) => External[1097].test(unique_2177) || check_2(value[unique_2177]),
-    ) &&
-    (value.include === void 0 || !("include" in value) || check_1217(value.include)) &&
-    (value.exclude === void 0 || !("exclude" in value) || check_1217(value.exclude)),
-  check_3176 = (value) => Number.isFinite(value) && value > 0,
+  check_3175 = (value) => check_435(value) || check_3176(value),
+  check_3176 = (value) => typeof value == "string" && value === "oauth",
   check_3177 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
-    "relationship" in value &&
-    "origin" in value &&
-    "independentOwner" in value &&
-    "affectedTemplateCount" in value &&
     Object.getOwnPropertyNames(value).every(
       (unique_2179, unique_2180) => External[1098].test(unique_2179) || check_2(value[unique_2179]),
     ) &&
-    check_3178(value.relationship) &&
-    check_3179(value.origin) &&
-    check_99(value.independentOwner) &&
-    check_8(value.affectedTemplateCount),
-  check_3178 = (value) => check_570(value) || check_3120(value),
-  check_3179 = (value) => check_3122(value) || check_3123(value),
-  check_3180 = (value) =>
+    (value.include === void 0 || !("include" in value) || check_1217(value.include)) &&
+    (value.exclude === void 0 || !("exclude" in value) || check_1217(value.exclude)),
+  check_3178 = (value) => Number.isFinite(value) && value > 0,
+  check_3179 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
-    "type" in value &&
     "relationship" in value &&
     "origin" in value &&
     "independentOwner" in value &&
@@ -21328,27 +21325,45 @@ var External = [
     Object.getOwnPropertyNames(value).every(
       (unique_2181, unique_2182) => External[1099].test(unique_2181) || check_2(value[unique_2181]),
     ) &&
-    check_3181(value.type) &&
-    check_3178(value.relationship) &&
-    check_3179(value.origin) &&
+    check_3180(value.relationship) &&
+    check_3181(value.origin) &&
     check_99(value.independentOwner) &&
     check_8(value.affectedTemplateCount),
-  check_3181 = (value) => typeof value == "string" && value === "ownership",
+  check_3180 = (value) => check_570(value) || check_3122(value),
+  check_3181 = (value) => check_3124(value) || check_3125(value),
   check_3182 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "type" in value &&
+    "relationship" in value &&
+    "origin" in value &&
+    "independentOwner" in value &&
+    "affectedTemplateCount" in value &&
     Object.getOwnPropertyNames(value).every(
       (unique_2183, unique_2184) => External[1100].test(unique_2183) || check_2(value[unique_2183]),
     ) &&
     check_3183(value.type) &&
-    (value.current === void 0 || !("current" in value) || check_3184(value.current)) &&
-    (value.desired === void 0 || !("desired" in value) || check_3184(value.desired)) &&
-    (value.ownership === void 0 || !("ownership" in value) || check_3177(value.ownership)),
-  check_3183 = (value) => typeof value == "string" && value === "skill-package",
-  check_3184 = (value) => check_3185(value) || check_3187(value),
-  check_3185 = (value) =>
+    check_3180(value.relationship) &&
+    check_3181(value.origin) &&
+    check_99(value.independentOwner) &&
+    check_8(value.affectedTemplateCount),
+  check_3183 = (value) => typeof value == "string" && value === "ownership",
+  check_3184 = (value) =>
+    typeof value == "object" &&
+    value !== null &&
+    !Array.isArray(value) &&
+    "type" in value &&
+    Object.getOwnPropertyNames(value).every(
+      (unique_2185, unique_2186) => External[1101].test(unique_2185) || check_2(value[unique_2185]),
+    ) &&
+    check_3185(value.type) &&
+    (value.current === void 0 || !("current" in value) || check_3186(value.current)) &&
+    (value.desired === void 0 || !("desired" in value) || check_3186(value.desired)) &&
+    (value.ownership === void 0 || !("ownership" in value) || check_3179(value.ownership)),
+  check_3185 = (value) => typeof value == "string" && value === "skill-package",
+  check_3186 = (value) => check_3187(value) || check_3189(value),
+  check_3187 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -21357,14 +21372,14 @@ var External = [
     "version" in value &&
     "integrity" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2185, unique_2186) => External[1101].test(unique_2185) || check_2(value[unique_2185]),
+      (unique_2187, unique_2188) => External[1102].test(unique_2187) || check_2(value[unique_2187]),
     ) &&
     check_263(value.source) &&
     check_6(value.ref) &&
     check_6(value.version) &&
-    check_3186(value.integrity),
-  check_3186 = (value) => typeof value == "string" && External[1102].test(value),
-  check_3187 = (value) =>
+    check_3188(value.integrity),
+  check_3188 = (value) => typeof value == "string" && External[1103].test(value),
+  check_3189 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -21373,15 +21388,15 @@ var External = [
     "name" in value &&
     "digest" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2187, unique_2188) => External[1103].test(unique_2187) || check_2(value[unique_2187]),
+      (unique_2189, unique_2190) => External[1104].test(unique_2189) || check_2(value[unique_2189]),
     ) &&
     check_1166(value.source) &&
     check_6(value.path) &&
     check_6(value.name) &&
-    check_3147(value.digest),
-  check_3188 = (value) =>
-    Array.isArray(value) && value.every((unique_2189, index) => check_3189(unique_2189)),
-  check_3189 = (value) =>
+    check_3149(value.digest),
+  check_3190 = (value) =>
+    Array.isArray(value) && value.every((unique_2191, index) => check_3191(unique_2191)),
+  check_3191 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -21390,16 +21405,16 @@ var External = [
     "action" in value &&
     "reason" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2190, unique_2191) => External[1104].test(unique_2190) || check_2(value[unique_2190]),
+      (unique_2192, unique_2193) => External[1105].test(unique_2192) || check_2(value[unique_2192]),
     ) &&
     check_6(value.kind) &&
     check_6(value.id) &&
     check_6(value.action) &&
     check_6(value.reason),
-  check_3190 = (value) =>
-    Array.isArray(value) && value.every((unique_2192, index) => check_3191(unique_2192)),
-  check_3191 = (value) => check_3192(value) || check_3196(value),
   check_3192 = (value) =>
+    Array.isArray(value) && value.every((unique_2194, index) => check_3193(unique_2194)),
+  check_3193 = (value) => check_3194(value) || check_3198(value),
+  check_3194 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -21415,23 +21430,23 @@ var External = [
     "version" in value &&
     "integrity" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2193, unique_2194) => External[1105].test(unique_2193) || check_2(value[unique_2193]),
+      (unique_2195, unique_2196) => External[1106].test(unique_2195) || check_2(value[unique_2195]),
     ) &&
     check_6(value.actionId) &&
     check_6(value.pluginId) &&
-    check_3193(value.ownerAction) &&
-    check_3195(value.declaredCapabilities) &&
-    check_3137(value.capabilityGrants) &&
-    check_3142(value.capabilityGrantsByPluginId) &&
+    check_3195(value.ownerAction) &&
+    check_3197(value.declaredCapabilities) &&
+    check_3139(value.capabilityGrants) &&
+    check_3144(value.capabilityGrantsByPluginId) &&
     check_6(value.reviewToken) &&
     (value.riskWarning === void 0 || !("riskWarning" in value) || check_65(value.riskWarning)) &&
     check_263(value.source) &&
     check_6(value.ref) &&
     check_6(value.version) &&
-    check_3186(value.integrity),
-  check_3193 = (value) => check_1177(value) || check_3194(value),
-  check_3194 = (value) => typeof value == "string" && value === "reuse",
-  check_3195 = (value) =>
+    check_3188(value.integrity),
+  check_3195 = (value) => check_1177(value) || check_3196(value),
+  check_3196 = (value) => typeof value == "string" && value === "reuse",
+  check_3197 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -21446,7 +21461,7 @@ var External = [
     "skills" in value &&
     "dangerousConfigFlags" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2195, unique_2196) => External[1106].test(unique_2195) || check_2(value[unique_2195]),
+      (unique_2197, unique_2198) => External[1107].test(unique_2197) || check_2(value[unique_2197]),
     ) &&
     check_769(value.channels) &&
     check_769(value.providers) &&
@@ -21458,7 +21473,7 @@ var External = [
     check_769(value.cliBackends) &&
     check_769(value.skills) &&
     check_769(value.dangerousConfigFlags),
-  check_3196 = (value) =>
+  check_3198 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -21473,23 +21488,23 @@ var External = [
     "path" in value &&
     "digest" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2197, unique_2198) => External[1107].test(unique_2197) || check_2(value[unique_2197]),
+      (unique_2199, unique_2200) => External[1108].test(unique_2199) || check_2(value[unique_2199]),
     ) &&
     check_6(value.actionId) &&
     check_6(value.pluginId) &&
-    check_3193(value.ownerAction) &&
-    check_3195(value.declaredCapabilities) &&
-    check_3137(value.capabilityGrants) &&
-    check_3142(value.capabilityGrantsByPluginId) &&
+    check_3195(value.ownerAction) &&
+    check_3197(value.declaredCapabilities) &&
+    check_3139(value.capabilityGrants) &&
+    check_3144(value.capabilityGrantsByPluginId) &&
     check_6(value.reviewToken) &&
     (value.riskWarning === void 0 || !("riskWarning" in value) || check_65(value.riskWarning)) &&
     check_1166(value.source) &&
     check_6(value.path) &&
-    check_3147(value.digest),
-  check_3197 = (value) =>
-    Array.isArray(value) && value.every((unique_2199, index) => check_3198(unique_2199)),
-  check_3198 = (value) => check_3199(value) || check_3200(value),
+    check_3149(value.digest),
   check_3199 = (value) =>
+    Array.isArray(value) && value.every((unique_2201, index) => check_3200(unique_2201)),
+  check_3200 = (value) => check_3201(value) || check_3202(value),
+  check_3201 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -21501,7 +21516,7 @@ var External = [
     "riskWarning" in value &&
     "reviewToken" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2200, unique_2201) => External[1108].test(unique_2200) || check_2(value[unique_2200]),
+      (unique_2202, unique_2203) => External[1109].test(unique_2202) || check_2(value[unique_2202]),
     ) &&
     check_6(value.actionId) &&
     check_263(value.source) &&
@@ -21510,7 +21525,7 @@ var External = [
     check_6(value.integrity) &&
     check_6(value.riskWarning) &&
     check_6(value.reviewToken),
-  check_3200 = (value) =>
+  check_3202 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -21522,18 +21537,18 @@ var External = [
     "riskWarning" in value &&
     "reviewToken" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2202, unique_2203) => External[1109].test(unique_2202) || check_2(value[unique_2202]),
+      (unique_2204, unique_2205) => External[1110].test(unique_2204) || check_2(value[unique_2204]),
     ) &&
     check_6(value.actionId) &&
     check_1166(value.source) &&
     check_6(value.path) &&
     check_6(value.name) &&
-    check_3147(value.digest) &&
+    check_3149(value.digest) &&
     check_6(value.riskWarning) &&
     check_6(value.reviewToken),
-  check_3201 = (value) =>
-    Array.isArray(value) && value.every((unique_2204, index) => check_3202(unique_2204)),
-  check_3202 = (value) =>
+  check_3203 = (value) =>
+    Array.isArray(value) && value.every((unique_2206, index) => check_3204(unique_2206)),
+  check_3204 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -21541,23 +21556,23 @@ var External = [
     "path" in value &&
     "message" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2205, unique_2206) => External[1110].test(unique_2205) || check_2(value[unique_2205]),
+      (unique_2207, unique_2208) => External[1111].test(unique_2207) || check_2(value[unique_2207]),
     ) &&
     check_6(value.code) &&
     check_6(value.path) &&
     check_6(value.message),
-  check_3203 = (value) =>
+  check_3205 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "source" in value &&
     "manifestJson" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2207, unique_2208) => External[1111].test(unique_2207) || check_2(value[unique_2207]),
+      (unique_2209, unique_2210) => External[1112].test(unique_2209) || check_2(value[unique_2209]),
     ) &&
-    check_3204(value.source) &&
+    check_3206(value.source) &&
     check_6(value.manifestJson),
-  check_3204 = (value) =>
+  check_3206 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -21566,42 +21581,42 @@ var External = [
     "integrity" in value &&
     "byteLength" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2209, unique_2210) => External[1112].test(unique_2209) || check_2(value[unique_2209]),
+      (unique_2211, unique_2212) => External[1113].test(unique_2211) || check_2(value[unique_2211]),
     ) &&
-    check_3060(value.packageName) &&
+    check_3062(value.packageName) &&
     check_6(value.version) &&
-    check_3147(value.integrity) &&
+    check_3149(value.integrity) &&
     check_627(value.byteLength),
-  check_3205 = (value) =>
-    Array.isArray(value) && value.every((unique_2211, index) => check_3206(unique_2211)),
-  check_3206 = (value) =>
+  check_3207 = (value) =>
+    Array.isArray(value) && value.every((unique_2213, index) => check_3208(unique_2213)),
+  check_3208 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "path" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2212, unique_2213) => External[1113].test(unique_2212) || check_2(value[unique_2212]),
+      (unique_2214, unique_2215) => External[1114].test(unique_2214) || check_2(value[unique_2214]),
     ) &&
     check_6(value.path) &&
     (value.content === void 0 || !("content" in value) || check_277(value.content)) &&
     (value.workspacePaths === void 0 ||
       !("workspacePaths" in value) ||
       check_1217(value.workspacePaths)),
-  check_3207 = (value) =>
+  check_3209 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "coverage" in value &&
     "unresolved" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2214, unique_2215) => External[1114].test(unique_2214) || check_2(value[unique_2214]),
+      (unique_2216, unique_2217) => External[1115].test(unique_2216) || check_2(value[unique_2216]),
     ) &&
-    check_3208(value.coverage) &&
-    (value.current === void 0 || !("current" in value) || check_3209(value.current)) &&
-    (value.desired === void 0 || !("desired" in value) || check_3209(value.desired)) &&
-    check_3234(value.unresolved),
-  check_3208 = (value) => typeof value == "string" && value === "configuration-only",
-  check_3209 = (value) =>
+    check_3210(value.coverage) &&
+    (value.current === void 0 || !("current" in value) || check_3211(value.current)) &&
+    (value.desired === void 0 || !("desired" in value) || check_3211(value.desired)) &&
+    check_3236(value.unresolved),
+  check_3210 = (value) => typeof value == "string" && value === "configuration-only",
+  check_3211 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -21612,15 +21627,15 @@ var External = [
     "memorySearch" in value &&
     "subagentTargets" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2216, unique_2217) => External[1115].test(unique_2216) || check_2(value[unique_2216]),
+      (unique_2218, unique_2219) => External[1116].test(unique_2218) || check_2(value[unique_2218]),
     ) &&
-    check_3210(value.tools) &&
-    check_3211(value.sandbox) &&
-    check_3221(value.filesystem) &&
-    check_3222(value.heartbeat) &&
-    check_3224(value.memorySearch) &&
-    check_3233(value.subagentTargets),
-  check_3210 = (value) =>
+    check_3212(value.tools) &&
+    check_3213(value.sandbox) &&
+    check_3223(value.filesystem) &&
+    check_3224(value.heartbeat) &&
+    check_3226(value.memorySearch) &&
+    check_3235(value.subagentTargets),
+  check_3212 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -21629,13 +21644,13 @@ var External = [
     "explicitAllow" in value &&
     "explicitDeny" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2218, unique_2219) => External[1116].test(unique_2218) || check_2(value[unique_2218]),
+      (unique_2220, unique_2221) => External[1117].test(unique_2220) || check_2(value[unique_2220]),
     ) &&
     check_769(value.allowed) &&
     check_769(value.excluded) &&
     check_769(value.explicitAllow) &&
     check_769(value.explicitDeny),
-  check_3211 = (value) =>
+  check_3213 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -21644,66 +21659,57 @@ var External = [
     "workspaceAccess" in value &&
     "backend" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2220, unique_2221) => External[1117].test(unique_2220) || check_2(value[unique_2220]),
+      (unique_2222, unique_2223) => External[1118].test(unique_2222) || check_2(value[unique_2222]),
     ) &&
-    check_3212(value.mode) &&
-    check_3214(value.scope) &&
-    check_3215(value.workspaceAccess) &&
-    check_3218(value.backend),
-  check_3212 = (value) => check_938(value) || check_3213(value) || check_226(value),
-  check_3213 = (value) => typeof value == "string" && value === "non-main",
-  check_3214 = (value) => check_1202(value) || check_134(value) || check_693(value),
-  check_3215 = (value) => check_435(value) || check_3216(value) || check_3217(value),
-  check_3216 = (value) => typeof value == "string" && value === "ro",
-  check_3217 = (value) => typeof value == "string" && value === "rw",
-  check_3218 = (value) => check_3219(value) || check_3220(value) || check_173(value),
-  check_3219 = (value) => typeof value == "string" && value === "docker",
-  check_3220 = (value) => typeof value == "string" && value === "ssh",
-  check_3221 = (value) =>
+    check_3214(value.mode) &&
+    check_3216(value.scope) &&
+    check_3217(value.workspaceAccess) &&
+    check_3220(value.backend),
+  check_3214 = (value) => check_938(value) || check_3215(value) || check_226(value),
+  check_3215 = (value) => typeof value == "string" && value === "non-main",
+  check_3216 = (value) => check_1202(value) || check_134(value) || check_693(value),
+  check_3217 = (value) => check_435(value) || check_3218(value) || check_3219(value),
+  check_3218 = (value) => typeof value == "string" && value === "ro",
+  check_3219 = (value) => typeof value == "string" && value === "rw",
+  check_3220 = (value) => check_3221(value) || check_3222(value) || check_173(value),
+  check_3221 = (value) => typeof value == "string" && value === "docker",
+  check_3222 = (value) => typeof value == "string" && value === "ssh",
+  check_3223 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "workspaceOnly" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2222, unique_2223) => External[1118].test(unique_2222) || check_2(value[unique_2222]),
+      (unique_2224, unique_2225) => External[1119].test(unique_2224) || check_2(value[unique_2224]),
     ) &&
     check_99(value.workspaceOnly),
-  check_3222 = (value) =>
+  check_3224 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "enabled" in value &&
     "intervalMs" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2224, unique_2225) => External[1119].test(unique_2224) || check_2(value[unique_2224]),
+      (unique_2226, unique_2227) => External[1120].test(unique_2226) || check_2(value[unique_2226]),
     ) &&
     check_99(value.enabled) &&
     check_561(value.intervalMs) &&
-    (value.activeHours === void 0 || !("activeHours" in value) || check_3223(value.activeHours)) &&
+    (value.activeHours === void 0 || !("activeHours" in value) || check_3225(value.activeHours)) &&
     (value.isolatedSession === void 0 ||
       !("isolatedSession" in value) ||
       check_64(value.isolatedSession)),
-  check_3223 = (value) =>
-    typeof value == "object" &&
-    value !== null &&
-    !Array.isArray(value) &&
-    Object.getOwnPropertyNames(value).every(
-      (unique_2226, unique_2227) => External[1120].test(unique_2226) || check_2(value[unique_2226]),
-    ) &&
-    (value.start === void 0 || !("start" in value) || check_65(value.start)) &&
-    (value.end === void 0 || !("end" in value) || check_65(value.end)) &&
-    (value.timezone === void 0 || !("timezone" in value) || check_65(value.timezone)),
-  check_3224 = (value) => check_3225(value) || check_3226(value) || check_3228(value),
   check_3225 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
-    "state" in value &&
     Object.getOwnPropertyNames(value).every(
       (unique_2228, unique_2229) => External[1121].test(unique_2228) || check_2(value[unique_2228]),
     ) &&
-    check_1414(value.state),
-  check_3226 = (value) =>
+    (value.start === void 0 || !("start" in value) || check_65(value.start)) &&
+    (value.end === void 0 || !("end" in value) || check_65(value.end)) &&
+    (value.timezone === void 0 || !("timezone" in value) || check_65(value.timezone)),
+  check_3226 = (value) => check_3227(value) || check_3228(value) || check_3230(value),
+  check_3227 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -21711,9 +21717,18 @@ var External = [
     Object.getOwnPropertyNames(value).every(
       (unique_2230, unique_2231) => External[1122].test(unique_2230) || check_2(value[unique_2230]),
     ) &&
-    check_3227(value.state),
-  check_3227 = (value) => typeof value == "string" && value === "unresolved",
+    check_1414(value.state),
   check_3228 = (value) =>
+    typeof value == "object" &&
+    value !== null &&
+    !Array.isArray(value) &&
+    "state" in value &&
+    Object.getOwnPropertyNames(value).every(
+      (unique_2232, unique_2233) => External[1123].test(unique_2232) || check_2(value[unique_2232]),
+    ) &&
+    check_3229(value.state),
+  check_3229 = (value) => typeof value == "string" && value === "unresolved",
+  check_3230 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -21724,20 +21739,20 @@ var External = [
     "searchSources" in value &&
     "extraPathCount" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2232, unique_2233) => External[1123].test(unique_2232) || check_2(value[unique_2232]),
+      (unique_2234, unique_2235) => External[1124].test(unique_2234) || check_2(value[unique_2234]),
     ) &&
     check_520(value.state) &&
     check_99(value.rememberAcrossConversations) &&
     check_99(value.sessionMemory) &&
-    check_3229(value.indexedSources) &&
-    check_3229(value.searchSources) &&
+    check_3231(value.indexedSources) &&
+    check_3231(value.searchSources) &&
     check_8(value.extraPathCount),
-  check_3229 = (value) =>
-    Array.isArray(value) && value.every((unique_2234, index) => check_3230(unique_2234)),
-  check_3230 = (value) => check_3231(value) || check_3232(value),
-  check_3231 = (value) => typeof value == "string" && value === "memory",
-  check_3232 = (value) => typeof value == "string" && value === "sessions",
-  check_3233 = (value) =>
+  check_3231 = (value) =>
+    Array.isArray(value) && value.every((unique_2236, index) => check_3232(unique_2236)),
+  check_3232 = (value) => check_3233(value) || check_3234(value),
+  check_3233 = (value) => typeof value == "string" && value === "memory",
+  check_3234 = (value) => typeof value == "string" && value === "sessions",
+  check_3235 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -21746,40 +21761,40 @@ var External = [
     "implicitSelfAllowed" in value &&
     "requireAgentId" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2235, unique_2236) => External[1124].test(unique_2235) || check_2(value[unique_2235]),
+      (unique_2237, unique_2238) => External[1125].test(unique_2237) || check_2(value[unique_2237]),
     ) &&
     check_769(value.allowedAgentIds) &&
     check_99(value.allowAnyConfiguredAgent) &&
     check_99(value.implicitSelfAllowed) &&
     check_99(value.requireAgentId),
-  check_3234 = (value) =>
-    Array.isArray(value) && value.every((unique_2237, index) => check_3235(unique_2237)),
-  check_3235 = (value) =>
-    check_3236(value) ||
-    check_3237(value) ||
+  check_3236 = (value) =>
+    Array.isArray(value) && value.every((unique_2239, index) => check_3237(unique_2239)),
+  check_3237 = (value) =>
     check_3238(value) ||
     check_3239(value) ||
-    check_3240(value),
-  check_3236 = (value) => typeof value == "string" && value === "runtime-tools",
-  check_3237 = (value) => typeof value == "string" && value === "sandbox-runtime",
-  check_3238 = (value) => typeof value == "string" && value === "memory-runtime",
-  check_3239 = (value) => typeof value == "string" && value === "subagent-runtime",
-  check_3240 = (value) => typeof value == "string" && value === "scheduler-runtime",
-  check_3241 = (value) =>
+    check_3240(value) ||
+    check_3241(value) ||
+    check_3242(value),
+  check_3238 = (value) => typeof value == "string" && value === "runtime-tools",
+  check_3239 = (value) => typeof value == "string" && value === "sandbox-runtime",
+  check_3240 = (value) => typeof value == "string" && value === "memory-runtime",
+  check_3241 = (value) => typeof value == "string" && value === "subagent-runtime",
+  check_3242 = (value) => typeof value == "string" && value === "scheduler-runtime",
+  check_3243 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "coverage" in value &&
     "jobs" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2238, unique_2239) => External[1125].test(unique_2238) || check_2(value[unique_2238]),
+      (unique_2240, unique_2241) => External[1126].test(unique_2240) || check_2(value[unique_2240]),
     ) &&
-    check_3242(value.coverage) &&
-    check_3243(value.jobs),
-  check_3242 = (value) => typeof value == "string" && value === "package-declarations",
-  check_3243 = (value) =>
-    Array.isArray(value) && value.every((unique_2240, index) => check_3244(unique_2240)),
-  check_3244 = (value) =>
+    check_3244(value.coverage) &&
+    check_3245(value.jobs),
+  check_3244 = (value) => typeof value == "string" && value === "package-declarations",
+  check_3245 = (value) =>
+    Array.isArray(value) && value.every((unique_2242, index) => check_3246(unique_2242)),
+  check_3246 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -21787,14 +21802,14 @@ var External = [
     "action" in value &&
     "blocked" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2241, unique_2242) => External[1126].test(unique_2241) || check_2(value[unique_2241]),
+      (unique_2243, unique_2244) => External[1127].test(unique_2243) || check_2(value[unique_2243]),
     ) &&
     check_6(value.id) &&
     check_6(value.action) &&
     check_99(value.blocked) &&
-    (value.current === void 0 || !("current" in value) || check_3245(value.current)) &&
-    (value.proposed === void 0 || !("proposed" in value) || check_3252(value.proposed)),
-  check_3245 = (value) =>
+    (value.current === void 0 || !("current" in value) || check_3247(value.current)) &&
+    (value.proposed === void 0 || !("proposed" in value) || check_3254(value.proposed)),
+  check_3247 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -21804,38 +21819,38 @@ var External = [
     "delivery" in value &&
     "messageDigest" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2243, unique_2244) => External[1127].test(unique_2243) || check_2(value[unique_2243]),
+      (unique_2245, unique_2246) => External[1128].test(unique_2245) || check_2(value[unique_2245]),
     ) &&
     check_99(value.enabled) &&
-    check_3246(value.schedule) &&
-    check_3249(value.session) &&
-    check_3250(value.delivery) &&
+    check_3248(value.schedule) &&
+    check_3251(value.session) &&
+    check_3252(value.delivery) &&
     check_6(value.messageDigest),
-  check_3246 = (value) => check_3247(value) || check_3248(value),
-  check_3247 = (value) =>
+  check_3248 = (value) => check_3249(value) || check_3250(value),
+  check_3249 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "cron" in value &&
     "timezone" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2245, unique_2246) => External[1128].test(unique_2245) || check_2(value[unique_2245]),
+      (unique_2247, unique_2248) => External[1129].test(unique_2247) || check_2(value[unique_2247]),
     ) &&
     check_6(value.cron) &&
     check_6(value.timezone),
-  check_3248 = (value) =>
+  check_3250 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "everyMs" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2247, unique_2248) => External[1129].test(unique_2247) || check_2(value[unique_2247]),
+      (unique_2249, unique_2250) => External[1130].test(unique_2249) || check_2(value[unique_2249]),
     ) &&
     check_627(value.everyMs),
-  check_3249 = (value) => check_1656(value) || check_1657(value),
-  check_3250 = (value) => check_435(value) || check_3251(value) || check_1717(value),
-  check_3251 = (value) => typeof value == "string" && value === "last-channel",
-  check_3252 = (value) =>
+  check_3251 = (value) => check_1656(value) || check_1657(value),
+  check_3252 = (value) => check_435(value) || check_3253(value) || check_1717(value),
+  check_3253 = (value) => typeof value == "string" && value === "last-channel",
+  check_3254 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -21846,192 +21861,192 @@ var External = [
     "messageDigest" in value &&
     "message" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2249, unique_2250) => External[1130].test(unique_2249) || check_2(value[unique_2249]),
+      (unique_2251, unique_2252) => External[1131].test(unique_2251) || check_2(value[unique_2251]),
     ) &&
     check_99(value.enabled) &&
-    check_3246(value.schedule) &&
-    check_3249(value.session) &&
-    check_3250(value.delivery) &&
+    check_3248(value.schedule) &&
+    check_3251(value.session) &&
+    check_3252(value.delivery) &&
     check_6(value.messageDigest) &&
     check_6(value.message),
-  check_3253 = (value) =>
+  check_3255 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "ready" in value &&
     "requirements" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2251, unique_2252) => External[1131].test(unique_2251) || check_2(value[unique_2251]),
+      (unique_2253, unique_2254) => External[1132].test(unique_2253) || check_2(value[unique_2253]),
     ) &&
     check_99(value.ready) &&
-    check_3254(value.requirements),
-  check_3254 = (value) =>
-    Array.isArray(value) && value.every((unique_2253, index) => check_3255(unique_2253)),
-  check_3255 = (value) =>
+    check_3256(value.requirements),
+  check_3256 = (value) =>
+    Array.isArray(value) && value.every((unique_2255, index) => check_3257(unique_2255)),
+  check_3257 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "kind" in value &&
     "owner" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2254, unique_2255) => External[1132].test(unique_2254) || check_2(value[unique_2254]),
+      (unique_2256, unique_2257) => External[1133].test(unique_2256) || check_2(value[unique_2256]),
     ) &&
-    check_3256(value.kind) &&
+    check_3258(value.kind) &&
     check_6(value.owner),
-  check_3256 = (value) => check_1367(value) || check_3174(value) || check_3257(value),
-  check_3257 = (value) => typeof value == "string" && value === "plugin-setup",
-  check_3258 = (value) => check_3259(value),
-  check_3259 = (value) =>
+  check_3258 = (value) => check_1367(value) || check_3176(value) || check_3259(value),
+  check_3259 = (value) => typeof value == "string" && value === "plugin-setup",
+  check_3260 = (value) => check_3261(value),
+  check_3261 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "html" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2256, unique_2257) => External[1133].test(unique_2256) || check_2(value[unique_2256]),
+      (unique_2258, unique_2259) => External[1134].test(unique_2258) || check_2(value[unique_2258]),
     ) &&
-    check_3260(value.html),
-  check_3260 = (value) =>
+    check_3262(value.html),
+  check_3262 = (value) =>
     typeof value == "string" &&
     (value.length <= 2097152 || (value.length <= 4194304 && CodePointCount(value) <= 2097152)),
-  check_3261 = (value) => check_3262(value),
-  check_3262 = (value) =>
+  check_3263 = (value) => check_3264(value),
+  check_3264 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "docId" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2258, unique_2259) => External[1134].test(unique_2258) || check_2(value[unique_2258]),
+      (unique_2260, unique_2261) => External[1135].test(unique_2260) || check_2(value[unique_2260]),
     ) &&
-    check_3263(value.docId) &&
+    check_3265(value.docId) &&
     (value.sessionKey === void 0 || !("sessionKey" in value) || check_65(value.sessionKey)),
-  check_3263 = (value) =>
+  check_3265 = (value) =>
     typeof value == "string" &&
     (value.length >= 2 || (value.length >= 1 && CodePointCount(value) >= 1)) &&
     (value.length <= 256 || (value.length <= 512 && CodePointCount(value) <= 256)) &&
-    External[1135].test(value),
-  check_3264 = (value) => check_3265(value),
-  check_3265 = (value) =>
+    External[1136].test(value),
+  check_3266 = (value) => check_3267(value),
+  check_3267 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "projectId" in value &&
     "agentId" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2260, unique_2261) => External[1136].test(unique_2260) || check_2(value[unique_2260]),
+      (unique_2262, unique_2263) => External[1137].test(unique_2262) || check_2(value[unique_2262]),
     ) &&
     check_6(value.projectId) &&
     check_6(value.agentId),
-  check_3266 = (value) => check_3267(value),
-  check_3267 = (value) =>
+  check_3268 = (value) => check_3269(value),
+  check_3269 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
-    Object.getOwnPropertyNames(value).every(
-      (unique_2262, unique_2263) => External[1137].test(unique_2262) || check_2(value[unique_2262]),
-    ) &&
-    (value.includeObserved === void 0 ||
-      !("includeObserved" in value) ||
-      check_3268(value.includeObserved)),
-  check_3268 = (value) => typeof value == "boolean",
-  check_3269 = (value) => check_3270(value),
-  check_3270 = (value) =>
-    typeof value == "object" &&
-    value !== null &&
-    !Array.isArray(value) &&
-    "path" in value &&
     Object.getOwnPropertyNames(value).every(
       (unique_2264, unique_2265) => External[1138].test(unique_2264) || check_2(value[unique_2264]),
     ) &&
-    check_6(value.path) &&
-    (value.name === void 0 || !("name" in value) || check_264(value.name)),
+    (value.includeObserved === void 0 ||
+      !("includeObserved" in value) ||
+      check_3270(value.includeObserved)),
+  check_3270 = (value) => typeof value == "boolean",
   check_3271 = (value) => check_3272(value),
   check_3272 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
-    "gitUrl" in value &&
+    "path" in value &&
     Object.getOwnPropertyNames(value).every(
       (unique_2266, unique_2267) => External[1139].test(unique_2266) || check_2(value[unique_2266]),
     ) &&
-    check_2389(value.gitUrl) &&
+    check_6(value.path) &&
     (value.name === void 0 || !("name" in value) || check_264(value.name)),
   check_3273 = (value) => check_3274(value),
   check_3274 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
-    "query" in value &&
+    "gitUrl" in value &&
     Object.getOwnPropertyNames(value).every(
       (unique_2268, unique_2269) => External[1140].test(unique_2268) || check_2(value[unique_2268]),
     ) &&
-    check_854(value.query),
+    check_2389(value.gitUrl) &&
+    (value.name === void 0 || !("name" in value) || check_264(value.name)),
   check_3275 = (value) => check_3276(value),
   check_3276 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
-    "id" in value &&
+    "query" in value &&
     Object.getOwnPropertyNames(value).every(
       (unique_2270, unique_2271) => External[1141].test(unique_2270) || check_2(value[unique_2270]),
     ) &&
-    check_3277(value.id) &&
+    check_854(value.query),
+  check_3277 = (value) => check_3278(value),
+  check_3278 = (value) =>
+    typeof value == "object" &&
+    value !== null &&
+    !Array.isArray(value) &&
+    "id" in value &&
+    Object.getOwnPropertyNames(value).every(
+      (unique_2272, unique_2273) => External[1142].test(unique_2272) || check_2(value[unique_2272]),
+    ) &&
+    check_3279(value.id) &&
     (value.deleteCheckout === void 0 ||
       !("deleteCheckout" in value) ||
       check_64(value.deleteCheckout)),
-  check_3277 = (value) => typeof value == "string" && External[1142].test(value),
-  check_3278 = (value) => check_610(value),
-  check_3279 = (value) => check_3280(value),
-  check_3280 = (value) =>
+  check_3279 = (value) => typeof value == "string" && External[1143].test(value),
+  check_3280 = (value) => check_610(value),
+  check_3281 = (value) => check_3282(value),
+  check_3282 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "sessionKey" in value &&
     "projectId" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2272, unique_2273) => External[1143].test(unique_2272) || check_2(value[unique_2272]),
+      (unique_2274, unique_2275) => External[1144].test(unique_2274) || check_2(value[unique_2274]),
     ) &&
     check_6(value.sessionKey) &&
     (value.agentId === void 0 || !("agentId" in value) || check_65(value.agentId)) &&
     check_6(value.projectId) &&
     (value.checkout === void 0 || !("checkout" in value) || check_1332(value.checkout)),
-  check_3281 = (value) => check_3282(value),
-  check_3282 = (value) =>
+  check_3283 = (value) => check_3284(value),
+  check_3284 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "projectId" in value &&
     "name" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2274, unique_2275) => External[1144].test(unique_2274) || check_2(value[unique_2274]),
+      (unique_2276, unique_2277) => External[1145].test(unique_2276) || check_2(value[unique_2276]),
     ) &&
-    check_3277(value.projectId) &&
+    check_3279(value.projectId) &&
     check_566(value.name),
-  check_3283 = (value) => check_208(value),
-  check_3284 = (value) => check_610(value),
-  check_3285 = (value) => check_3286(value),
-  check_3286 = (value) =>
+  check_3285 = (value) => check_208(value),
+  check_3286 = (value) => check_610(value),
+  check_3287 = (value) => check_3288(value),
+  check_3288 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "sessionKey" in value &&
     "ops" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2276, unique_2277) => External[1145].test(unique_2276) || check_2(value[unique_2276]),
+      (unique_2278, unique_2279) => External[1146].test(unique_2278) || check_2(value[unique_2278]),
     ) &&
     check_6(value.sessionKey) &&
     (value.agentId === void 0 || !("agentId" in value) || check_65(value.agentId)) &&
-    check_3287(value.ops),
-  check_3287 = (value) =>
-    Array.isArray(value) && value.every((unique_2278, index) => check_3288(unique_2278)),
-  check_3288 = (value) =>
-    check_3289(value) ||
-    check_3295(value) ||
+    check_3289(value.ops),
+  check_3289 = (value) =>
+    Array.isArray(value) && value.every((unique_2280, index) => check_3290(unique_2280)),
+  check_3290 = (value) =>
+    check_3291(value) ||
     check_3297(value) ||
     check_3299(value) ||
-    check_3302(value) ||
-    check_3307(value) ||
-    check_3311(value),
-  check_3289 = (value) =>
+    check_3301(value) ||
+    check_3304(value) ||
+    check_3309(value) ||
+    check_3313(value),
+  check_3291 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -22039,33 +22054,18 @@ var External = [
     "tabId" in value &&
     "title" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2279, unique_2280) => External[1146].test(unique_2279) || check_2(value[unique_2279]),
+      (unique_2281, unique_2282) => External[1147].test(unique_2281) || check_2(value[unique_2281]),
     ) &&
-    check_3290(value.kind) &&
-    check_3291(value.tabId) &&
+    check_3292(value.kind) &&
+    check_3293(value.tabId) &&
     check_49(value.title) &&
-    (value.chatDock === void 0 || !("chatDock" in value) || check_3292(value.chatDock)),
-  check_3290 = (value) => typeof value == "string" && value === "tab_create",
-  check_3291 = (value) => typeof value == "string" && External[1147].test(value),
-  check_3292 = (value) =>
-    check_3293(value) || check_2126(value) || check_2138(value) || check_3294(value),
-  check_3293 = (value) => typeof value == "string" && value === "left",
-  check_3294 = (value) => typeof value == "string" && value === "hidden",
-  check_3295 = (value) =>
-    typeof value == "object" &&
-    value !== null &&
-    !Array.isArray(value) &&
-    "kind" in value &&
-    "tabId" in value &&
-    Object.getOwnPropertyNames(value).every(
-      (unique_2281, unique_2282) => External[1148].test(unique_2281) || check_2(value[unique_2281]),
-    ) &&
-    check_3296(value.kind) &&
-    check_3291(value.tabId) &&
-    (value.title === void 0 || !("title" in value) || check_2183(value.title)) &&
-    (value.chatDock === void 0 || !("chatDock" in value) || check_3292(value.chatDock)) &&
-    (value.position === void 0 || !("position" in value) || check_431(value.position)),
-  check_3296 = (value) => typeof value == "string" && value === "tab_update",
+    (value.chatDock === void 0 || !("chatDock" in value) || check_3294(value.chatDock)),
+  check_3292 = (value) => typeof value == "string" && value === "tab_create",
+  check_3293 = (value) => typeof value == "string" && External[1148].test(value),
+  check_3294 = (value) =>
+    check_3295(value) || check_2126(value) || check_2138(value) || check_3296(value),
+  check_3295 = (value) => typeof value == "string" && value === "left",
+  check_3296 = (value) => typeof value == "string" && value === "hidden",
   check_3297 = (value) =>
     typeof value == "object" &&
     value !== null &&
@@ -22076,41 +22076,56 @@ var External = [
       (unique_2283, unique_2284) => External[1149].test(unique_2283) || check_2(value[unique_2283]),
     ) &&
     check_3298(value.kind) &&
-    check_3291(value.tabId),
-  check_3298 = (value) => typeof value == "string" && value === "tab_delete",
+    check_3293(value.tabId) &&
+    (value.title === void 0 || !("title" in value) || check_2183(value.title)) &&
+    (value.chatDock === void 0 || !("chatDock" in value) || check_3294(value.chatDock)) &&
+    (value.position === void 0 || !("position" in value) || check_431(value.position)),
+  check_3298 = (value) => typeof value == "string" && value === "tab_update",
   check_3299 = (value) =>
+    typeof value == "object" &&
+    value !== null &&
+    !Array.isArray(value) &&
+    "kind" in value &&
+    "tabId" in value &&
+    Object.getOwnPropertyNames(value).every(
+      (unique_2285, unique_2286) => External[1150].test(unique_2285) || check_2(value[unique_2285]),
+    ) &&
+    check_3300(value.kind) &&
+    check_3293(value.tabId),
+  check_3300 = (value) => typeof value == "string" && value === "tab_delete",
+  check_3301 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "kind" in value &&
     "tabIds" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2285, unique_2286) => External[1150].test(unique_2285) || check_2(value[unique_2285]),
+      (unique_2287, unique_2288) => External[1151].test(unique_2287) || check_2(value[unique_2287]),
     ) &&
-    check_3300(value.kind) &&
-    check_3301(value.tabIds),
-  check_3300 = (value) => typeof value == "string" && value === "tabs_reorder",
-  check_3301 = (value) =>
-    Array.isArray(value) && value.every((unique_2287, index) => check_3291(unique_2287)),
-  check_3302 = (value) =>
+    check_3302(value.kind) &&
+    check_3303(value.tabIds),
+  check_3302 = (value) => typeof value == "string" && value === "tabs_reorder",
+  check_3303 = (value) =>
+    Array.isArray(value) && value.every((unique_2289, index) => check_3293(unique_2289)),
+  check_3304 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "kind" in value &&
     "name" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2288, unique_2289) => External[1151].test(unique_2288) || check_2(value[unique_2288]),
+      (unique_2290, unique_2291) => External[1152].test(unique_2290) || check_2(value[unique_2290]),
     ) &&
-    check_3303(value.kind) &&
-    check_3304(value.name) &&
-    (value.tabId === void 0 || !("tabId" in value) || check_3305(value.tabId)) &&
+    check_3305(value.kind) &&
+    check_3306(value.name) &&
+    (value.tabId === void 0 || !("tabId" in value) || check_3307(value.tabId)) &&
     (value.position === void 0 || !("position" in value) || check_431(value.position)) &&
-    (value.after === void 0 || !("after" in value) || check_3306(value.after)),
-  check_3303 = (value) => typeof value == "string" && value === "widget_move",
-  check_3304 = (value) => typeof value == "string" && External[1152].test(value),
-  check_3305 = (value) => typeof value == "string" && External[1153].test(value),
-  check_3306 = (value) => typeof value == "string" && External[1154].test(value),
-  check_3307 = (value) =>
+    (value.after === void 0 || !("after" in value) || check_3308(value.after)),
+  check_3305 = (value) => typeof value == "string" && value === "widget_move",
+  check_3306 = (value) => typeof value == "string" && External[1153].test(value),
+  check_3307 = (value) => typeof value == "string" && External[1154].test(value),
+  check_3308 = (value) => typeof value == "string" && External[1155].test(value),
+  check_3309 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -22119,59 +22134,59 @@ var External = [
     "sizeW" in value &&
     "sizeH" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2290, unique_2291) => External[1155].test(unique_2290) || check_2(value[unique_2290]),
+      (unique_2292, unique_2293) => External[1156].test(unique_2292) || check_2(value[unique_2292]),
     ) &&
-    check_3308(value.kind) &&
-    check_3304(value.name) &&
+    check_3310(value.kind) &&
+    check_3306(value.name) &&
     check_1393(value.sizeW) &&
     check_1393(value.sizeH) &&
-    (value.heightMode === void 0 || !("heightMode" in value) || check_3309(value.heightMode)),
-  check_3308 = (value) => typeof value == "string" && value === "widget_resize",
-  check_3309 = (value) => check_888(value) || check_3310(value),
-  check_3310 = (value) => typeof value == "string" && value === "fixed",
-  check_3311 = (value) =>
+    (value.heightMode === void 0 || !("heightMode" in value) || check_3311(value.heightMode)),
+  check_3310 = (value) => typeof value == "string" && value === "widget_resize",
+  check_3311 = (value) => check_888(value) || check_3312(value),
+  check_3312 = (value) => typeof value == "string" && value === "fixed",
+  check_3313 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "kind" in value &&
     "name" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2292, unique_2293) => External[1156].test(unique_2292) || check_2(value[unique_2292]),
+      (unique_2294, unique_2295) => External[1157].test(unique_2294) || check_2(value[unique_2294]),
     ) &&
-    check_3312(value.kind) &&
-    check_3304(value.name),
-  check_3312 = (value) => typeof value == "string" && value === "widget_remove",
-  check_3313 = (value) => check_3314(value),
-  check_3314 = (value) =>
-    check_3315(value) || check_3318(value) || check_3321(value) || check_3323(value),
-  check_3315 = (value) =>
+    check_3314(value.kind) &&
+    check_3306(value.name),
+  check_3314 = (value) => typeof value == "string" && value === "widget_remove",
+  check_3315 = (value) => check_3316(value),
+  check_3316 = (value) =>
+    check_3317(value) || check_3320(value) || check_3323(value) || check_3325(value),
+  check_3317 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "kind" in value &&
     "html" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2294, unique_2295) => External[1157].test(unique_2294) || check_2(value[unique_2294]),
+      (unique_2296, unique_2297) => External[1158].test(unique_2296) || check_2(value[unique_2296]),
     ) &&
-    check_3316(value.kind) &&
-    check_3317(value.html),
-  check_3316 = (value) => typeof value == "string" && value === "html",
-  check_3317 = (value) =>
+    check_3318(value.kind) &&
+    check_3319(value.html),
+  check_3318 = (value) => typeof value == "string" && value === "html",
+  check_3319 = (value) =>
     typeof value == "string" &&
     (value.length <= 10485760 || (value.length <= 20971520 && CodePointCount(value) <= 10485760)),
-  check_3318 = (value) =>
+  check_3320 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "kind" in value &&
     "descriptor" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2296, unique_2297) => External[1158].test(unique_2296) || check_2(value[unique_2296]),
+      (unique_2298, unique_2299) => External[1159].test(unique_2298) || check_2(value[unique_2298]),
     ) &&
-    check_3319(value.kind) &&
-    check_3320(value.descriptor),
-  check_3319 = (value) => typeof value == "string" && value === "mcp-app",
-  check_3320 = (value) =>
+    check_3321(value.kind) &&
+    check_3322(value.descriptor),
+  check_3321 = (value) => typeof value == "string" && value === "mcp-app",
+  check_3322 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -22180,26 +22195,26 @@ var External = [
     "uiResourceUri" in value &&
     "toolCallId" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2298, unique_2299) => External[1159].test(unique_2298) || check_2(value[unique_2298]),
+      (unique_2300, unique_2301) => External[1160].test(unique_2300) || check_2(value[unique_2300]),
     ) &&
     check_6(value.serverName) &&
     check_6(value.toolName) &&
     check_6(value.uiResourceUri) &&
     check_6(value.toolCallId),
-  check_3321 = (value) =>
+  check_3323 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "kind" in value &&
     "pluginKind" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2300, unique_2301) => External[1160].test(unique_2300) || check_2(value[unique_2300]),
+      (unique_2302, unique_2303) => External[1161].test(unique_2302) || check_2(value[unique_2302]),
     ) &&
     check_48(value.kind) &&
-    check_3322(value.pluginKind) &&
+    check_3324(value.pluginKind) &&
     (value.props === void 0 || !("props" in value) || check_460(value.props)),
-  check_3322 = (value) => typeof value == "string" && External[1161].test(value),
-  check_3323 = (value) =>
+  check_3324 = (value) => typeof value == "string" && External[1162].test(value),
+  check_3325 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -22207,15 +22222,15 @@ var External = [
     "contentKind" in value &&
     "source" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2302, unique_2303) => External[1162].test(unique_2302) || check_2(value[unique_2302]),
+      (unique_2304, unique_2305) => External[1163].test(unique_2304) || check_2(value[unique_2304]),
     ) &&
-    check_3324(value.kind) &&
-    check_3325(value.contentKind) &&
+    check_3326(value.kind) &&
+    check_3327(value.contentKind) &&
     check_1792(value.source),
-  check_3324 = (value) => typeof value == "string" && value === "registered",
-  check_3325 = (value) => typeof value == "string" && External[1163].test(value),
-  check_3326 = (value) => check_3327(value),
-  check_3327 = (value) =>
+  check_3326 = (value) => typeof value == "string" && value === "registered",
+  check_3327 = (value) => typeof value == "string" && External[1164].test(value),
+  check_3328 = (value) => check_3329(value),
+  check_3329 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -22224,15 +22239,15 @@ var External = [
     "revision" in value &&
     "instanceId" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2304, unique_2305) => External[1164].test(unique_2304) || check_2(value[unique_2304]),
+      (unique_2306, unique_2307) => External[1165].test(unique_2306) || check_2(value[unique_2306]),
     ) &&
     check_6(value.sessionKey) &&
     (value.agentId === void 0 || !("agentId" in value) || check_65(value.agentId)) &&
-    check_3304(value.name) &&
+    check_3306(value.name) &&
     check_627(value.revision) &&
     check_6(value.instanceId),
-  check_3328 = (value) => check_3329(value),
-  check_3329 = (value) =>
+  check_3330 = (value) => check_3331(value),
+  check_3331 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -22240,101 +22255,101 @@ var External = [
     "name" in value &&
     "content" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2306, unique_2307) => External[1165].test(unique_2306) || check_2(value[unique_2306]),
+      (unique_2308, unique_2309) => External[1166].test(unique_2308) || check_2(value[unique_2308]),
     ) &&
     check_6(value.sessionKey) &&
     (value.agentId === void 0 || !("agentId" in value) || check_65(value.agentId)) &&
-    check_3304(value.name) &&
+    check_3306(value.name) &&
     (value.title === void 0 || !("title" in value) || check_2183(value.title)) &&
-    check_3330(value.content) &&
+    check_3332(value.content) &&
     (value.presentation === void 0 ||
       !("presentation" in value) ||
-      check_3334(value.presentation)) &&
-    (value.heightMode === void 0 || !("heightMode" in value) || check_3309(value.heightMode)) &&
-    (value.placement === void 0 || !("placement" in value) || check_3337(value.placement)) &&
-    (value.declared === void 0 || !("declared" in value) || check_3343(value.declared)) &&
+      check_3336(value.presentation)) &&
+    (value.heightMode === void 0 || !("heightMode" in value) || check_3311(value.heightMode)) &&
+    (value.placement === void 0 || !("placement" in value) || check_3339(value.placement)) &&
+    (value.declared === void 0 || !("declared" in value) || check_3345(value.declared)) &&
     (value.generatedIdentity === void 0 ||
       !("generatedIdentity" in value) ||
-      check_3358(value.generatedIdentity)),
-  check_3330 = (value) =>
-    check_3315(value) ||
-    check_3331(value) ||
-    check_3321(value) ||
+      check_3360(value.generatedIdentity)),
+  check_3332 = (value) =>
+    check_3317(value) ||
+    check_3333(value) ||
     check_3323(value) ||
-    check_3332(value),
-  check_3331 = (value) =>
+    check_3325(value) ||
+    check_3334(value),
+  check_3333 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "kind" in value &&
     "viewId" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2308, unique_2309) => External[1166].test(unique_2308) || check_2(value[unique_2308]),
+      (unique_2310, unique_2311) => External[1167].test(unique_2310) || check_2(value[unique_2310]),
     ) &&
-    check_3319(value.kind) &&
+    check_3321(value.kind) &&
     check_6(value.viewId),
-  check_3332 = (value) =>
+  check_3334 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "kind" in value &&
     "docId" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2310, unique_2311) => External[1167].test(unique_2310) || check_2(value[unique_2310]),
-    ) &&
-    check_3333(value.kind) &&
-    check_6(value.docId),
-  check_3333 = (value) => typeof value == "string" && value === "canvas-doc",
-  check_3334 = (value) => check_3335(value) || check_734(value) || check_3336(value),
-  check_3335 = (value) => typeof value == "string" && value === "card",
-  check_3336 = (value) => typeof value == "string" && value === "frameless",
-  check_3337 = (value) =>
-    typeof value == "object" &&
-    value !== null &&
-    !Array.isArray(value) &&
-    Object.getOwnPropertyNames(value).every(
       (unique_2312, unique_2313) => External[1168].test(unique_2312) || check_2(value[unique_2312]),
     ) &&
-    (value.tabId === void 0 || !("tabId" in value) || check_3305(value.tabId)) &&
-    (value.size === void 0 || !("size" in value) || check_3338(value.size)) &&
-    (value.after === void 0 || !("after" in value) || check_3306(value.after)),
-  check_3338 = (value) =>
-    check_3339(value) ||
-    check_3340(value) ||
-    check_3341(value) ||
-    check_3342(value) ||
-    check_433(value),
-  check_3339 = (value) => typeof value == "string" && value === "sm",
-  check_3340 = (value) => typeof value == "string" && value === "md",
-  check_3341 = (value) => typeof value == "string" && value === "lg",
-  check_3342 = (value) => typeof value == "string" && value === "xl",
-  check_3343 = (value) =>
+    check_3335(value.kind) &&
+    check_6(value.docId),
+  check_3335 = (value) => typeof value == "string" && value === "canvas-doc",
+  check_3336 = (value) => check_3337(value) || check_734(value) || check_3338(value),
+  check_3337 = (value) => typeof value == "string" && value === "card",
+  check_3338 = (value) => typeof value == "string" && value === "frameless",
+  check_3339 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     Object.getOwnPropertyNames(value).every(
       (unique_2314, unique_2315) => External[1169].test(unique_2314) || check_2(value[unique_2314]),
     ) &&
-    (value.netOrigins === void 0 || !("netOrigins" in value) || check_3344(value.netOrigins)) &&
-    (value.tools === void 0 || !("tools" in value) || check_3345(value.tools)) &&
-    (value.queries === void 0 || !("queries" in value) || check_3347(value.queries)),
-  check_3344 = (value) =>
-    Array.isArray(value) &&
-    value.every((unique_2316, index) => check_2389(unique_2316)) &&
-    value.length <= 32,
+    (value.tabId === void 0 || !("tabId" in value) || check_3307(value.tabId)) &&
+    (value.size === void 0 || !("size" in value) || check_3340(value.size)) &&
+    (value.after === void 0 || !("after" in value) || check_3308(value.after)),
+  check_3340 = (value) =>
+    check_3341(value) ||
+    check_3342(value) ||
+    check_3343(value) ||
+    check_3344(value) ||
+    check_433(value),
+  check_3341 = (value) => typeof value == "string" && value === "sm",
+  check_3342 = (value) => typeof value == "string" && value === "md",
+  check_3343 = (value) => typeof value == "string" && value === "lg",
+  check_3344 = (value) => typeof value == "string" && value === "xl",
   check_3345 = (value) =>
-    Array.isArray(value) &&
-    value.every((unique_2317, index) => check_3346(unique_2317)) &&
-    value.length <= 64,
+    typeof value == "object" &&
+    value !== null &&
+    !Array.isArray(value) &&
+    Object.getOwnPropertyNames(value).every(
+      (unique_2316, unique_2317) => External[1170].test(unique_2316) || check_2(value[unique_2316]),
+    ) &&
+    (value.netOrigins === void 0 || !("netOrigins" in value) || check_3346(value.netOrigins)) &&
+    (value.tools === void 0 || !("tools" in value) || check_3347(value.tools)) &&
+    (value.queries === void 0 || !("queries" in value) || check_3349(value.queries)),
   check_3346 = (value) =>
+    Array.isArray(value) &&
+    value.every((unique_2318, index) => check_2389(unique_2318)) &&
+    value.length <= 32,
+  check_3347 = (value) =>
+    Array.isArray(value) &&
+    value.every((unique_2319, index) => check_3348(unique_2319)) &&
+    value.length <= 64,
+  check_3348 = (value) =>
     typeof value == "string" &&
     (value.length >= 2 || (value.length >= 1 && CodePointCount(value) >= 1)) &&
     (value.length <= 269 || (value.length <= 538 && CodePointCount(value) <= 269)),
-  check_3347 = (value) =>
+  check_3349 = (value) =>
     Array.isArray(value) &&
-    value.every((unique_2318, index) => check_3348(unique_2318)) &&
+    value.every((unique_2320, index) => check_3350(unique_2320)) &&
     value.length <= 8,
-  check_3348 = (value) =>
+  check_3350 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -22343,14 +22358,14 @@ var External = [
     "params" in value &&
     "fields" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2319, unique_2320) => External[1170].test(unique_2319) || check_2(value[unique_2319]),
+      (unique_2321, unique_2322) => External[1171].test(unique_2321) || check_2(value[unique_2321]),
     ) &&
-    check_3304(value.name) &&
-    check_3349(value.bindingId) &&
-    check_3350(value.params) &&
-    check_3356(value.fields),
-  check_3349 = (value) => typeof value == "string" && value === "github.actions.runs",
-  check_3350 = (value) =>
+    check_3306(value.name) &&
+    check_3351(value.bindingId) &&
+    check_3352(value.params) &&
+    check_3358(value.fields),
+  check_3351 = (value) => typeof value == "string" && value === "github.actions.runs",
+  check_3352 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -22362,31 +22377,31 @@ var External = [
     "perPage" in value &&
     "excludePullRequests" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2321, unique_2322) => External[1171].test(unique_2321) || check_2(value[unique_2321]),
+      (unique_2323, unique_2324) => External[1172].test(unique_2323) || check_2(value[unique_2323]),
     ) &&
-    check_3351(value.repository) &&
-    check_3352(value.workflow) &&
-    check_3353(value.branch) &&
-    check_3354(value.status) &&
-    check_3354(value.created) &&
-    check_3355(value.perPage) &&
+    check_3353(value.repository) &&
+    check_3354(value.workflow) &&
+    check_3355(value.branch) &&
+    check_3356(value.status) &&
+    check_3356(value.created) &&
+    check_3357(value.perPage) &&
     check_99(value.excludePullRequests),
-  check_3351 = (value) =>
+  check_3353 = (value) =>
     typeof value == "string" &&
     (value.length >= 2 || (value.length >= 1 && CodePointCount(value) >= 1)) &&
     (value.length <= 140 || (value.length <= 280 && CodePointCount(value) <= 140)),
-  check_3352 = (value) => check_422(value) || check_315(value) || check_14(value),
-  check_3353 = (value) => check_422(value) || check_14(value),
-  check_3354 = (value) => check_884(value) || check_14(value),
-  check_3355 = (value) =>
+  check_3354 = (value) => check_422(value) || check_315(value) || check_14(value),
+  check_3355 = (value) => check_422(value) || check_14(value),
+  check_3356 = (value) => check_884(value) || check_14(value),
+  check_3357 = (value) =>
     Number.isInteger(value) &&
     (!(Number.isFinite(value) || typeof value == "bigint") || (value >= 1 && value <= 30)),
-  check_3356 = (value) =>
+  check_3358 = (value) =>
     Array.isArray(value) &&
-    value.every((unique_2323, index) => check_3357(unique_2323)) &&
+    value.every((unique_2325, index) => check_3359(unique_2325)) &&
     value.length >= 1 &&
     value.length <= 14,
-  check_3357 = (value) =>
+  check_3359 = (value) =>
     value === "total_count" ||
     value === "id" ||
     value === "name" ||
@@ -22401,7 +22416,7 @@ var External = [
     value === "event" ||
     value === "workflow_id" ||
     value === "run_attempt",
-  check_3358 = (value) =>
+  check_3360 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -22409,14 +22424,14 @@ var External = [
     "key" in value &&
     "fallbackName" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2324, unique_2325) => External[1172].test(unique_2324) || check_2(value[unique_2324]),
+      (unique_2326, unique_2327) => External[1173].test(unique_2326) || check_2(value[unique_2326]),
     ) &&
-    check_3359(value.source) &&
+    check_3361(value.source) &&
     check_61(value.key) &&
-    check_3304(value.fallbackName),
-  check_3359 = (value) => typeof value == "string" && value === "show_widget",
-  check_3360 = (value) => check_3361(value),
-  check_3361 = (value) =>
+    check_3306(value.fallbackName),
+  check_3361 = (value) => typeof value == "string" && value === "show_widget",
+  check_3362 = (value) => check_3363(value),
+  check_3363 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -22426,20 +22441,20 @@ var External = [
     "revision" in value &&
     "instanceId" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2326, unique_2327) => External[1173].test(unique_2326) || check_2(value[unique_2326]),
+      (unique_2328, unique_2329) => External[1174].test(unique_2328) || check_2(value[unique_2328]),
     ) &&
     check_6(value.sessionKey) &&
     (value.agentId === void 0 || !("agentId" in value) || check_65(value.agentId)) &&
-    check_3304(value.name) &&
-    check_3362(value.decision) &&
+    check_3306(value.name) &&
+    check_3364(value.decision) &&
     check_627(value.revision) &&
     check_6(value.instanceId),
-  check_3362 = (value) => check_3363(value) || check_3364(value),
-  check_3363 = (value) => typeof value == "string" && value === "granted",
-  check_3364 = (value) => typeof value == "string" && value === "rejected",
-  check_3365 = (value) => check_3366(value),
-  check_3366 = (value) => check_3367(value) || check_3368(value),
-  check_3367 = (value) =>
+  check_3364 = (value) => check_3365(value) || check_3366(value),
+  check_3365 = (value) => typeof value == "string" && value === "granted",
+  check_3366 = (value) => typeof value == "string" && value === "rejected",
+  check_3367 = (value) => check_3368(value),
+  check_3368 = (value) => check_3369(value) || check_3370(value),
+  check_3369 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -22447,70 +22462,70 @@ var External = [
     "widget" in value &&
     "payload" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2328, unique_2329) => External[1174].test(unique_2328) || check_2(value[unique_2328]),
+      (unique_2330, unique_2331) => External[1175].test(unique_2330) || check_2(value[unique_2330]),
     ) &&
     check_6(value.sessionKey) &&
     (value.agentId === void 0 || !("agentId" in value) || check_65(value.agentId)) &&
-    check_3304(value.widget) &&
+    check_3306(value.widget) &&
     check_307(value.payload),
-  check_3368 = (value) =>
+  check_3370 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "ticket" in value &&
     "payload" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2330, unique_2331) => External[1175].test(unique_2330) || check_2(value[unique_2330]),
+      (unique_2332, unique_2333) => External[1176].test(unique_2332) || check_2(value[unique_2332]),
     ) &&
     check_2389(value.ticket) &&
     check_307(value.payload),
-  check_3369 = (value) => check_3370(value),
-  check_3370 = (value) =>
+  check_3371 = (value) => check_3372(value),
+  check_3372 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "ticket" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2332, unique_2333) => External[1176].test(unique_2332) || check_2(value[unique_2332]),
+      (unique_2334, unique_2335) => External[1177].test(unique_2334) || check_2(value[unique_2334]),
     ) &&
     check_2389(value.ticket),
-  check_3371 = (value) => check_3372(value),
-  check_3372 = (value) => check_3373(value) || check_3375(value),
-  check_3373 = (value) =>
+  check_3373 = (value) => check_3374(value),
+  check_3374 = (value) => check_3375(value) || check_3377(value),
+  check_3375 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "ticket" in value &&
     "bindingId" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2334, unique_2335) => External[1177].test(unique_2334) || check_2(value[unique_2334]),
+      (unique_2336, unique_2337) => External[1178].test(unique_2336) || check_2(value[unique_2336]),
     ) &&
     check_2389(value.ticket) &&
     check_853(value.bindingId) &&
-    (value.params === void 0 || !("params" in value) || check_3374(value.params)),
-  check_3374 = (value) =>
+    (value.params === void 0 || !("params" in value) || check_3376(value.params)),
+  check_3376 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     Object.entries(value).every(
-      ([unique_2336, unique_2337], _) =>
-        !External[1178].test(unique_2336) || check_307(unique_2337),
+      ([unique_2338, unique_2339], _) =>
+        !External[1179].test(unique_2338) || check_307(unique_2339),
     ) &&
     Object.getOwnPropertyNames(value).length <= 64,
-  check_3375 = (value) =>
+  check_3377 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "ticket" in value &&
     "queryName" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2338, unique_2339) => External[1179].test(unique_2338) || check_2(value[unique_2338]),
+      (unique_2340, unique_2341) => External[1180].test(unique_2340) || check_2(value[unique_2340]),
     ) &&
     check_2389(value.ticket) &&
-    check_3304(value.queryName),
-  check_3376 = (value) => check_3377(value),
-  check_3377 = (value) => check_3378(value) || check_3380(value),
-  check_3378 = (value) =>
+    check_3306(value.queryName),
+  check_3378 = (value) => check_3379(value),
+  check_3379 = (value) => check_3380(value) || check_3382(value),
+  check_3380 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -22518,35 +22533,35 @@ var External = [
     "action" in value &&
     "jobId" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2340, unique_2341) => External[1180].test(unique_2340) || check_2(value[unique_2340]),
+      (unique_2342, unique_2343) => External[1181].test(unique_2342) || check_2(value[unique_2342]),
     ) &&
     check_2389(value.ticket) &&
-    check_3379(value.action) &&
+    check_3381(value.action) &&
     check_40(value.jobId),
-  check_3379 = (value) => typeof value == "string" && value === "cron.trigger",
-  check_3380 = (value) =>
+  check_3381 = (value) => typeof value == "string" && value === "cron.trigger",
+  check_3382 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "ticket" in value &&
     "action" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2342, unique_2343) => External[1181].test(unique_2342) || check_2(value[unique_2342]),
+      (unique_2344, unique_2345) => External[1182].test(unique_2344) || check_2(value[unique_2344]),
     ) &&
     check_2389(value.ticket) &&
-    check_3346(value.action) &&
-    (value.params === void 0 || !("params" in value) || check_3374(value.params)),
-  check_3381 = (value) => check_3382(value),
-  check_3382 = (value) =>
+    check_3348(value.action) &&
+    (value.params === void 0 || !("params" in value) || check_3376(value.params)),
+  check_3383 = (value) => check_3384(value),
+  check_3384 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "repoRoot" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2344, unique_2345) => External[1182].test(unique_2344) || check_2(value[unique_2344]),
+      (unique_2346, unique_2347) => External[1183].test(unique_2346) || check_2(value[unique_2346]),
     ) &&
     check_6(value.repoRoot) &&
-    (value.name === void 0 || !("name" in value) || check_3383(value.name)) &&
+    (value.name === void 0 || !("name" in value) || check_3385(value.name)) &&
     (value.baseRef === void 0 || !("baseRef" in value) || check_65(value.baseRef)) &&
     (value.profiles === void 0 || !("profiles" in value) || check_1217(value.profiles)) &&
     (value.expectedOwnerId === void 0 ||
@@ -22555,15 +22570,15 @@ var External = [
     (value.expectedRepoIdentity === void 0 ||
       !("expectedRepoIdentity" in value) ||
       check_65(value.expectedRepoIdentity)),
-  check_3383 = (value) => typeof value == "string" && External[1183].test(value),
-  check_3384 = (value) => check_3385(value),
-  check_3385 = (value) =>
+  check_3385 = (value) => typeof value == "string" && External[1184].test(value),
+  check_3386 = (value) => check_3387(value),
+  check_3387 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "id" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2346, unique_2347) => External[1184].test(unique_2346) || check_2(value[unique_2346]),
+      (unique_2348, unique_2349) => External[1185].test(unique_2348) || check_2(value[unique_2348]),
     ) &&
     check_6(value.id) &&
     (value.force === void 0 || !("force" in value) || check_64(value.force)) &&
@@ -22571,11 +22586,11 @@ var External = [
       !("retryPreserved" in value) ||
       check_64(value.retryPreserved)) &&
     (value.ifLossless === void 0 || !("ifLossless" in value) || check_64(value.ifLossless)) &&
-    (value.exactState === void 0 || !("exactState" in value) || check_3386(value.exactState)) &&
+    (value.exactState === void 0 || !("exactState" in value) || check_3388(value.exactState)) &&
     (value.expectedOwnerId === void 0 ||
       !("expectedOwnerId" in value) ||
       check_65(value.expectedOwnerId)),
-  check_3386 = (value) =>
+  check_3388 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -22586,42 +22601,42 @@ var External = [
     "branchHead" in value &&
     "indexSha256" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2348, unique_2349) => External[1185].test(unique_2348) || check_2(value[unique_2348]),
+      (unique_2350, unique_2351) => External[1186].test(unique_2350) || check_2(value[unique_2350]),
     ) &&
-    check_3387(value.ownerKind) &&
+    check_3389(value.ownerKind) &&
     (value.ownerId === void 0 || !("ownerId" in value) || check_277(value.ownerId)) &&
     check_388(value.createdAt) &&
     check_388(value.lastActiveAt) &&
-    check_3390(value.head) &&
-    check_3390(value.branchHead) &&
+    check_3392(value.head) &&
+    check_3392(value.branchHead) &&
     check_61(value.indexSha256),
-  check_3387 = (value) => check_3388(value) || check_1202(value) || check_3389(value),
-  check_3388 = (value) => typeof value == "string" && value === "manual",
-  check_3389 = (value) => typeof value == "string" && value === "workboard",
-  check_3390 = (value) => typeof value == "string" && External[1186].test(value),
-  check_3391 = (value) => check_3392(value),
-  check_3392 = (value) =>
-    typeof value == "object" &&
-    value !== null &&
-    !Array.isArray(value) &&
-    "id" in value &&
-    Object.getOwnPropertyNames(value).every(
-      (unique_2350, unique_2351) => External[1187].test(unique_2350) || check_2(value[unique_2350]),
-    ) &&
-    check_6(value.id) &&
-    (value.recoverExactState === void 0 ||
-      !("recoverExactState" in value) ||
-      check_3386(value.recoverExactState)) &&
-    (value.expectedOwnerId === void 0 ||
-      !("expectedOwnerId" in value) ||
-      check_65(value.expectedOwnerId)),
+  check_3389 = (value) => check_3390(value) || check_1202(value) || check_3391(value),
+  check_3390 = (value) => typeof value == "string" && value === "manual",
+  check_3391 = (value) => typeof value == "string" && value === "workboard",
+  check_3392 = (value) => typeof value == "string" && External[1187].test(value),
   check_3393 = (value) => check_3394(value),
   check_3394 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
+    "id" in value &&
     Object.getOwnPropertyNames(value).every(
       (unique_2352, unique_2353) => External[1188].test(unique_2352) || check_2(value[unique_2352]),
+    ) &&
+    check_6(value.id) &&
+    (value.recoverExactState === void 0 ||
+      !("recoverExactState" in value) ||
+      check_3388(value.recoverExactState)) &&
+    (value.expectedOwnerId === void 0 ||
+      !("expectedOwnerId" in value) ||
+      check_65(value.expectedOwnerId)),
+  check_3395 = (value) => check_3396(value),
+  check_3396 = (value) =>
+    typeof value == "object" &&
+    value !== null &&
+    !Array.isArray(value) &&
+    Object.getOwnPropertyNames(value).every(
+      (unique_2354, unique_2355) => External[1189].test(unique_2354) || check_2(value[unique_2354]),
     ) &&
     (value.expectedOwnerId === void 0 ||
       !("expectedOwnerId" in value) ||
@@ -22630,8 +22645,8 @@ var External = [
     (value.retryDeferred === void 0 ||
       !("retryDeferred" in value) ||
       check_64(value.retryDeferred)),
-  check_3395 = (value) => check_3396(value),
-  check_3396 = (value) =>
+  check_3397 = (value) => check_3398(value),
+  check_3398 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -22640,14 +22655,14 @@ var External = [
     "recoveryId" in value &&
     "expectedOwnerId" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2354, unique_2355) => External[1189].test(unique_2354) || check_2(value[unique_2354]),
+      (unique_2356, unique_2357) => External[1190].test(unique_2356) || check_2(value[unique_2356]),
     ) &&
     check_6(value.sessionKey) &&
     check_6(value.path) &&
     check_2045(value.recoveryId) &&
     check_6(value.expectedOwnerId),
-  check_3397 = (value) => check_3398(value),
-  check_3398 = (value) =>
+  check_3399 = (value) => check_3400(value),
+  check_3400 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -22655,13 +22670,13 @@ var External = [
     "snapshot" in value &&
     "expectedOwnerId" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2356, unique_2357) => External[1190].test(unique_2356) || check_2(value[unique_2356]),
+      (unique_2358, unique_2359) => External[1191].test(unique_2358) || check_2(value[unique_2358]),
     ) &&
     check_6(value.id) &&
-    check_3390(value.snapshot) &&
+    check_3392(value.snapshot) &&
     check_6(value.expectedOwnerId),
-  check_3399 = (value) => check_3400(value),
-  check_3400 = (value) =>
+  check_3401 = (value) => check_3402(value),
+  check_3402 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -22673,41 +22688,41 @@ var External = [
     "expectedRetainedSourceOid" in value &&
     "expectedOwnerId" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2358, unique_2359) => External[1191].test(unique_2358) || check_2(value[unique_2358]),
+      (unique_2360, unique_2361) => External[1192].test(unique_2360) || check_2(value[unique_2360]),
     ) &&
     check_6(value.id) &&
     check_6(value.expectedSnapshotRef) &&
-    check_3390(value.expectedSnapshotOid) &&
+    check_3392(value.expectedSnapshotOid) &&
     check_349(value.expectedRemovedAt) &&
-    check_3401(value.retainedSourceRef) &&
-    check_3390(value.expectedRetainedSourceOid) &&
+    check_3403(value.retainedSourceRef) &&
+    check_3392(value.expectedRetainedSourceOid) &&
     check_6(value.expectedOwnerId),
-  check_3401 = (value) => typeof value == "string" && External[1192].test(value),
-  check_3402 = (value) => check_3403(value),
-  check_3403 = (value) =>
-    typeof value == "object" &&
-    value !== null &&
-    !Array.isArray(value) &&
-    "repoRoot" in value &&
-    Object.getOwnPropertyNames(value).every(
-      (unique_2360, unique_2361) => External[1193].test(unique_2360) || check_2(value[unique_2360]),
-    ) &&
-    check_6(value.repoRoot) &&
-    (value.includeRepositoryStatus === void 0 ||
-      !("includeRepositoryStatus" in value) ||
-      check_64(value.includeRepositoryStatus)),
+  check_3403 = (value) => typeof value == "string" && External[1193].test(value),
   check_3404 = (value) => check_3405(value),
   check_3405 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
+    "repoRoot" in value &&
     Object.getOwnPropertyNames(value).every(
       (unique_2362, unique_2363) => External[1194].test(unique_2362) || check_2(value[unique_2362]),
     ) &&
-    (value.path === void 0 || !("path" in value) || check_65(value.path)) &&
-    (value.nodeId === void 0 || !("nodeId" in value) || check_65(value.nodeId)),
+    check_6(value.repoRoot) &&
+    (value.includeRepositoryStatus === void 0 ||
+      !("includeRepositoryStatus" in value) ||
+      check_64(value.includeRepositoryStatus)),
   check_3406 = (value) => check_3407(value),
   check_3407 = (value) =>
+    typeof value == "object" &&
+    value !== null &&
+    !Array.isArray(value) &&
+    Object.getOwnPropertyNames(value).every(
+      (unique_2364, unique_2365) => External[1195].test(unique_2364) || check_2(value[unique_2364]),
+    ) &&
+    (value.path === void 0 || !("path" in value) || check_65(value.path)) &&
+    (value.nodeId === void 0 || !("nodeId" in value) || check_65(value.nodeId)),
+  check_3408 = (value) => check_3409(value),
+  check_3409 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -22715,29 +22730,29 @@ var External = [
     "home" in value &&
     "entries" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2364, unique_2365) => External[1195].test(unique_2364) || check_2(value[unique_2364]),
+      (unique_2366, unique_2367) => External[1196].test(unique_2366) || check_2(value[unique_2366]),
     ) &&
     check_6(value.path) &&
     (value.parent === void 0 || !("parent" in value) || check_65(value.parent)) &&
     check_6(value.home) &&
-    check_3408(value.entries),
-  check_3408 = (value) =>
-    Array.isArray(value) && value.every((unique_2366, index) => check_3409(unique_2366)),
-  check_3409 = (value) =>
+    check_3410(value.entries),
+  check_3410 = (value) =>
+    Array.isArray(value) && value.every((unique_2368, index) => check_3411(unique_2368)),
+  check_3411 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "name" in value &&
     "path" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2367, unique_2368) => External[1196].test(unique_2367) || check_2(value[unique_2367]),
+      (unique_2369, unique_2370) => External[1197].test(unique_2369) || check_2(value[unique_2369]),
     ) &&
     check_6(value.name) &&
     check_6(value.path) &&
     (value.hidden === void 0 || !("hidden" in value) || check_64(value.hidden)),
-  check_3410 = (value) => check_3411(value),
-  check_3411 = (value) => check_3412(value) || check_3447(value),
-  check_3412 = (value) =>
+  check_3412 = (value) => check_3413(value),
+  check_3413 = (value) => check_3414(value) || check_3449(value),
+  check_3414 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -22746,14 +22761,14 @@ var External = [
     "ok" in value &&
     "payload" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2369, unique_2370) => External[1197].test(unique_2369) || check_2(value[unique_2369]),
+      (unique_2371, unique_2372) => External[1198].test(unique_2371) || check_2(value[unique_2371]),
     ) &&
-    check_3413(value.type) &&
+    check_3415(value.type) &&
     check_23(value.id) &&
     check_396(value.ok) &&
-    check_3414(value.payload),
-  check_3413 = (value) => typeof value == "string" && value === "res",
-  check_3414 = (value) =>
+    check_3416(value.payload),
+  check_3415 = (value) => typeof value == "string" && value === "res",
+  check_3416 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -22766,19 +22781,19 @@ var External = [
     "credentialExpiresAtMs" in value &&
     "policy" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2371, unique_2372) => External[1198].test(unique_2371) || check_2(value[unique_2371]),
+      (unique_2373, unique_2374) => External[1199].test(unique_2373) || check_2(value[unique_2373]),
     ) &&
-    check_3415(value.type) &&
+    check_3417(value.type) &&
     check_292(value.environmentId) &&
-    check_2750(value.sessionId) &&
+    check_2752(value.sessionId) &&
     check_349(value.ownerEpoch) &&
     check_315(value.rpcSetVersion) &&
-    check_2708(value.protocolFeatures) &&
+    check_2710(value.protocolFeatures) &&
     check_8(value.credentialExpiresAtMs) &&
-    (value.toolSurface === void 0 || !("toolSurface" in value) || check_3416(value.toolSurface)) &&
-    check_3446(value.policy),
-  check_3415 = (value) => typeof value == "string" && value === "worker-hello-ok",
-  check_3416 = (value) =>
+    (value.toolSurface === void 0 || !("toolSurface" in value) || check_3418(value.toolSurface)) &&
+    check_3448(value.policy),
+  check_3417 = (value) => typeof value == "string" && value === "worker-hello-ok",
+  check_3418 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -22787,13 +22802,13 @@ var External = [
     "tools" in value &&
     "policy" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2373, unique_2374) => External[1199].test(unique_2373) || check_2(value[unique_2373]),
+      (unique_2375, unique_2376) => External[1200].test(unique_2375) || check_2(value[unique_2375]),
     ) &&
     check_292(value.generation) &&
-    check_3417(value.presentation) &&
-    check_3428(value.tools) &&
-    check_3442(value.policy),
-  check_3417 = (value) =>
+    check_3419(value.presentation) &&
+    check_3430(value.tools) &&
+    check_3444(value.policy),
+  check_3419 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -22801,16 +22816,16 @@ var External = [
     "toolSearch" in value &&
     "forceDirectMessageTool" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2375, unique_2376) => External[1200].test(unique_2375) || check_2(value[unique_2375]),
+      (unique_2377, unique_2378) => External[1201].test(unique_2377) || check_2(value[unique_2377]),
     ) &&
-    check_3418(value.codeMode) &&
-    check_3421(value.toolSearch) &&
+    check_3420(value.codeMode) &&
+    check_3423(value.toolSearch) &&
     (value.toolSearchDirectoryLean === void 0 ||
       !("toolSearchDirectoryLean" in value) ||
       check_64(value.toolSearchDirectoryLean)) &&
     check_99(value.forceDirectMessageTool) &&
-    (value.skills === void 0 || !("skills" in value) || check_3426(value.skills)),
-  check_3418 = (value) =>
+    (value.skills === void 0 || !("skills" in value) || check_3428(value.skills)),
+  check_3420 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -22826,11 +22841,11 @@ var External = [
     "searchDefaultLimit" in value &&
     "maxSearchLimit" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2377, unique_2378) => External[1201].test(unique_2377) || check_2(value[unique_2377]),
+      (unique_2379, unique_2380) => External[1202].test(unique_2379) || check_2(value[unique_2379]),
     ) &&
     check_99(value.enabled) &&
-    check_3419(value.executor) &&
-    check_3420(value.mode) &&
+    check_3421(value.executor) &&
+    check_3422(value.mode) &&
     check_627(value.timeoutMs) &&
     check_627(value.memoryLimitBytes) &&
     check_627(value.maxOutputBytes) &&
@@ -22839,9 +22854,9 @@ var External = [
     check_627(value.snapshotTtlSeconds) &&
     check_627(value.searchDefaultLimit) &&
     check_627(value.maxSearchLimit),
-  check_3419 = (value) => value === "node" || value === "quickjs",
-  check_3420 = (value) => typeof value == "string" && value === "only",
-  check_3421 = (value) =>
+  check_3421 = (value) => value === "node" || value === "quickjs",
+  check_3422 = (value) => typeof value == "string" && value === "only",
+  check_3423 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -22850,31 +22865,31 @@ var External = [
     "searchDefaultLimit" in value &&
     "maxSearchLimit" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2379, unique_2380) => External[1202].test(unique_2379) || check_2(value[unique_2379]),
+      (unique_2381, unique_2382) => External[1203].test(unique_2381) || check_2(value[unique_2381]),
     ) &&
     check_99(value.enabled) &&
-    check_3422(value.mode) &&
-    (value.include === void 0 || !("include" in value) || check_3423(value.include)) &&
-    (value.exclude === void 0 || !("exclude" in value) || check_3423(value.exclude)) &&
+    check_3424(value.mode) &&
+    (value.include === void 0 || !("include" in value) || check_3425(value.include)) &&
+    (value.exclude === void 0 || !("exclude" in value) || check_3425(value.exclude)) &&
     check_627(value.searchDefaultLimit) &&
     check_627(value.maxSearchLimit),
-  check_3422 = (value) => value === "tools" || value === "directory",
-  check_3423 = (value) =>
-    Array.isArray(value) && value.every((unique_2381, index) => check_3424(unique_2381)),
-  check_3424 = (value) =>
+  check_3424 = (value) => value === "tools" || value === "directory",
+  check_3425 = (value) =>
+    Array.isArray(value) && value.every((unique_2383, index) => check_3426(unique_2383)),
+  check_3426 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2382, unique_2383) => External[1203].test(unique_2382) || check_2(value[unique_2382]),
+      (unique_2384, unique_2385) => External[1204].test(unique_2384) || check_2(value[unique_2384]),
     ) &&
-    (value.source === void 0 || !("source" in value) || check_3425(value.source)) &&
+    (value.source === void 0 || !("source" in value) || check_3427(value.source)) &&
     (value.name === void 0 || !("name" in value) || check_573(value.name)) &&
     Object.getOwnPropertyNames(value).length >= 1,
-  check_3425 = (value) => value === "openclaw" || value === "mcp" || value === "client",
-  check_3426 = (value) =>
-    Array.isArray(value) && value.every((unique_2384, index) => check_3427(unique_2384)),
-  check_3427 = (value) =>
+  check_3427 = (value) => value === "openclaw" || value === "mcp" || value === "client",
+  check_3428 = (value) =>
+    Array.isArray(value) && value.every((unique_2386, index) => check_3429(unique_2386)),
+  check_3429 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -22882,16 +22897,16 @@ var External = [
     "description" in value &&
     "location" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2385, unique_2386) => External[1204].test(unique_2385) || check_2(value[unique_2385]),
+      (unique_2387, unique_2388) => External[1205].test(unique_2387) || check_2(value[unique_2387]),
     ) &&
     check_13(value.name) &&
     check_13(value.description) &&
     check_13(value.location),
-  check_3428 = (value) =>
+  check_3430 = (value) =>
     Array.isArray(value) &&
-    value.every((unique_2387, index) => check_3429(unique_2387)) &&
+    value.every((unique_2389, index) => check_3431(unique_2389)) &&
     value.length <= 256,
-  check_3429 = (value) =>
+  check_3431 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -22899,23 +22914,23 @@ var External = [
     "execution" in value &&
     "definition" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2388, unique_2389) => External[1205].test(unique_2388) || check_2(value[unique_2388]),
+      (unique_2390, unique_2391) => External[1206].test(unique_2390) || check_2(value[unique_2390]),
     ) &&
     check_292(value.id) &&
-    check_3430(value.execution) &&
+    check_3432(value.execution) &&
     (value.replay === void 0 || !("replay" in value) || check_331(value.replay)) &&
-    (value.plugin === void 0 || !("plugin" in value) || check_3431(value.plugin)) &&
-    (value.timeout === void 0 || !("timeout" in value) || check_3435(value.timeout)) &&
-    check_3436(value.definition),
-  check_3430 = (value) => value === "placement" || value === "gateway",
-  check_3431 = (value) =>
+    (value.plugin === void 0 || !("plugin" in value) || check_3433(value.plugin)) &&
+    (value.timeout === void 0 || !("timeout" in value) || check_3437(value.timeout)) &&
+    check_3438(value.definition),
+  check_3432 = (value) => value === "placement" || value === "gateway",
+  check_3433 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "pluginId" in value &&
     "optional" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2390, unique_2391) => External[1206].test(unique_2390) || check_2(value[unique_2390]),
+      (unique_2392, unique_2393) => External[1207].test(unique_2392) || check_2(value[unique_2392]),
     ) &&
     check_292(value.pluginId) &&
     check_99(value.optional) &&
@@ -22923,8 +22938,8 @@ var External = [
     (value.sideEffecting === void 0 ||
       !("sideEffecting" in value) ||
       check_64(value.sideEffecting)) &&
-    (value.mcp === void 0 || !("mcp" in value) || check_3432(value.mcp)),
-  check_3432 = (value) =>
+    (value.mcp === void 0 || !("mcp" in value) || check_3434(value.mcp)),
+  check_3434 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -22933,35 +22948,35 @@ var External = [
     "toolName" in value &&
     "operation" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2392, unique_2393) => External[1207].test(unique_2392) || check_2(value[unique_2392]),
+      (unique_2394, unique_2395) => External[1208].test(unique_2394) || check_2(value[unique_2394]),
     ) &&
     check_13(value.serverName) &&
     check_13(value.safeServerName) &&
     check_13(value.toolName) &&
-    check_3433(value.operation) &&
-    (value.node === void 0 || !("node" in value) || check_3434(value.node)),
-  check_3433 = (value) =>
+    check_3435(value.operation) &&
+    (value.node === void 0 || !("node" in value) || check_3436(value.node)),
+  check_3435 = (value) =>
     value === "tool" ||
     value === "resources_list" ||
     value === "resources_read" ||
     value === "prompts_list" ||
     value === "prompts_get",
-  check_3434 = (value) =>
+  check_3436 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "id" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2394, unique_2395) => External[1208].test(unique_2394) || check_2(value[unique_2394]),
+      (unique_2396, unique_2397) => External[1209].test(unique_2396) || check_2(value[unique_2396]),
     ) &&
     check_292(value.id) &&
     (value.displayName === void 0 || !("displayName" in value) || check_277(value.displayName)),
-  check_3435 = (value) =>
+  check_3437 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2396, unique_2397) => External[1209].test(unique_2396) || check_2(value[unique_2396]),
+      (unique_2398, unique_2399) => External[1210].test(unique_2398) || check_2(value[unique_2398]),
     ) &&
     (value.minimumMs === void 0 || !("minimumMs" in value) || check_491(value.minimumMs)) &&
     (value.argument === void 0 || !("argument" in value) || check_328(value.argument)) &&
@@ -22969,7 +22984,7 @@ var External = [
       !("defaultSeconds" in value) ||
       check_652(value.defaultSeconds)) &&
     (value.paddingMs === void 0 || !("paddingMs" in value) || check_431(value.paddingMs)),
-  check_3436 = (value) =>
+  check_3438 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -22978,7 +22993,7 @@ var External = [
     "description" in value &&
     "parameters" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2398, unique_2399) => External[1210].test(unique_2398) || check_2(value[unique_2398]),
+      (unique_2400, unique_2401) => External[1211].test(unique_2400) || check_2(value[unique_2400]),
     ) &&
     check_292(value.name) &&
     check_1929(value.label) &&
@@ -22992,27 +23007,27 @@ var External = [
       check_331(value.hideFromChannelProgress)) &&
     (value.resultContentSource === void 0 ||
       !("resultContentSource" in value) ||
-      check_3437(value.resultContentSource)) &&
+      check_3439(value.resultContentSource)) &&
     (value.executionMode === void 0 ||
       !("executionMode" in value) ||
-      check_2785(value.executionMode)) &&
-    (value.catalogMode === void 0 || !("catalogMode" in value) || check_3438(value.catalogMode)) &&
-    (value.async === void 0 || !("async" in value) || check_3439(value.async)) &&
-    (value.repeatable === void 0 || !("repeatable" in value) || check_3440(value.repeatable)),
-  check_3437 = (value) => typeof value == "string" && value === "network",
-  check_3438 = (value) => typeof value == "string" && value === "direct-only",
-  check_3439 = (value) => typeof value == "boolean" && value === !1,
-  check_3440 = (value) => check_396(value) || check_3441(value),
-  check_3441 = (value) =>
+      check_2787(value.executionMode)) &&
+    (value.catalogMode === void 0 || !("catalogMode" in value) || check_3440(value.catalogMode)) &&
+    (value.async === void 0 || !("async" in value) || check_3441(value.async)) &&
+    (value.repeatable === void 0 || !("repeatable" in value) || check_3442(value.repeatable)),
+  check_3439 = (value) => typeof value == "string" && value === "network",
+  check_3440 = (value) => typeof value == "string" && value === "direct-only",
+  check_3441 = (value) => typeof value == "boolean" && value === !1,
+  check_3442 = (value) => check_396(value) || check_3443(value),
+  check_3443 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "actions" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2400, unique_2401) => External[1211].test(unique_2400) || check_2(value[unique_2400]),
+      (unique_2402, unique_2403) => External[1212].test(unique_2402) || check_2(value[unique_2402]),
     ) &&
     check_1538(value.actions),
-  check_3442 = (value) =>
+  check_3444 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -23022,18 +23037,18 @@ var External = [
     "applyPatchWorkspaceOnly" in value &&
     "imageSanitization" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2402, unique_2403) => External[1212].test(unique_2402) || check_2(value[unique_2402]),
+      (unique_2404, unique_2405) => External[1213].test(unique_2404) || check_2(value[unique_2404]),
     ) &&
     (value.execDefaults === void 0 ||
       !("execDefaults" in value) ||
-      check_3443(value.execDefaults)) &&
+      check_3445(value.execDefaults)) &&
     check_99(value.workspaceOnly) &&
     check_99(value.readOnly) &&
     check_99(value.applyPatchEnabled) &&
     check_99(value.applyPatchWorkspaceOnly) &&
     (value.applyPatchContainmentSource === void 0 ||
       !("applyPatchContainmentSource" in value) ||
-      check_3444(value.applyPatchContainmentSource)) &&
+      check_3446(value.applyPatchContainmentSource)) &&
     (value.modelContextWindowTokens === void 0 ||
       !("modelContextWindowTokens" in value) ||
       check_491(value.modelContextWindowTokens)) &&
@@ -23046,21 +23061,7 @@ var External = [
     (value.memoryFlushWritePath === void 0 ||
       !("memoryFlushWritePath" in value) ||
       check_643(value.memoryFlushWritePath)) &&
-    check_3445(value.imageSanitization),
-  check_3443 = (value) =>
-    typeof value == "object" &&
-    value !== null &&
-    !Array.isArray(value) &&
-    Object.getOwnPropertyNames(value).every(
-      (unique_2404, unique_2405) => External[1213].test(unique_2404) || check_2(value[unique_2404]),
-    ) &&
-    (value.backgroundMs === void 0 ||
-      !("backgroundMs" in value) ||
-      check_491(value.backgroundMs)) &&
-    (value.timeoutSec === void 0 || !("timeoutSec" in value) || check_491(value.timeoutSec)) &&
-    (value.cleanupMs === void 0 || !("cleanupMs" in value) || check_491(value.cleanupMs)) &&
-    (value.pathPrepend === void 0 || !("pathPrepend" in value) || check_279(value.pathPrepend)),
-  check_3444 = (value) => value === "config" || value === "session" || value === "required-root",
+    check_3447(value.imageSanitization),
   check_3445 = (value) =>
     typeof value == "object" &&
     value !== null &&
@@ -23068,22 +23069,36 @@ var External = [
     Object.getOwnPropertyNames(value).every(
       (unique_2406, unique_2407) => External[1214].test(unique_2406) || check_2(value[unique_2406]),
     ) &&
+    (value.backgroundMs === void 0 ||
+      !("backgroundMs" in value) ||
+      check_491(value.backgroundMs)) &&
+    (value.timeoutSec === void 0 || !("timeoutSec" in value) || check_491(value.timeoutSec)) &&
+    (value.cleanupMs === void 0 || !("cleanupMs" in value) || check_491(value.cleanupMs)) &&
+    (value.pathPrepend === void 0 || !("pathPrepend" in value) || check_279(value.pathPrepend)),
+  check_3446 = (value) => value === "config" || value === "session" || value === "required-root",
+  check_3447 = (value) =>
+    typeof value == "object" &&
+    value !== null &&
+    !Array.isArray(value) &&
+    Object.getOwnPropertyNames(value).every(
+      (unique_2408, unique_2409) => External[1215].test(unique_2408) || check_2(value[unique_2408]),
+    ) &&
     (value.maxBytes === void 0 || !("maxBytes" in value) || check_491(value.maxBytes)) &&
     (value.maxDimensionPx === void 0 ||
       !("maxDimensionPx" in value) ||
       check_491(value.maxDimensionPx)),
-  check_3446 = (value) =>
+  check_3448 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "heartbeatIntervalMs" in value &&
     "maxPayload" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2408, unique_2409) => External[1215].test(unique_2408) || check_2(value[unique_2408]),
+      (unique_2410, unique_2411) => External[1216].test(unique_2410) || check_2(value[unique_2410]),
     ) &&
     check_627(value.heartbeatIntervalMs) &&
     check_627(value.maxPayload),
-  check_3447 = (value) =>
+  check_3449 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -23092,13 +23107,13 @@ var External = [
     "ok" in value &&
     "error" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2410, unique_2411) => External[1216].test(unique_2410) || check_2(value[unique_2410]),
+      (unique_2412, unique_2413) => External[1217].test(unique_2412) || check_2(value[unique_2412]),
     ) &&
-    check_3413(value.type) &&
+    check_3415(value.type) &&
     check_23(value.id) &&
     check_404(value.ok) &&
-    check_3448(value.error),
-  check_3448 = (value) =>
+    check_3450(value.error),
+  check_3450 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -23106,29 +23121,27 @@ var External = [
     "message" in value &&
     "details" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2412, unique_2413) => External[1217].test(unique_2412) || check_2(value[unique_2412]),
+      (unique_2414, unique_2415) => External[1218].test(unique_2414) || check_2(value[unique_2414]),
     ) &&
-    check_3449(value.code) &&
+    check_3451(value.code) &&
     check_40(value.message) &&
-    check_3452(value.details) &&
+    check_3454(value.details) &&
     (value.retryable === void 0 || !("retryable" in value) || check_64(value.retryable)) &&
     (value.retryAfterMs === void 0 || !("retryAfterMs" in value) || check_431(value.retryAfterMs)),
-  check_3449 = (value) => check_3450(value) || check_3451(value),
-  check_3450 = (value) => typeof value == "string" && value === "INVALID_REQUEST",
-  check_3451 = (value) => typeof value == "string" && value === "UNAVAILABLE",
-  check_3452 = (value) =>
+  check_3451 = (value) => check_3452(value) || check_3453(value),
+  check_3452 = (value) => typeof value == "string" && value === "INVALID_REQUEST",
+  check_3453 = (value) => typeof value == "string" && value === "UNAVAILABLE",
+  check_3454 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "reason" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2414, unique_2415) => External[1218].test(unique_2414) || check_2(value[unique_2414]),
+      (unique_2416, unique_2417) => External[1219].test(unique_2416) || check_2(value[unique_2416]),
     ) &&
-    check_3453(value.reason),
-  check_3453 = (value) =>
-    check_3454(value) ||
-    check_3466(value) ||
-    check_3467(value) ||
+    check_3455(value.reason),
+  check_3455 = (value) =>
+    check_3456(value) ||
     check_3468(value) ||
     check_3469(value) ||
     check_3470(value) ||
@@ -23136,10 +23149,10 @@ var External = [
     check_3472(value) ||
     check_3473(value) ||
     check_3474(value) ||
-    check_3475(value),
-  check_3454 = (value) =>
-    check_3455(value) ||
-    check_3456(value) ||
+    check_3475(value) ||
+    check_3476(value) ||
+    check_3477(value),
+  check_3456 = (value) =>
     check_3457(value) ||
     check_3458(value) ||
     check_3459(value) ||
@@ -23148,32 +23161,34 @@ var External = [
     check_3462(value) ||
     check_3463(value) ||
     check_3464(value) ||
-    check_3465(value),
-  check_3455 = (value) => typeof value == "string" && value === "invalid-credential",
-  check_3456 = (value) => typeof value == "string" && value === "credential-expired",
-  check_3457 = (value) => typeof value == "string" && value === "environment-mismatch",
-  check_3458 = (value) => typeof value == "string" && value === "environment-unavailable",
-  check_3459 = (value) => typeof value == "string" && value === "bundle-mismatch",
-  check_3460 = (value) => typeof value == "string" && value === "version-mismatch",
-  check_3461 = (value) => typeof value == "string" && value === "session-mismatch",
-  check_3462 = (value) => typeof value == "string" && value === "placement-mismatch",
-  check_3463 = (value) => typeof value == "string" && value === "owner-epoch-mismatch",
-  check_3464 = (value) => typeof value == "string" && value === "rpc-set-mismatch",
-  check_3465 = (value) => typeof value == "string" && value === "protocol-features-mismatch",
-  check_3466 = (value) => typeof value == "string" && value === "admission-rejected",
-  check_3467 = (value) => typeof value == "string" && value === "invalid-handshake",
-  check_3468 = (value) => typeof value == "string" && value === "protocol-mismatch",
-  check_3469 = (value) => typeof value == "string" && value === "gateway-unavailable",
-  check_3470 = (value) => typeof value == "string" && value === "invalid-frame",
-  check_3471 = (value) => typeof value == "string" && value === "slow-consumer",
-  check_3472 = (value) => typeof value == "string" && value === "method-not-allowed",
-  check_3473 = (value) => typeof value == "string" && value === "invalid-heartbeat",
-  check_3474 = (value) => typeof value == "string" && value === "credential-replaced",
-  check_3475 = (value) => typeof value == "string" && value === "gateway-shutdown",
-  check_3476 = (value) => check_3453(value),
-  check_3477 = (value) => check_3478(value),
-  check_3478 = (value) => check_3479(value) || check_3447(value),
-  check_3479 = (value) =>
+    check_3465(value) ||
+    check_3466(value) ||
+    check_3467(value),
+  check_3457 = (value) => typeof value == "string" && value === "invalid-credential",
+  check_3458 = (value) => typeof value == "string" && value === "credential-expired",
+  check_3459 = (value) => typeof value == "string" && value === "environment-mismatch",
+  check_3460 = (value) => typeof value == "string" && value === "environment-unavailable",
+  check_3461 = (value) => typeof value == "string" && value === "bundle-mismatch",
+  check_3462 = (value) => typeof value == "string" && value === "version-mismatch",
+  check_3463 = (value) => typeof value == "string" && value === "session-mismatch",
+  check_3464 = (value) => typeof value == "string" && value === "placement-mismatch",
+  check_3465 = (value) => typeof value == "string" && value === "owner-epoch-mismatch",
+  check_3466 = (value) => typeof value == "string" && value === "rpc-set-mismatch",
+  check_3467 = (value) => typeof value == "string" && value === "protocol-features-mismatch",
+  check_3468 = (value) => typeof value == "string" && value === "admission-rejected",
+  check_3469 = (value) => typeof value == "string" && value === "invalid-handshake",
+  check_3470 = (value) => typeof value == "string" && value === "protocol-mismatch",
+  check_3471 = (value) => typeof value == "string" && value === "gateway-unavailable",
+  check_3472 = (value) => typeof value == "string" && value === "invalid-frame",
+  check_3473 = (value) => typeof value == "string" && value === "slow-consumer",
+  check_3474 = (value) => typeof value == "string" && value === "method-not-allowed",
+  check_3475 = (value) => typeof value == "string" && value === "invalid-heartbeat",
+  check_3476 = (value) => typeof value == "string" && value === "credential-replaced",
+  check_3477 = (value) => typeof value == "string" && value === "gateway-shutdown",
+  check_3478 = (value) => check_3455(value),
+  check_3479 = (value) => check_3480(value),
+  check_3480 = (value) => check_3481(value) || check_3449(value),
+  check_3481 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -23182,36 +23197,36 @@ var External = [
     "ok" in value &&
     "payload" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2416, unique_2417) => External[1219].test(unique_2416) || check_2(value[unique_2416]),
+      (unique_2418, unique_2419) => External[1220].test(unique_2418) || check_2(value[unique_2418]),
     ) &&
-    check_3413(value.type) &&
+    check_3415(value.type) &&
     check_23(value.id) &&
     check_396(value.ok) &&
-    check_3480(value.payload),
-  check_3480 = (value) => check_3481(value) || check_3482(value),
-  check_3481 = (value) =>
+    check_3482(value.payload),
+  check_3482 = (value) => check_3483(value) || check_3484(value),
+  check_3483 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "outcome" in value &&
     "baseLeafId" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2418, unique_2419) => External[1220].test(unique_2418) || check_2(value[unique_2418]),
+      (unique_2420, unique_2421) => External[1221].test(unique_2420) || check_2(value[unique_2420]),
     ) &&
     check_1680(value.outcome) &&
-    check_2750(value.baseLeafId),
-  check_3482 = (value) =>
+    check_2752(value.baseLeafId),
+  check_3484 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "outcome" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2420, unique_2421) => External[1221].test(unique_2420) || check_2(value[unique_2420]),
+      (unique_2422, unique_2423) => External[1222].test(unique_2422) || check_2(value[unique_2422]),
     ) &&
     check_379(value.outcome),
-  check_3483 = (value) => check_3484(value),
-  check_3484 = (value) => check_3485(value) || check_3447(value),
-  check_3485 = (value) =>
+  check_3485 = (value) => check_3486(value),
+  check_3486 = (value) => check_3487(value) || check_3449(value),
+  check_3487 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -23220,19 +23235,19 @@ var External = [
     "ok" in value &&
     "payload" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2422, unique_2423) => External[1222].test(unique_2422) || check_2(value[unique_2422]),
+      (unique_2424, unique_2425) => External[1223].test(unique_2424) || check_2(value[unique_2424]),
     ) &&
-    check_3413(value.type) &&
+    check_3415(value.type) &&
     check_23(value.id) &&
     check_396(value.ok) &&
-    check_3486(value.payload),
-  check_3486 = (value) =>
+    check_3488(value.payload),
+  check_3488 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "content" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2424, unique_2425) => External[1223].test(unique_2424) || check_2(value[unique_2424]),
+      (unique_2426, unique_2427) => External[1224].test(unique_2426) || check_2(value[unique_2426]),
     ) &&
     check_317(value.content) &&
     (value.details === void 0 || !("details" in value) || check_326(value.details)) &&
@@ -23245,26 +23260,9 @@ var External = [
     (value.mcpBlockedReason === void 0 ||
       !("mcpBlockedReason" in value) ||
       check_322(value.mcpBlockedReason)),
-  check_3487 = (value) => check_3488(value),
-  check_3488 = (value) => check_3489(value) || check_3447(value),
-  check_3489 = (value) =>
-    typeof value == "object" &&
-    value !== null &&
-    !Array.isArray(value) &&
-    "type" in value &&
-    "id" in value &&
-    "ok" in value &&
-    "payload" in value &&
-    Object.getOwnPropertyNames(value).every(
-      (unique_2426, unique_2427) => External[1224].test(unique_2426) || check_2(value[unique_2426]),
-    ) &&
-    check_3413(value.type) &&
-    check_23(value.id) &&
-    check_396(value.ok) &&
-    check_608(value.payload),
-  check_3490 = (value) => check_3491(value),
-  check_3491 = (value) => check_3492(value) || check_3447(value),
-  check_3492 = (value) =>
+  check_3489 = (value) => check_3490(value),
+  check_3490 = (value) => check_3491(value) || check_3449(value),
+  check_3491 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -23275,11 +23273,28 @@ var External = [
     Object.getOwnPropertyNames(value).every(
       (unique_2428, unique_2429) => External[1225].test(unique_2428) || check_2(value[unique_2428]),
     ) &&
-    check_3413(value.type) &&
+    check_3415(value.type) &&
     check_23(value.id) &&
     check_396(value.ok) &&
-    check_3493(value.payload),
-  check_3493 = (value) =>
+    check_608(value.payload),
+  check_3492 = (value) => check_3493(value),
+  check_3493 = (value) => check_3494(value) || check_3449(value),
+  check_3494 = (value) =>
+    typeof value == "object" &&
+    value !== null &&
+    !Array.isArray(value) &&
+    "type" in value &&
+    "id" in value &&
+    "ok" in value &&
+    "payload" in value &&
+    Object.getOwnPropertyNames(value).every(
+      (unique_2430, unique_2431) => External[1226].test(unique_2430) || check_2(value[unique_2430]),
+    ) &&
+    check_3415(value.type) &&
+    check_23(value.id) &&
+    check_396(value.ok) &&
+    check_3495(value.payload),
+  check_3495 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -23287,27 +23302,27 @@ var External = [
     "status" in value &&
     "ownerEpoch" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2430, unique_2431) => External[1226].test(unique_2430) || check_2(value[unique_2430]),
+      (unique_2432, unique_2433) => External[1227].test(unique_2432) || check_2(value[unique_2432]),
     ) &&
     check_8(value.receivedAtMs) &&
     check_1257(value.status) &&
     check_349(value.ownerEpoch) &&
-    (value.github === void 0 || !("github" in value) || check_3494(value.github)),
-  check_3494 = (value) =>
+    (value.github === void 0 || !("github" in value) || check_3496(value.github)),
+  check_3496 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "generation" in value &&
     "token" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2432, unique_2433) => External[1227].test(unique_2432) || check_2(value[unique_2432]),
+      (unique_2434, unique_2435) => External[1228].test(unique_2434) || check_2(value[unique_2434]),
     ) &&
     check_315(value.generation) &&
     check_291(value.token) &&
     (value.expiresAtMs === void 0 || !("expiresAtMs" in value) || check_193(value.expiresAtMs)),
-  check_3495 = (value) => check_3496(value),
-  check_3496 = (value) => check_3497(value) || check_3500(value) || check_3447(value),
-  check_3497 = (value) =>
+  check_3497 = (value) => check_3498(value),
+  check_3498 = (value) => check_3499(value) || check_3502(value) || check_3449(value),
+  check_3499 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -23316,29 +23331,29 @@ var External = [
     "ok" in value &&
     "payload" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2434, unique_2435) => External[1228].test(unique_2434) || check_2(value[unique_2434]),
+      (unique_2436, unique_2437) => External[1229].test(unique_2436) || check_2(value[unique_2436]),
     ) &&
-    check_3413(value.type) &&
+    check_3415(value.type) &&
     check_23(value.id) &&
     check_396(value.ok) &&
-    check_3498(value.payload),
-  check_3498 = (value) =>
+    check_3500(value.payload),
+  check_3500 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "entryIds" in value &&
     "newLeafId" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2436, unique_2437) => External[1229].test(unique_2436) || check_2(value[unique_2436]),
+      (unique_2438, unique_2439) => External[1230].test(unique_2438) || check_2(value[unique_2438]),
     ) &&
-    check_3499(value.entryIds) &&
+    check_3501(value.entryIds) &&
     check_292(value.newLeafId),
-  check_3499 = (value) =>
+  check_3501 = (value) =>
     Array.isArray(value) &&
-    value.every((unique_2438, index) => check_292(unique_2438)) &&
+    value.every((unique_2440, index) => check_292(unique_2440)) &&
     value.length >= 1 &&
     value.length <= 64,
-  check_3500 = (value) =>
+  check_3502 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -23347,13 +23362,13 @@ var External = [
     "ok" in value &&
     "error" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2439, unique_2440) => External[1230].test(unique_2439) || check_2(value[unique_2439]),
+      (unique_2441, unique_2442) => External[1231].test(unique_2441) || check_2(value[unique_2441]),
     ) &&
-    check_3413(value.type) &&
+    check_3415(value.type) &&
     check_23(value.id) &&
     check_404(value.ok) &&
-    check_3501(value.error),
-  check_3501 = (value) =>
+    check_3503(value.error),
+  check_3503 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -23361,51 +23376,27 @@ var External = [
     "message" in value &&
     "details" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2441, unique_2442) => External[1231].test(unique_2441) || check_2(value[unique_2441]),
+      (unique_2443, unique_2444) => External[1232].test(unique_2443) || check_2(value[unique_2443]),
     ) &&
-    check_3450(value.code) &&
+    check_3452(value.code) &&
     check_40(value.message) &&
-    check_3502(value.details),
-  check_3502 = (value) =>
+    check_3504(value.details),
+  check_3504 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "reason" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2443, unique_2444) => External[1232].test(unique_2443) || check_2(value[unique_2443]),
+      (unique_2445, unique_2446) => External[1233].test(unique_2445) || check_2(value[unique_2445]),
     ) &&
-    check_3503(value.reason),
-  check_3503 = (value) =>
+    check_3505(value.reason),
+  check_3505 = (value) =>
     value === "stale-base-leaf" ||
     value === "epoch-mismatch" ||
     value === "invalid-batch" ||
     value === "session-not-attached",
-  check_3504 = (value) => check_3505(value),
-  check_3505 = (value) => check_3506(value) || check_3508(value) || check_3447(value),
-  check_3506 = (value) =>
-    typeof value == "object" &&
-    value !== null &&
-    !Array.isArray(value) &&
-    "type" in value &&
-    "id" in value &&
-    "ok" in value &&
-    "payload" in value &&
-    Object.getOwnPropertyNames(value).every(
-      (unique_2445, unique_2446) => External[1233].test(unique_2445) || check_2(value[unique_2445]),
-    ) &&
-    check_3413(value.type) &&
-    check_23(value.id) &&
-    check_396(value.ok) &&
-    check_3507(value.payload),
-  check_3507 = (value) =>
-    typeof value == "object" &&
-    value !== null &&
-    !Array.isArray(value) &&
-    "ackedSeq" in value &&
-    Object.getOwnPropertyNames(value).every(
-      (unique_2447, unique_2448) => External[1234].test(unique_2447) || check_2(value[unique_2447]),
-    ) &&
-    check_349(value.ackedSeq),
+  check_3506 = (value) => check_3507(value),
+  check_3507 = (value) => check_3508(value) || check_3510(value) || check_3449(value),
   check_3508 = (value) =>
     typeof value == "object" &&
     value !== null &&
@@ -23413,15 +23404,39 @@ var External = [
     "type" in value &&
     "id" in value &&
     "ok" in value &&
-    "error" in value &&
+    "payload" in value &&
+    Object.getOwnPropertyNames(value).every(
+      (unique_2447, unique_2448) => External[1234].test(unique_2447) || check_2(value[unique_2447]),
+    ) &&
+    check_3415(value.type) &&
+    check_23(value.id) &&
+    check_396(value.ok) &&
+    check_3509(value.payload),
+  check_3509 = (value) =>
+    typeof value == "object" &&
+    value !== null &&
+    !Array.isArray(value) &&
+    "ackedSeq" in value &&
     Object.getOwnPropertyNames(value).every(
       (unique_2449, unique_2450) => External[1235].test(unique_2449) || check_2(value[unique_2449]),
     ) &&
-    check_3413(value.type) &&
+    check_349(value.ackedSeq),
+  check_3510 = (value) =>
+    typeof value == "object" &&
+    value !== null &&
+    !Array.isArray(value) &&
+    "type" in value &&
+    "id" in value &&
+    "ok" in value &&
+    "error" in value &&
+    Object.getOwnPropertyNames(value).every(
+      (unique_2451, unique_2452) => External[1236].test(unique_2451) || check_2(value[unique_2451]),
+    ) &&
+    check_3415(value.type) &&
     check_23(value.id) &&
     check_404(value.ok) &&
-    check_3509(value.error),
-  check_3509 = (value) =>
+    check_3511(value.error),
+  check_3511 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -23429,27 +23444,27 @@ var External = [
     "message" in value &&
     "details" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2451, unique_2452) => External[1236].test(unique_2451) || check_2(value[unique_2451]),
+      (unique_2453, unique_2454) => External[1237].test(unique_2453) || check_2(value[unique_2453]),
     ) &&
-    check_3450(value.code) &&
+    check_3452(value.code) &&
     check_40(value.message) &&
-    check_3510(value.details),
-  check_3510 = (value) => check_3511(value) || check_3513(value),
-  check_3511 = (value) =>
+    check_3512(value.details),
+  check_3512 = (value) => check_3513(value) || check_3515(value),
+  check_3513 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "reason" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2453, unique_2454) => External[1237].test(unique_2453) || check_2(value[unique_2453]),
+      (unique_2455, unique_2456) => External[1238].test(unique_2455) || check_2(value[unique_2455]),
     ) &&
-    check_3512(value.reason),
-  check_3512 = (value) =>
+    check_3514(value.reason),
+  check_3514 = (value) =>
     value === "epoch-mismatch" ||
     value === "session-not-attached" ||
     value === "invalid-event" ||
     value === "capacity-exceeded",
-  check_3513 = (value) =>
+  check_3515 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -23457,15 +23472,15 @@ var External = [
     "ackedSeq" in value &&
     "expectedSeq" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2455, unique_2456) => External[1238].test(unique_2455) || check_2(value[unique_2455]),
+      (unique_2457, unique_2458) => External[1239].test(unique_2457) || check_2(value[unique_2457]),
     ) &&
-    check_3514(value.reason) &&
+    check_3516(value.reason) &&
     check_349(value.ackedSeq) &&
     check_315(value.expectedSeq),
-  check_3514 = (value) => typeof value == "string" && value === "resync-required",
-  check_3515 = (value) => check_3516(value),
-  check_3516 = (value) => check_3517(value) || check_3447(value),
-  check_3517 = (value) =>
+  check_3516 = (value) => typeof value == "string" && value === "resync-required",
+  check_3517 = (value) => check_3518(value),
+  check_3518 = (value) => check_3519(value) || check_3449(value),
+  check_3519 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -23474,28 +23489,28 @@ var External = [
     "ok" in value &&
     "payload" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2457, unique_2458) => External[1239].test(unique_2457) || check_2(value[unique_2457]),
+      (unique_2459, unique_2460) => External[1240].test(unique_2459) || check_2(value[unique_2459]),
     ) &&
-    check_3413(value.type) &&
+    check_3415(value.type) &&
     check_23(value.id) &&
     check_396(value.ok) &&
-    check_3518(value.payload),
-  check_3518 = (value) =>
+    check_3520(value.payload),
+  check_3520 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "resultJson" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2459, unique_2460) => External[1240].test(unique_2459) || check_2(value[unique_2459]),
+      (unique_2461, unique_2462) => External[1241].test(unique_2461) || check_2(value[unique_2461]),
     ) &&
-    check_3519(value.resultJson),
-  check_3519 = (value) =>
+    check_3521(value.resultJson),
+  check_3521 = (value) =>
     typeof value == "string" &&
     (value.length >= 4 || (value.length >= 2 && CodePointCount(value) >= 2)) &&
     (value.length <= 26214400 || (value.length <= 52428800 && CodePointCount(value) <= 26214400)),
-  check_3520 = (value) => check_3521(value),
-  check_3521 = (value) => check_3522(value) || check_3525(value) || check_3447(value),
-  check_3522 = (value) =>
+  check_3522 = (value) => check_3523(value),
+  check_3523 = (value) => check_3524(value) || check_3527(value) || check_3449(value),
+  check_3524 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -23504,23 +23519,23 @@ var External = [
     "ok" in value &&
     "payload" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2461, unique_2462) => External[1241].test(unique_2461) || check_2(value[unique_2461]),
+      (unique_2463, unique_2464) => External[1242].test(unique_2463) || check_2(value[unique_2463]),
     ) &&
-    check_3413(value.type) &&
+    check_3415(value.type) &&
     check_23(value.id) &&
     check_396(value.ok) &&
-    check_3523(value.payload),
-  check_3523 = (value) =>
+    check_3525(value.payload),
+  check_3525 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "status" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2463, unique_2464) => External[1242].test(unique_2463) || check_2(value[unique_2463]),
+      (unique_2465, unique_2466) => External[1243].test(unique_2465) || check_2(value[unique_2465]),
     ) &&
-    check_3524(value.status),
-  check_3524 = (value) => value === "accepted" || value === "replayed",
-  check_3525 = (value) =>
+    check_3526(value.status),
+  check_3526 = (value) => value === "accepted" || value === "replayed",
+  check_3527 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -23529,13 +23544,13 @@ var External = [
     "ok" in value &&
     "error" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2465, unique_2466) => External[1243].test(unique_2465) || check_2(value[unique_2465]),
+      (unique_2467, unique_2468) => External[1244].test(unique_2467) || check_2(value[unique_2467]),
     ) &&
-    check_3413(value.type) &&
+    check_3415(value.type) &&
     check_23(value.id) &&
     check_404(value.ok) &&
-    check_3526(value.error),
-  check_3526 = (value) =>
+    check_3528(value.error),
+  check_3528 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -23543,31 +23558,31 @@ var External = [
     "message" in value &&
     "details" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2467, unique_2468) => External[1244].test(unique_2467) || check_2(value[unique_2467]),
+      (unique_2469, unique_2470) => External[1245].test(unique_2469) || check_2(value[unique_2469]),
     ) &&
-    check_3527(value.code) &&
+    check_3529(value.code) &&
     check_40(value.message) &&
-    check_3528(value.details),
-  check_3527 = (value) => value === "INVALID_REQUEST" || value === "UNAVAILABLE",
-  check_3528 = (value) =>
+    check_3530(value.details),
+  check_3529 = (value) => value === "INVALID_REQUEST" || value === "UNAVAILABLE",
+  check_3530 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "reason" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2469, unique_2470) => External[1245].test(unique_2469) || check_2(value[unique_2469]),
+      (unique_2471, unique_2472) => External[1246].test(unique_2471) || check_2(value[unique_2471]),
     ) &&
-    check_3529(value.reason),
-  check_3529 = (value) =>
+    check_3531(value.reason),
+  check_3531 = (value) =>
     value === "model-not-approved" ||
     value === "invalid-context" ||
     value === "epoch-mismatch" ||
     value === "session-not-attached" ||
     value === "provider-error" ||
     value === "cancelled",
-  check_3530 = (value) => check_3531(value),
-  check_3531 = (value) => check_3532(value) || check_3525(value) || check_3447(value),
-  check_3532 = (value) =>
+  check_3532 = (value) => check_3533(value),
+  check_3533 = (value) => check_3534(value) || check_3527(value) || check_3449(value),
+  check_3534 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -23576,24 +23591,24 @@ var External = [
     "ok" in value &&
     "payload" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2471, unique_2472) => External[1246].test(unique_2471) || check_2(value[unique_2471]),
+      (unique_2473, unique_2474) => External[1247].test(unique_2473) || check_2(value[unique_2473]),
     ) &&
-    check_3413(value.type) &&
+    check_3415(value.type) &&
     check_23(value.id) &&
     check_396(value.ok) &&
-    check_3533(value.payload),
-  check_3533 = (value) =>
+    check_3535(value.payload),
+  check_3535 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
     "status" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2473, unique_2474) => External[1247].test(unique_2473) || check_2(value[unique_2473]),
+      (unique_2475, unique_2476) => External[1248].test(unique_2475) || check_2(value[unique_2475]),
     ) &&
     check_88(value.status),
-  check_3534 = (value) => check_3535(value),
-  check_3535 = (value) => check_3536(value) || check_3447(value),
-  check_3536 = (value) =>
+  check_3536 = (value) => check_3537(value),
+  check_3537 = (value) => check_3538(value) || check_3449(value),
+  check_3538 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -23602,14 +23617,14 @@ var External = [
     "ok" in value &&
     "payload" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2475, unique_2476) => External[1248].test(unique_2475) || check_2(value[unique_2475]),
+      (unique_2477, unique_2478) => External[1249].test(unique_2477) || check_2(value[unique_2477]),
     ) &&
-    check_3413(value.type) &&
+    check_3415(value.type) &&
     check_23(value.id) &&
     check_396(value.ok) &&
-    check_3537(value.payload),
-  check_3537 = (value) => check_3538(value) || check_3548(value) || check_3550(value),
-  check_3538 = (value) =>
+    check_3539(value.payload),
+  check_3539 = (value) => check_3540(value) || check_3550(value) || check_3552(value),
+  check_3540 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -23617,35 +23632,13 @@ var External = [
     "binding" in value &&
     "decision" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2477, unique_2478) => External[1249].test(unique_2477) || check_2(value[unique_2477]),
+      (unique_2479, unique_2480) => External[1250].test(unique_2479) || check_2(value[unique_2479]),
     ) &&
     check_293(value.operation) &&
     check_61(value.binding) &&
-    check_3539(value.decision),
-  check_3539 = (value) => check_3540(value) || check_3545(value),
-  check_3540 = (value) =>
-    typeof value == "object" &&
-    value !== null &&
-    !Array.isArray(value) &&
-    "decision" in value &&
-    "risk" in value &&
-    "rationale" in value &&
-    Object.getOwnPropertyNames(value).every(
-      (unique_2479, unique_2480) => External[1250].test(unique_2479) || check_2(value[unique_2479]),
-    ) &&
-    check_45(value.decision) &&
-    check_3541(value.risk) &&
-    check_290(value.rationale) &&
-    (value.userAuthorization === void 0 ||
-      !("userAuthorization" in value) ||
-      check_3544(value.userAuthorization)),
-  check_3541 = (value) => check_3542(value) || check_3543(value),
-  check_3542 = (value) => typeof value == "string" && value === "low",
-  check_3543 = (value) => typeof value == "string" && value === "medium",
-  check_3544 = (value) =>
-    typeof value == "string" &&
-    (value === "low" || value === "medium" || value === "high" || value === "unknown"),
-  check_3545 = (value) =>
+    check_3541(value.decision),
+  check_3541 = (value) => check_3542(value) || check_3547(value),
+  check_3542 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -23655,17 +23648,39 @@ var External = [
     Object.getOwnPropertyNames(value).every(
       (unique_2481, unique_2482) => External[1251].test(unique_2481) || check_2(value[unique_2481]),
     ) &&
-    check_3546(value.decision) &&
-    check_3547(value.risk) &&
+    check_45(value.decision) &&
+    check_3543(value.risk) &&
     check_290(value.rationale) &&
     (value.userAuthorization === void 0 ||
       !("userAuthorization" in value) ||
-      check_3544(value.userAuthorization)),
-  check_3546 = (value) => check_43(value) || check_2379(value),
-  check_3547 = (value) =>
+      check_3546(value.userAuthorization)),
+  check_3543 = (value) => check_3544(value) || check_3545(value),
+  check_3544 = (value) => typeof value == "string" && value === "low",
+  check_3545 = (value) => typeof value == "string" && value === "medium",
+  check_3546 = (value) =>
     typeof value == "string" &&
     (value === "low" || value === "medium" || value === "high" || value === "unknown"),
-  check_3548 = (value) =>
+  check_3547 = (value) =>
+    typeof value == "object" &&
+    value !== null &&
+    !Array.isArray(value) &&
+    "decision" in value &&
+    "risk" in value &&
+    "rationale" in value &&
+    Object.getOwnPropertyNames(value).every(
+      (unique_2483, unique_2484) => External[1252].test(unique_2483) || check_2(value[unique_2483]),
+    ) &&
+    check_3548(value.decision) &&
+    check_3549(value.risk) &&
+    check_290(value.rationale) &&
+    (value.userAuthorization === void 0 ||
+      !("userAuthorization" in value) ||
+      check_3546(value.userAuthorization)),
+  check_3548 = (value) => check_43(value) || check_2379(value),
+  check_3549 = (value) =>
+    typeof value == "string" &&
+    (value === "low" || value === "medium" || value === "high" || value === "unknown"),
+  check_3550 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -23674,15 +23689,15 @@ var External = [
     "id" in value &&
     "expiresAtMs" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2483, unique_2484) => External[1252].test(unique_2483) || check_2(value[unique_2483]),
+      (unique_2485, unique_2486) => External[1253].test(unique_2485) || check_2(value[unique_2485]),
     ) &&
     check_300(value.operation) &&
     check_61(value.binding) &&
     check_292(value.id) &&
     check_388(value.expiresAtMs) &&
-    (value.decision === void 0 || !("decision" in value) || check_3549(value.decision)),
-  check_3549 = (value) => check_45(value) || check_43(value) || check_14(value),
-  check_3550 = (value) =>
+    (value.decision === void 0 || !("decision" in value) || check_3551(value.decision)),
+  check_3551 = (value) => check_45(value) || check_43(value) || check_14(value),
+  check_3552 = (value) =>
     typeof value == "object" &&
     value !== null &&
     !Array.isArray(value) &&
@@ -23690,15 +23705,15 @@ var External = [
     "binding" in value &&
     "decision" in value &&
     Object.getOwnPropertyNames(value).every(
-      (unique_2485, unique_2486) => External[1253].test(unique_2485) || check_2(value[unique_2485]),
+      (unique_2487, unique_2488) => External[1254].test(unique_2487) || check_2(value[unique_2487]),
     ) &&
     check_303(value.operation) &&
     check_61(value.binding) &&
-    check_3551(value.decision) &&
+    check_3553(value.decision) &&
     (value.terminalReason === void 0 ||
       !("terminalReason" in value) ||
       check_277(value.terminalReason)),
-  check_3551 = (value) => check_45(value) || check_43(value) || check_14(value),
+  check_3553 = (value) => check_45(value) || check_43(value) || check_14(value),
   isApprovalGetResult = (value) => check_0(value),
   isApprovalHistoryResult = (value) => check_92(value),
   isApprovalResolveResult = (value) => check_97(value),
@@ -24165,125 +24180,125 @@ var External = [
   isSessionsFilesStatParams = (value) => check_2686(value),
   isSessionsFilesPreviewReleaseParams = (value) => check_2690(value),
   isUsersChannelIdentityParams = (value) => check_2692(value),
-  isConnectParams = (value) => check_2701(value),
-  isWorkerAdmissionHandshake = (value) => check_2714(value),
-  isWorkerConnectRequestFrame = (value) => check_2716(value),
-  isWorkerHeartbeatParams = (value) => check_2727(value),
-  isWorkerSessionsSpawnParams = (value) => check_2731(value),
-  isWorkerSessionsSendParams = (value) => check_2735(value),
-  isWorkerPortalParams = (value) => check_2737(value),
-  isWorkerPresenceParams = (value) => check_2741(value),
-  isWorkerComputerParams = (value) => check_2743(value),
-  isWorkerTranscriptCommitParams = (value) => check_2748(value),
-  isWorkerLiveEventParams = (value) => check_2806(value),
-  isGatewaySuspendPrepareParams = (value) => check_2853(value),
-  isGatewaySuspendPrepareResult = (value) => check_2858(value),
-  isGatewaySuspendStatusParams = (value) => check_2885(value),
-  isGatewaySuspendStatusResult = (value) => check_2887(value),
-  isGatewaySuspendResumeParams = (value) => check_2895(value),
-  isGatewaySuspendHandoffParams = (value) => check_2897(value),
-  isRequestFrame = (value) => check_2900(value),
-  isNodePairListParams = (value) => check_2902(value),
-  isNodePairApproveParams = (value) => check_2903(value),
-  isNodePairRejectParams = (value) => check_2904(value),
-  isNodePairRemoveParams = (value) => check_2905(value),
-  isNodeRenameParams = (value) => check_2907(value),
-  isNodeListParams = (value) => check_2909(value),
-  isNodePluginToolsUpdateParams = (value) => check_2910(value),
-  isNodeSkillsUpdateParams = (value) => check_2916(value),
-  isWorkerDesktopObserveParams = (value) => check_2921(value),
-  isWorkerDesktopObserveResult = (value) => check_2923(value),
-  isWorkerDesktopLaunchParams = (value) => check_2925(value),
-  isWorkerDesktopLaunchResult = (value) => check_2927(value),
-  isNodePendingAckParams = (value) => check_2929(value),
-  isNodeDescribeParams = (value) => check_2931(value),
-  isNodeInvokeParams = (value) => check_2932(value),
-  isNodeInvokeResultParams = (value) => check_2934(value),
-  isNodeInvokeProgressParams = (value) => check_2940(value),
-  isNodeEventParams = (value) => check_2943(value),
-  isNodePresenceActivityPayload = (value) => check_2945(value),
-  isNodeHostStatsPayload = (value) => check_2952(value),
-  isNodePendingDrainParams = (value) => check_2957(value),
-  isNodePendingEnqueueParams = (value) => check_2960(value),
-  isDevicePairListParams = (value) => check_2965(value),
-  isDevicePairApproveParams = (value) => check_2966(value),
-  isDevicePairRejectParams = (value) => check_2967(value),
-  isDevicePairRemoveParams = (value) => check_2968(value),
-  isDevicePairCodeParams = (value) => check_2970(value),
-  isDevicePairSetupCodeParams = (value) => check_2976(value),
-  isDevicePairSetupStatusParams = (value) => check_2979(value),
-  isDevicePairRenameParams = (value) => check_2981(value),
-  isDeviceTokenRotateParams = (value) => check_2983(value),
-  isDeviceTokenRevokeParams = (value) => check_2985(value),
-  isExecApprovalsNodeGetParams = (value) => check_2987(value),
-  isExecApprovalsNodeSetParams = (value) => check_2988(value),
-  isExecApprovalsNodeSnapshot = (value) => check_3001(value),
-  isTemplatesCatalogSearchParams = (value) => check_3024(value),
-  isTemplateDraftDocument = (value) => check_3027(value),
-  isTemplatesDraftsCreateParams = (value) => check_3035(value),
-  isTemplatesDraftsReadParams = (value) => check_3037(value),
-  isTemplatesDraftsSaveParams = (value) => check_3039(value),
-  isTemplatesDraftsSignInParams = (value) => check_3042(value),
-  isTemplatesDraftsReviewParams = (value) => check_3048(value),
-  isTemplatesDraftsPublishParams = (value) => check_3054(value),
-  isTemplatesCatalogSearchResult = (value) => check_3056(value),
-  isTemplatesCatalogDetailParams = (value) => check_3067(value),
-  isTemplatesCatalogDetailResult = (value) => check_3069(value),
-  isTemplatesCatalogPreviewParams = (value) => check_3088(value),
-  isTemplatesCatalogPreviewResult = (value) => check_3092(value),
-  isTemplatesStatusParams = (value) => check_3095(value),
-  isTemplatesStatusResult = (value) => check_3097(value),
-  isTemplatesAddPlanParams = (value) => check_3125(value),
-  isTemplatesAddApplyParams = (value) => check_3132(value),
-  isTemplatesUpdatePlanParams = (value) => check_3149(value),
-  isTemplatesUpdateApplyParams = (value) => check_3151(value),
-  isTemplatesRemovePlanParams = (value) => check_3153(value),
-  isTemplatesRemoveApplyParams = (value) => check_3154(value),
-  isTemplateLifecyclePlanResult = (value) => check_3156(value),
-  isCanvasDocumentPreviewParams = (value) => check_3258(value),
-  isCanvasDocumentViewParams = (value) => check_3261(value),
-  isProjectsCheckoutOptionsParams = (value) => check_3264(value),
-  isProjectsListParams = (value) => check_3266(value),
-  isProjectsRegisterParams = (value) => check_3269(value),
-  isProjectsAddParams = (value) => check_3271(value),
-  isProjectsSearchRemoteParams = (value) => check_3273(value),
-  isProjectsRemoveParams = (value) => check_3275(value),
-  isProjectsMoveSessionOptionsParams = (value) => check_3278(value),
-  isProjectsMoveSessionParams = (value) => check_3279(value),
-  isProjectsRenameParams = (value) => check_3281(value),
-  isWorktreesListParams = (value) => check_3283(value),
-  isBoardGetParams = (value) => check_3284(value),
-  isBoardUpdateParams = (value) => check_3285(value),
-  isBoardWidgetContent = (value) => check_3313(value),
-  isBoardWidgetAppViewParams = (value) => check_3326(value),
-  isBoardWidgetPutParams = (value) => check_3328(value),
-  isBoardWidgetGrantParams = (value) => check_3360(value),
-  isBoardEventParams = (value) => check_3365(value),
-  isBoardPromptAuthorizeParams = (value) => check_3369(value),
-  isBoardDataReadParams = (value) => check_3371(value),
-  isBoardActionParams = (value) => check_3376(value),
-  isWorktreesCreateParams = (value) => check_3381(value),
-  isWorktreesRemoveParams = (value) => check_3384(value),
-  isWorktreesRestoreParams = (value) => check_3391(value),
-  isWorktreesGcParams = (value) => check_3393(value),
-  isWorktreesRecoverFileParams = (value) => check_3395(value),
-  isWorktreesRecoverRemovalParams = (value) => check_3397(value),
-  isWorktreesRetireSnapshotParams = (value) => check_3399(value),
-  isWorktreesBranchesParams = (value) => check_3402(value),
-  isFsListDirParams = (value) => check_3404(value),
-  isFsListDirResult = (value) => check_3406(value),
-  isWorkerAdmissionResponseFrame = (value) => check_3410(value),
-  isWorkerProtocolCloseReason = (value) => check_3476(value),
-  isWorkerTurnAdmissionResponseFrame = (value) => check_3477(value),
-  isWorkerGatewayToolResponseFrame = (value) => check_3483(value),
-  isWorkerGatewayToolCancelResponseFrame = (value) => check_3487(value),
-  isWorkerHeartbeatResponseFrame = (value) => check_3490(value),
-  isWorkerTranscriptCommitResponseFrame = (value) => check_3495(value),
-  isWorkerLiveEventResponseFrame = (value) => check_3504(value),
-  isWorkerComputerResponseFrame = (value) => check_3515(value),
-  isWorkerInferenceStartResponseFrame = (value) => check_3520(value),
-  isWorkerInferenceCancelResponseFrame = (value) => check_3530(value),
-  isWorkerExecApprovalResponseFrame = (value) => check_3534(value);
+  isConnectParams = (value) => check_2703(value),
+  isWorkerAdmissionHandshake = (value) => check_2716(value),
+  isWorkerConnectRequestFrame = (value) => check_2718(value),
+  isWorkerHeartbeatParams = (value) => check_2729(value),
+  isWorkerSessionsSpawnParams = (value) => check_2733(value),
+  isWorkerSessionsSendParams = (value) => check_2737(value),
+  isWorkerPortalParams = (value) => check_2739(value),
+  isWorkerPresenceParams = (value) => check_2743(value),
+  isWorkerComputerParams = (value) => check_2745(value),
+  isWorkerTranscriptCommitParams = (value) => check_2750(value),
+  isWorkerLiveEventParams = (value) => check_2808(value),
+  isGatewaySuspendPrepareParams = (value) => check_2855(value),
+  isGatewaySuspendPrepareResult = (value) => check_2860(value),
+  isGatewaySuspendStatusParams = (value) => check_2887(value),
+  isGatewaySuspendStatusResult = (value) => check_2889(value),
+  isGatewaySuspendResumeParams = (value) => check_2897(value),
+  isGatewaySuspendHandoffParams = (value) => check_2899(value),
+  isRequestFrame = (value) => check_2902(value),
+  isNodePairListParams = (value) => check_2904(value),
+  isNodePairApproveParams = (value) => check_2905(value),
+  isNodePairRejectParams = (value) => check_2906(value),
+  isNodePairRemoveParams = (value) => check_2907(value),
+  isNodeRenameParams = (value) => check_2909(value),
+  isNodeListParams = (value) => check_2911(value),
+  isNodePluginToolsUpdateParams = (value) => check_2912(value),
+  isNodeSkillsUpdateParams = (value) => check_2918(value),
+  isWorkerDesktopObserveParams = (value) => check_2923(value),
+  isWorkerDesktopObserveResult = (value) => check_2925(value),
+  isWorkerDesktopLaunchParams = (value) => check_2927(value),
+  isWorkerDesktopLaunchResult = (value) => check_2929(value),
+  isNodePendingAckParams = (value) => check_2931(value),
+  isNodeDescribeParams = (value) => check_2933(value),
+  isNodeInvokeParams = (value) => check_2934(value),
+  isNodeInvokeResultParams = (value) => check_2936(value),
+  isNodeInvokeProgressParams = (value) => check_2942(value),
+  isNodeEventParams = (value) => check_2945(value),
+  isNodePresenceActivityPayload = (value) => check_2947(value),
+  isNodeHostStatsPayload = (value) => check_2954(value),
+  isNodePendingDrainParams = (value) => check_2959(value),
+  isNodePendingEnqueueParams = (value) => check_2962(value),
+  isDevicePairListParams = (value) => check_2967(value),
+  isDevicePairApproveParams = (value) => check_2968(value),
+  isDevicePairRejectParams = (value) => check_2969(value),
+  isDevicePairRemoveParams = (value) => check_2970(value),
+  isDevicePairCodeParams = (value) => check_2972(value),
+  isDevicePairSetupCodeParams = (value) => check_2978(value),
+  isDevicePairSetupStatusParams = (value) => check_2981(value),
+  isDevicePairRenameParams = (value) => check_2983(value),
+  isDeviceTokenRotateParams = (value) => check_2985(value),
+  isDeviceTokenRevokeParams = (value) => check_2987(value),
+  isExecApprovalsNodeGetParams = (value) => check_2989(value),
+  isExecApprovalsNodeSetParams = (value) => check_2990(value),
+  isExecApprovalsNodeSnapshot = (value) => check_3003(value),
+  isTemplatesCatalogSearchParams = (value) => check_3026(value),
+  isTemplateDraftDocument = (value) => check_3029(value),
+  isTemplatesDraftsCreateParams = (value) => check_3037(value),
+  isTemplatesDraftsReadParams = (value) => check_3039(value),
+  isTemplatesDraftsSaveParams = (value) => check_3041(value),
+  isTemplatesDraftsSignInParams = (value) => check_3044(value),
+  isTemplatesDraftsReviewParams = (value) => check_3050(value),
+  isTemplatesDraftsPublishParams = (value) => check_3056(value),
+  isTemplatesCatalogSearchResult = (value) => check_3058(value),
+  isTemplatesCatalogDetailParams = (value) => check_3069(value),
+  isTemplatesCatalogDetailResult = (value) => check_3071(value),
+  isTemplatesCatalogPreviewParams = (value) => check_3090(value),
+  isTemplatesCatalogPreviewResult = (value) => check_3094(value),
+  isTemplatesStatusParams = (value) => check_3097(value),
+  isTemplatesStatusResult = (value) => check_3099(value),
+  isTemplatesAddPlanParams = (value) => check_3127(value),
+  isTemplatesAddApplyParams = (value) => check_3134(value),
+  isTemplatesUpdatePlanParams = (value) => check_3151(value),
+  isTemplatesUpdateApplyParams = (value) => check_3153(value),
+  isTemplatesRemovePlanParams = (value) => check_3155(value),
+  isTemplatesRemoveApplyParams = (value) => check_3156(value),
+  isTemplateLifecyclePlanResult = (value) => check_3158(value),
+  isCanvasDocumentPreviewParams = (value) => check_3260(value),
+  isCanvasDocumentViewParams = (value) => check_3263(value),
+  isProjectsCheckoutOptionsParams = (value) => check_3266(value),
+  isProjectsListParams = (value) => check_3268(value),
+  isProjectsRegisterParams = (value) => check_3271(value),
+  isProjectsAddParams = (value) => check_3273(value),
+  isProjectsSearchRemoteParams = (value) => check_3275(value),
+  isProjectsRemoveParams = (value) => check_3277(value),
+  isProjectsMoveSessionOptionsParams = (value) => check_3280(value),
+  isProjectsMoveSessionParams = (value) => check_3281(value),
+  isProjectsRenameParams = (value) => check_3283(value),
+  isWorktreesListParams = (value) => check_3285(value),
+  isBoardGetParams = (value) => check_3286(value),
+  isBoardUpdateParams = (value) => check_3287(value),
+  isBoardWidgetContent = (value) => check_3315(value),
+  isBoardWidgetAppViewParams = (value) => check_3328(value),
+  isBoardWidgetPutParams = (value) => check_3330(value),
+  isBoardWidgetGrantParams = (value) => check_3362(value),
+  isBoardEventParams = (value) => check_3367(value),
+  isBoardPromptAuthorizeParams = (value) => check_3371(value),
+  isBoardDataReadParams = (value) => check_3373(value),
+  isBoardActionParams = (value) => check_3378(value),
+  isWorktreesCreateParams = (value) => check_3383(value),
+  isWorktreesRemoveParams = (value) => check_3386(value),
+  isWorktreesRestoreParams = (value) => check_3393(value),
+  isWorktreesGcParams = (value) => check_3395(value),
+  isWorktreesRecoverFileParams = (value) => check_3397(value),
+  isWorktreesRecoverRemovalParams = (value) => check_3399(value),
+  isWorktreesRetireSnapshotParams = (value) => check_3401(value),
+  isWorktreesBranchesParams = (value) => check_3404(value),
+  isFsListDirParams = (value) => check_3406(value),
+  isFsListDirResult = (value) => check_3408(value),
+  isWorkerAdmissionResponseFrame = (value) => check_3412(value),
+  isWorkerProtocolCloseReason = (value) => check_3478(value),
+  isWorkerTurnAdmissionResponseFrame = (value) => check_3479(value),
+  isWorkerGatewayToolResponseFrame = (value) => check_3485(value),
+  isWorkerGatewayToolCancelResponseFrame = (value) => check_3489(value),
+  isWorkerHeartbeatResponseFrame = (value) => check_3492(value),
+  isWorkerTranscriptCommitResponseFrame = (value) => check_3497(value),
+  isWorkerLiveEventResponseFrame = (value) => check_3506(value),
+  isWorkerComputerResponseFrame = (value) => check_3517(value),
+  isWorkerInferenceStartResponseFrame = (value) => check_3522(value),
+  isWorkerInferenceCancelResponseFrame = (value) => check_3532(value),
+  isWorkerExecApprovalResponseFrame = (value) => check_3536(value);
 export {
   isAgentIdentityParams,
   isAgentParams,
