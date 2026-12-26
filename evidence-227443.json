@@ -1,0 +1,495 @@
+{
+ "withdraw": [
+  {
+   "name": "withdraw-1-chosen",
+   "note": "High chosen in the tab",
+   "picker": {
+    "trigger": "High",
+    "stops": "low,medium,high",
+    "shown": "High"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "withdraw-2-withheld",
+   "note": "catalog drops High, roster still lists it",
+   "picker": {
+    "trigger": "Low",
+    "stops": "low,medium",
+    "shown": "Default (Low)"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "withdraw-create",
+   "create": {
+    "agentId": "main"
+   }
+  }
+ ],
+ "failed": [
+  {
+   "name": "failed-1-withheld",
+   "note": "explicit model, High withheld",
+   "picker": {
+    "trigger": "Low",
+    "stops": "low,medium",
+    "shown": "Default (Low)"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"model\":\"proof/deep2\",\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "failed-2-refresh-error",
+   "note": "next catalog read fails",
+   "picker": {
+    "trigger": "Low",
+    "stops": "low,medium",
+    "shown": "Default (Low)"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"model\":\"proof/deep2\",\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "failed-create",
+   "create": {
+    "agentId": "main",
+    "model": "proof/deep2"
+   }
+  }
+ ],
+ "mixed": [
+  {
+   "name": "mixed",
+   "note": "High fallback only, Medium confirmed default",
+   "picker": {
+    "trigger": "Medium",
+    "stops": "low,medium,ultra",
+    "shown": "Default (Medium)"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "mixed-create",
+   "create": {
+    "agentId": "main"
+   }
+  }
+ ],
+ "allfallback": [
+  {
+   "name": "allfallback",
+   "note": "native levels fallback, Ultra confirmed",
+   "picker": {
+    "trigger": "Default",
+    "stops": "default,ultra",
+    "shown": "Default"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "allfallback-create",
+   "create": {
+    "agentId": "main"
+   }
+  }
+ ],
+ "runtime": [
+  {
+   "name": "runtime-1-primary",
+   "note": "primary runtime row, High chosen",
+   "picker": {
+    "trigger": "High",
+    "stops": "low,high",
+    "shown": "High"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "runtime-2-inherited",
+   "note": "inherited runtime row differs",
+   "picker": {
+    "trigger": "Medium",
+    "stops": "low,medium",
+    "shown": "Default (Medium)"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "runtime-create",
+   "create": {
+    "agentId": "main"
+   }
+  }
+ ],
+ "ultra": [
+  {
+   "name": "ultra-1-chosen",
+   "note": "harness Ultra on a non-reasoning model",
+   "picker": {
+    "trigger": "Ultra",
+    "stops": "off,ultra",
+    "shown": "Ultra"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"ultra\"}}}"
+   }
+  },
+  {
+   "name": "ultra-2-refreshed",
+   "note": "after catalog refresh",
+   "picker": {
+    "trigger": "Ultra",
+    "stops": "off,ultra",
+    "shown": "Ultra"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"ultra\"}}}"
+   }
+  },
+  {
+   "name": "ultra-create",
+   "create": {
+    "agentId": "main",
+    "thinkingLevel": "ultra"
+   }
+  }
+ ],
+ "chat": [
+  {
+   "name": "chat-default-only",
+   "note": "session supplies only a default",
+   "picker": {
+    "trigger": "High",
+    "stops": "low,medium,high",
+    "shown": "Default (High)"
+   },
+   "preference": {}
+  }
+ ],
+ "switch-active": [
+  {
+   "name": "switch-1-intermediate",
+   "note": "active High, switched to Low/Medium",
+   "picker": {
+    "trigger": "Low",
+    "stops": "low,medium",
+    "shown": "Default (Low)"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"model\":\"proof/low\",\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "switch-2-confirming",
+   "note": "switched to a model offering High",
+   "picker": {
+    "trigger": "High",
+    "stops": "low,high",
+    "shown": "High"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"model\":\"proof/deep2\",\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "switch-confirming-create",
+   "create": {
+    "agentId": "main",
+    "model": "proof/deep2",
+    "thinkingLevel": "high"
+   }
+  }
+ ],
+ "switch-intermediate": [
+  {
+   "name": "switch-3-withheld-intermediate",
+   "note": "withheld High, Low/Medium model",
+   "picker": {
+    "trigger": "Low",
+    "stops": "low,medium",
+    "shown": "Default (Low)"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"model\":\"proof/low\",\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "switch-intermediate-create",
+   "create": {
+    "agentId": "main",
+    "model": "proof/low"
+   }
+  }
+ ],
+ "switch-withheld": [
+  {
+   "name": "switch-4-withheld-restored",
+   "note": "withheld High, then confirming model",
+   "picker": {
+    "trigger": "High",
+    "stops": "low,high",
+    "shown": "High"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"model\":\"proof/deep2\",\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "switch-withheld-create",
+   "create": {
+    "agentId": "main",
+    "model": "proof/deep2",
+    "thinkingLevel": "high"
+   }
+  }
+ ],
+ "reload-unknown": [
+  {
+   "name": "reload-unknown",
+   "note": "full reload on a model without effort metadata",
+   "picker": {
+    "control": "absent"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"model\":\"proof/unknown\",\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "reload-unknown-create",
+   "create": {
+    "agentId": "main",
+    "model": "proof/unknown"
+   }
+  }
+ ],
+ "account": [
+  {
+   "name": "account-1-selected",
+   "note": "personal account chosen for the inherited model",
+   "picker": {
+    "trigger": "High",
+    "stops": "low,medium,high",
+    "shown": "High"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "account-2-default-changed",
+   "note": "agent default changes, account model stays",
+   "picker": {
+    "trigger": "Low",
+    "stops": "low,medium",
+    "shown": "Default (Low)"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "account-create",
+   "create": {
+    "agentId": "main",
+    "model": "proof/deep@<account>"
+   }
+  }
+ ],
+ "upgrade-lastused": [
+  {
+   "name": "old-asset",
+   "assets": [
+    "index-CrEAHY68.js"
+   ]
+  },
+  {
+   "name": "upgrade-1-old",
+   "note": "v2026.12.21, High chosen",
+   "picker": {
+    "trigger": "High",
+    "stops": "low,medium,high",
+    "shown": "High"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "new-asset",
+   "assets": [
+    "index-C6jPxZ7F.js"
+   ]
+  },
+  {
+   "name": "upgrade-2-new",
+   "note": "upgraded build, same browser storage",
+   "picker": {
+    "trigger": "High",
+    "stops": "low,medium,high",
+    "shown": "High"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "upgrade-create",
+   "create": {
+    "agentId": "main",
+    "thinkingLevel": "high"
+   }
+  }
+ ],
+ "upgrade-draft": [
+  {
+   "name": "old-asset",
+   "assets": [
+    "index-CrEAHY68.js"
+   ]
+  },
+  {
+   "name": "draft-1-old",
+   "note": "v2026.12.21 configured-defaults unsent draft",
+   "picker": {
+    "trigger": "High",
+    "stops": "low,medium,high",
+    "shown": "High"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   },
+   "drafts": [
+    {
+     "store": "composerDrafts",
+     "modelSelection": "\"modelSelection\":{\"agentId\":\"main\",\"model\":\"\",\"thinkingLevel\":\"high\"}",
+     "hasText": true
+    }
+   ]
+  },
+  {
+   "name": "new-asset",
+   "assets": [
+    "index-C6jPxZ7F.js"
+   ]
+  },
+  {
+   "name": "draft-2-withheld",
+   "note": "upgraded, catalog omits High",
+   "picker": {
+    "trigger": "Low",
+    "stops": "low,medium",
+    "shown": "Default (Low)"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   },
+   "drafts": [
+    {
+     "store": "composerDrafts",
+     "modelSelection": "\"modelSelection\":{\"agentId\":\"main\",\"model\":\"\",\"thinkingLevel\":\"high\"}",
+     "hasText": true
+    }
+   ]
+  },
+  {
+   "name": "draft-3-reloaded",
+   "note": "reloaded while High is withheld",
+   "picker": {
+    "trigger": "Low",
+    "stops": "low,medium",
+    "shown": "Default (Low)"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   },
+   "drafts": [
+    {
+     "store": "composerDrafts",
+     "modelSelection": "\"modelSelection\":{\"agentId\":\"main\",\"model\":\"\",\"thinkingLevel\":\"high\"}",
+     "hasText": true
+    }
+   ]
+  },
+  {
+   "name": "draft-4-restored",
+   "note": "catalog confirms High again",
+   "picker": {
+    "trigger": "High",
+    "stops": "low,medium,high",
+    "shown": "High"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   },
+   "drafts": [
+    {
+     "store": "composerDrafts",
+     "modelSelection": "\"modelSelection\":{\"agentId\":\"main\",\"model\":\"\",\"thinkingLevel\":\"high\"}",
+     "hasText": true
+    }
+   ]
+  },
+  {
+   "name": "draft-text",
+   "text": "unsent draft"
+  },
+  {
+   "name": "draft-create",
+   "create": {
+    "agentId": "main",
+    "thinkingLevel": "high"
+   }
+  }
+ ],
+ "reloads-old": [
+  {
+   "name": "reloads-old",
+   "shown": [
+    "Low",
+    "Low",
+    "Low",
+    "High",
+    "Low",
+    "Low",
+    "Low",
+    "Low"
+   ],
+   "assets": [
+    "index-CrEAHY68.js"
+   ]
+  }
+ ],
+ "reloads-new": [
+  {
+   "name": "reloads-new",
+   "shown": [
+    "Low",
+    "High",
+    "Low",
+    "Low",
+    "Low",
+    "Low",
+    "Low",
+    "Low"
+   ],
+   "assets": [
+    "index-C6jPxZ7F.js"
+   ]
+  }
+ ]
+}
