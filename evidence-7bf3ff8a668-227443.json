@@ -1,0 +1,5436 @@
+{
+ "merge base c0c9ec385e1": [
+  {
+   "name": "clear-empty-1-after-reload",
+   "note": "saved high",
+   "picker": {
+    "trigger": "High",
+    "stops": "single:default",
+    "shown": "not selected"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "clear-empty-2-after-home",
+   "note": "Home pressed on the slider",
+   "picker": {
+    "trigger": "Default",
+    "stops": "single:default",
+    "shown": "selected"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{}}"
+   }
+  },
+  {
+   "name": "clear-empty-create",
+   "create": {
+    "agentId": "main"
+   }
+  },
+  {
+   "name": "clear-excluded-1-after-reload",
+   "note": "saved high",
+   "picker": {
+    "trigger": "High",
+    "stops": "single:default",
+    "shown": "not selected"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "clear-excluded-2-after-home",
+   "note": "Home pressed on the slider",
+   "picker": {
+    "trigger": "Default",
+    "stops": "single:default",
+    "shown": "selected"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{}}"
+   }
+  },
+  {
+   "name": "clear-excluded-create",
+   "create": {
+    "agentId": "main"
+   }
+  },
+  {
+   "name": "clear-high-1-after-reload",
+   "note": "saved high",
+   "picker": {
+    "trigger": "High",
+    "stops": "single:default",
+    "shown": "not selected"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "clear-high-2-after-home",
+   "note": "Home pressed on the slider",
+   "picker": {
+    "trigger": "Default",
+    "stops": "single:default",
+    "shown": "selected"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{}}"
+   }
+  },
+  {
+   "name": "clear-high-create",
+   "create": {
+    "agentId": "main"
+   }
+  },
+  {
+   "name": "clear-noshared-1-after-reload",
+   "note": "saved high",
+   "picker": {
+    "trigger": "High",
+    "stops": "single:default",
+    "shown": "not selected"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "clear-noshared-2-after-home",
+   "note": "Home pressed on the slider",
+   "picker": {
+    "trigger": "Default",
+    "stops": "single:default",
+    "shown": "selected"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{}}"
+   }
+  },
+  {
+   "name": "clear-noshared-create",
+   "create": {
+    "agentId": "main"
+   }
+  },
+  {
+   "name": "clear-off-1-after-reload",
+   "note": "saved off",
+   "picker": {
+    "trigger": "Off",
+    "stops": "single:default",
+    "shown": "not selected"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"off\"}}}"
+   }
+  },
+  {
+   "name": "clear-off-2-after-home",
+   "note": "Home pressed on the slider",
+   "picker": {
+    "trigger": "Default",
+    "stops": "single:default",
+    "shown": "selected"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{}}"
+   }
+  },
+  {
+   "name": "clear-off-create",
+   "create": {
+    "agentId": "main"
+   }
+  },
+  {
+   "name": "explicit-1-ultra",
+   "note": "explicit model, Ultra chosen",
+   "picker": {
+    "trigger": "Ultra",
+    "stops": "low,medium,ultra",
+    "shown": "Ultra"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"model\":\"proof/deep2\",\"thinkingLevel\":\"ultra\"}}}"
+   }
+  },
+  {
+   "name": "explicit-2-after-home",
+   "note": "Home pressed",
+   "picker": {
+    "trigger": "Low",
+    "stops": "low,medium,ultra",
+    "shown": "Low"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"model\":\"proof/deep2\",\"thinkingLevel\":\"low\"}}}"
+   }
+  },
+  {
+   "name": "explicit-create",
+   "create": {
+    "agentId": "main",
+    "model": "proof/deep2",
+    "thinkingLevel": "low"
+   }
+  },
+  {
+   "name": "nonreasoning",
+   "note": "non-reasoning row",
+   "picker": {
+    "trigger": "Default",
+    "stops": "default,ultra",
+    "shown": "Default"
+   },
+   "preference": {}
+  },
+  {
+   "name": "recovery-1-starting",
+   "note": "models.list fails, placeholder roster",
+   "picker": {
+    "trigger": "Default",
+    "stops": "default,ultra",
+    "shown": "Default"
+   },
+   "preference": {}
+  },
+  {
+   "name": "recovery-2-recovered",
+   "note": "same tab, catalog answered",
+   "picker": {
+    "trigger": "Default",
+    "stops": "default,ultra",
+    "shown": "Default"
+   },
+   "preference": {}
+  },
+  {
+   "name": "recovery-3-picked",
+   "note": "Medium picked",
+   "picker": {
+    "trigger": "Default",
+    "stops": "default,ultra",
+    "shown": "Default"
+   },
+   "preference": {}
+  },
+  {
+   "name": "recovery-4-reloaded",
+   "note": "after reload",
+   "picker": {
+    "trigger": "Default",
+    "stops": "default,ultra",
+    "shown": "Default"
+   },
+   "preference": {}
+  },
+  {
+   "name": "recovery-create",
+   "create": {
+    "agentId": "main"
+   }
+  },
+  {
+   "name": "runtime-codex",
+   "note": "roster runtime codex",
+   "picker": {
+    "trigger": "Default",
+    "stops": "default,ultra",
+    "shown": "Default"
+   },
+   "preference": {}
+  },
+  {
+   "name": "runtime-openclaw",
+   "note": "roster runtime openclaw",
+   "picker": {
+    "trigger": "Default",
+    "stops": "default,ultra",
+    "shown": "Default"
+   },
+   "preference": {}
+  },
+  {
+   "name": "layout-400",
+   "navigatedFrom": "/chat/main/proof",
+   "load": [
+    {
+     "value": 0.04710045415224914,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.new-session-page__draft",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        0,
+        664,
+        400,
+        186
+       ],
+       "to": [
+        0,
+        626,
+        400,
+        224
+       ]
+      },
+      {
+       "node": "div.agent-chat__welcome-identity",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        0,
+        304,
+        400,
+        112
+       ],
+       "to": [
+        0,
+        285,
+        400,
+        112
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.0666239186851211,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.new-session-page__draft",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        0,
+        626,
+        400,
+        224
+       ],
+       "to": [
+        0,
+        664,
+        400,
+        186
+       ]
+      },
+      {
+       "node": "div.agent-chat__welcome-identity",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        0,
+        285,
+        400,
+        112
+       ],
+       "to": [
+        0,
+        304,
+        400,
+        112
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.001168007785467128,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "summary.chat-controls__inline-select-trigger.chat-controls__model-trigger",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        184,
+        795,
+        73,
+        44
+       ],
+       "to": [
+        126,
+        795,
+        132,
+        44
+       ]
+      },
+      {
+       "node": "span.chat-controls__inline-select-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        128,
+        813,
+        52,
+        8
+       ],
+       "to": [
+        128,
+        808,
+        111,
+        18
+       ]
+      }
+     ]
+    }
+   ],
+   "navigation": [
+    {
+     "value": 0.001168007785467128,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "summary.chat-controls__inline-select-trigger.chat-controls__model-trigger",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        184,
+        795,
+        73,
+        44
+       ],
+       "to": [
+        126,
+        795,
+        132,
+        44
+       ]
+      },
+      {
+       "node": "span.chat-controls__inline-select-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        128,
+        813,
+        52,
+        8
+       ],
+       "to": [
+        128,
+        808,
+        111,
+        18
+       ]
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "value": 0.0011772151816608995,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "summary.chat-controls__inline-select-trigger.chat-controls__model-trigger",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        126,
+        795,
+        132,
+        44
+       ],
+       "to": [
+        153,
+        795,
+        104,
+        44
+       ]
+      },
+      {
+       "node": "svg.[object.SVGAnimatedString]",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        193,
+        675,
+        14,
+        14
+       ],
+       "to": [
+        137,
+        675,
+        14,
+        14
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.0013808654844290657,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "summary.chat-controls__inline-select-trigger.chat-controls__model-trigger",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        153,
+        795,
+        104,
+        44
+       ],
+       "to": [
+        184,
+        795,
+        73,
+        44
+       ]
+      },
+      {
+       "node": "svg.[object.SVGAnimatedString]",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        137,
+        675,
+        14,
+        14
+       ],
+       "to": [
+        57,
+        675,
+        14,
+        14
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.00018391955017301037,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "svg.[object.SVGAnimatedString]",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        57,
+        675,
+        14,
+        14
+       ],
+       "to": [
+        193,
+        675,
+        14,
+        14
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.00016775951557093427,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "summary.chat-controls__inline-select-trigger.chat-controls__model-trigger",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        184,
+        795,
+        73,
+        44
+       ],
+       "to": [
+        171,
+        795,
+        86,
+        44
+       ]
+      },
+      {
+       "node": "span.chat-controls__inline-select-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        173,
+        813,
+        52,
+        8
+       ],
+       "to": [
+        173,
+        808,
+        65,
+        18
+       ]
+      }
+     ]
+    }
+   ],
+   "controlsBeforeRecovery": {
+    "[data-chat-thinking-select=\"true\"]": {
+     "box": [
+      257,
+      795,
+      44,
+      44
+     ],
+     "text": "Default"
+    },
+    "[data-chat-model-select='true']": {
+     "box": [
+      126,
+      795,
+      132,
+      44
+     ],
+     "text": "Models unavailable"
+    }
+   },
+   "controlsAfterRecovery": {
+    "[data-chat-thinking-select=\"true\"]": {
+     "box": [
+      257,
+      795,
+      44,
+      44
+     ],
+     "text": "Default"
+    },
+    "[data-chat-model-select='true']": {
+     "box": [
+      171,
+      795,
+      86,
+      44
+     ],
+     "text": "Proof deep"
+    }
+   },
+   "stopsAfterRecovery": "default,ultra",
+   "shiftsOnPushOnly": [],
+   "controlsAfterPushOnly": {
+    "[data-chat-thinking-select=\"true\"]": {
+     "box": [
+      257,
+      795,
+      44,
+      44
+     ],
+     "text": "Default"
+    },
+    "[data-chat-model-select='true']": {
+     "box": [
+      126,
+      795,
+      132,
+      44
+     ],
+     "text": "Models unavailable"
+    }
+   }
+  },
+  {
+   "name": "layout-820",
+   "navigatedFrom": "/chat/main/proof",
+   "load": [
+    {
+     "value": 0.0007288631952063465,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-controls",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        559,
+        405,
+        114,
+        32
+       ],
+       "to": [
+        517,
+        405,
+        156,
+        32
+       ]
+      },
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        201,
+        452,
+        136,
+        26
+       ],
+       "to": [
+        184,
+        452,
+        104,
+        26
+       ]
+      },
+      {
+       "node": "span.new-session-page__trigger-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        108,
+        456,
+        80,
+        19
+       ],
+       "to": [
+        108,
+        461,
+        64,
+        8
+       ]
+      },
+      {
+       "node": "span.chat-controls__inline-select-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        525,
+        412,
+        75,
+        18
+       ],
+       "to": [
+        525,
+        417,
+        52,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.0032024607561819563,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-trail",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        195,
+        405,
+        548,
+        32
+       ],
+       "to": [
+        215,
+        405,
+        528,
+        32
+       ]
+      },
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        184,
+        452,
+        104,
+        26
+       ],
+       "to": [
+        256,
+        452,
+        104,
+        26
+       ]
+      },
+      {
+       "node": "div.agent-chat__welcome-identity-copy",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        376,
+        244,
+        69,
+        44
+       ],
+       "to": [
+        379,
+        244,
+        62,
+        44
+       ]
+      },
+      {
+       "node": "span.new-session-page__trigger-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        108,
+        461,
+        64,
+        8
+       ],
+       "to": [
+        108,
+        456,
+        136,
+        19
+       ]
+      }
+     ]
+    }
+   ],
+   "navigation": [
+    {
+     "value": 0.00016916617436070553,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-controls",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        512,
+        405,
+        161,
+        32
+       ],
+       "to": [
+        531,
+        405,
+        142,
+        32
+       ]
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "value": 0.001201300900919909,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-controls",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        531,
+        405,
+        142,
+        32
+       ],
+       "to": [
+        559,
+        405,
+        114,
+        32
+       ]
+      },
+      {
+       "node": "div.topnav-shell__content",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        360,
+        17,
+        101,
+        24
+       ],
+       "to": [
+        360,
+        8,
+        101,
+        42
+       ]
+      },
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        256,
+        452,
+        104,
+        26
+       ],
+       "to": [
+        201,
+        452,
+        104,
+        26
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.0011041543590176385,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-controls",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        559,
+        405,
+        114,
+        32
+       ],
+       "to": [
+        512,
+        405,
+        161,
+        32
+       ]
+      },
+      {
+       "node": "div.topnav-shell__content",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        360,
+        8,
+        101,
+        42
+       ],
+       "to": [
+        360,
+        17,
+        101,
+        24
+       ]
+      },
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        201,
+        452,
+        104,
+        26
+       ],
+       "to": [
+        184,
+        452,
+        104,
+        26
+       ]
+      },
+      {
+       "node": "span.new-session-page__trigger-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        108,
+        456,
+        80,
+        19
+       ],
+       "to": [
+        108,
+        461,
+        64,
+        8
+       ]
+      },
+      {
+       "node": "span.chat-controls__inline-select-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        520,
+        412,
+        75,
+        18
+       ],
+       "to": [
+        520,
+        417,
+        52,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.0007190777702759727,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        184,
+        452,
+        104,
+        26
+       ],
+       "to": [
+        256,
+        452,
+        104,
+        26
+       ]
+      },
+      {
+       "node": "span.new-session-page__trigger-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        108,
+        461,
+        64,
+        8
+       ],
+       "to": [
+        108,
+        456,
+        136,
+        19
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.00012041522491349482,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-controls",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        512,
+        405,
+        161,
+        32
+       ],
+       "to": [
+        499,
+        405,
+        174,
+        32
+       ]
+      },
+      {
+       "node": "span.chat-controls__inline-select-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        507,
+        417,
+        52,
+        8
+       ],
+       "to": [
+        507,
+        412,
+        65,
+        18
+       ]
+      }
+     ]
+    }
+   ],
+   "controlsBeforeRecovery": {
+    "[data-chat-thinking-select=\"true\"]": null,
+    "[data-chat-model-select='true']": {
+     "box": [
+      531,
+      405,
+      142,
+      32
+     ],
+     "text": "Models unavailable"
+    }
+   },
+   "controlsAfterRecovery": {
+    "[data-chat-thinking-select=\"true\"]": {
+     "box": [
+      599,
+      405,
+      74,
+      32
+     ],
+     "text": "Default"
+    },
+    "[data-chat-model-select='true']": {
+     "box": [
+      499,
+      405,
+      96,
+      32
+     ],
+     "text": "Proof deep"
+    }
+   },
+   "stopsAfterRecovery": "default,ultra",
+   "shiftsOnPushOnly": [],
+   "controlsAfterPushOnly": {
+    "[data-chat-thinking-select=\"true\"]": null,
+    "[data-chat-model-select='true']": {
+     "box": [
+      531,
+      405,
+      142,
+      32
+     ],
+     "text": "Models unavailable"
+    }
+   }
+  },
+  {
+   "name": "layout-1280",
+   "navigatedFrom": "/chat/main/proof",
+   "load": [
+    {
+     "value": 0.0003159327787511489,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-controls",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        988,
+        347,
+        114,
+        32
+       ],
+       "to": [
+        946,
+        347,
+        156,
+        32
+       ]
+      },
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        541,
+        394,
+        136,
+        26
+       ],
+       "to": [
+        525,
+        394,
+        104,
+        26
+       ]
+      },
+      {
+       "node": "span.new-session-page__trigger-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        449,
+        398,
+        80,
+        19
+       ],
+       "to": [
+        449,
+        403,
+        64,
+        8
+       ]
+      },
+      {
+       "node": "span.chat-controls__inline-select-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        954,
+        354,
+        75,
+        18
+       ],
+       "to": [
+        954,
+        359,
+        52,
+        8
+       ]
+      },
+      {
+       "node": "span.viewer-avatar__initials",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        22,
+        817,
+        8,
+        13
+       ],
+       "to": [
+        18,
+        817,
+        16,
+        13
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.0015072997149299173,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-trail",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        536,
+        347,
+        636,
+        32
+       ],
+       "to": [
+        556,
+        347,
+        616,
+        32
+       ]
+      },
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        525,
+        394,
+        104,
+        26
+       ],
+       "to": [
+        597,
+        394,
+        104,
+        26
+       ]
+      },
+      {
+       "node": "div.agent-chat__welcome-identity-copy",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        761,
+        186,
+        69,
+        44
+       ],
+       "to": [
+        764,
+        186,
+        62,
+        44
+       ]
+      },
+      {
+       "node": "span.new-session-page__trigger-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        449,
+        403,
+        64,
+        8
+       ],
+       "to": [
+        449,
+        398,
+        136,
+        19
+       ]
+      }
+     ]
+    }
+   ],
+   "navigation": [
+    {
+     "value": 7.196583467371324e-05,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-controls",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        941,
+        347,
+        161,
+        32
+       ],
+       "to": [
+        961,
+        347,
+        142,
+        32
+       ]
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "value": 0.00034414026596966914,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-controls",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        961,
+        347,
+        142,
+        32
+       ],
+       "to": [
+        988,
+        347,
+        114,
+        32
+       ]
+      },
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        597,
+        394,
+        104,
+        26
+       ],
+       "to": [
+        541,
+        394,
+        104,
+        26
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.0003271776087143842,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-controls",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        988,
+        347,
+        114,
+        32
+       ],
+       "to": [
+        941,
+        347,
+        161,
+        32
+       ]
+      },
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        541,
+        394,
+        104,
+        26
+       ],
+       "to": [
+        525,
+        394,
+        104,
+        26
+       ]
+      },
+      {
+       "node": "span.new-session-page__trigger-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        449,
+        398,
+        80,
+        19
+       ],
+       "to": [
+        449,
+        403,
+        64,
+        8
+       ]
+      },
+      {
+       "node": "span.chat-controls__inline-select-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        949,
+        354,
+        75,
+        18
+       ],
+       "to": [
+        949,
+        359,
+        52,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.0003059064977309283,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        525,
+        394,
+        104,
+        26
+       ],
+       "to": [
+        597,
+        394,
+        104,
+        26
+       ]
+      },
+      {
+       "node": "span.new-session-page__trigger-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        449,
+        403,
+        64,
+        8
+       ],
+       "to": [
+        449,
+        398,
+        136,
+        19
+       ]
+      }
+     ]
+    },
+    {
+     "value": 5.122644761029412e-05,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-controls",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        941,
+        347,
+        161,
+        32
+       ],
+       "to": [
+        928,
+        347,
+        174,
+        32
+       ]
+      },
+      {
+       "node": "span.chat-controls__inline-select-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        936,
+        359,
+        52,
+        8
+       ],
+       "to": [
+        936,
+        354,
+        65,
+        18
+       ]
+      }
+     ]
+    }
+   ],
+   "controlsBeforeRecovery": {
+    "[data-chat-thinking-select=\"true\"]": null,
+    "[data-chat-model-select='true']": {
+     "box": [
+      961,
+      347,
+      142,
+      32
+     ],
+     "text": "Models unavailable"
+    }
+   },
+   "controlsAfterRecovery": {
+    "[data-chat-thinking-select=\"true\"]": {
+     "box": [
+      1028,
+      347,
+      74,
+      32
+     ],
+     "text": "Default"
+    },
+    "[data-chat-model-select='true']": {
+     "box": [
+      928,
+      347,
+      96,
+      32
+     ],
+     "text": "Proof deep"
+    }
+   },
+   "stopsAfterRecovery": "default,ultra",
+   "shiftsOnPushOnly": [],
+   "controlsAfterPushOnly": {
+    "[data-chat-thinking-select=\"true\"]": null,
+    "[data-chat-model-select='true']": {
+     "box": [
+      961,
+      347,
+      142,
+      32
+     ],
+     "text": "Models unavailable"
+    }
+   }
+  },
+  {
+   "name": "steady-400",
+   "navigatedFrom": "/chat/main/proof",
+   "load": [
+    {
+     "value": 0.04710045415224914,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.new-session-page__draft",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        0,
+        664,
+        400,
+        186
+       ],
+       "to": [
+        0,
+        626,
+        400,
+        224
+       ]
+      },
+      {
+       "node": "div.agent-chat__welcome-identity",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        0,
+        304,
+        400,
+        112
+       ],
+       "to": [
+        0,
+        285,
+        400,
+        112
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.00018391955017301037,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "svg.[object.SVGAnimatedString]",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        57,
+        637,
+        14,
+        14
+       ],
+       "to": [
+        193,
+        637,
+        14,
+        14
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.029150843425605536,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.new-session-page__draft",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        0,
+        626,
+        400,
+        224
+       ],
+       "to": [
+        0,
+        664,
+        400,
+        186
+       ]
+      },
+      {
+       "node": "div.agent-chat__welcome-identity",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        0,
+        285,
+        400,
+        112
+       ],
+       "to": [
+        0,
+        304,
+        400,
+        112
+       ]
+      }
+     ]
+    }
+   ],
+   "navigation": [
+    {
+     "value": 0.00016775951557093427,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "summary.chat-controls__inline-select-trigger.chat-controls__model-trigger",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        184,
+        795,
+        73,
+        44
+       ],
+       "to": [
+        171,
+        795,
+        86,
+        44
+       ]
+      },
+      {
+       "node": "span.chat-controls__inline-select-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        173,
+        813,
+        52,
+        8
+       ],
+       "to": [
+        173,
+        808,
+        65,
+        18
+       ]
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "value": 7.496237024221452e-05,
+     "hadRecentInput": true,
+     "sources": [
+      {
+       "node": "svg.[object.SVGAnimatedString]",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        193,
+        675,
+        14,
+        14
+       ],
+       "to": [
+        137,
+        675,
+        14,
+        14
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.00010895717993079583,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "svg.[object.SVGAnimatedString]",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        137,
+        675,
+        14,
+        14
+       ],
+       "to": [
+        57,
+        675,
+        14,
+        14
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.002330898788927336,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "summary.chat-controls__inline-select-trigger.chat-controls__model-trigger",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        171,
+        795,
+        86,
+        44
+       ],
+       "to": [
+        153,
+        795,
+        104,
+        44
+       ]
+      },
+      {
+       "node": "svg.[object.SVGAnimatedString]",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        57,
+        675,
+        14,
+        14
+       ],
+       "to": [
+        193,
+        675,
+        14,
+        14
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.00028402076124567474,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "summary.chat-controls__inline-select-trigger.chat-controls__model-trigger",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        153,
+        795,
+        104,
+        44
+       ],
+       "to": [
+        171,
+        795,
+        86,
+        44
+       ]
+      }
+     ]
+    }
+   ],
+   "controlsBeforeRecovery": {
+    "[data-chat-thinking-select=\"true\"]": {
+     "box": [
+      257,
+      795,
+      44,
+      44
+     ],
+     "text": "Default"
+    },
+    "[data-chat-model-select='true']": {
+     "box": [
+      171,
+      795,
+      86,
+      44
+     ],
+     "text": "Proof deep"
+    }
+   },
+   "controlsAfterRecovery": {
+    "[data-chat-thinking-select=\"true\"]": {
+     "box": [
+      257,
+      795,
+      44,
+      44
+     ],
+     "text": "Default"
+    },
+    "[data-chat-model-select='true']": {
+     "box": [
+      171,
+      795,
+      86,
+      44
+     ],
+     "text": "Proof deep"
+    }
+   },
+   "stopsAfterRecovery": "default,ultra",
+   "shiftsOnPushOnly": [],
+   "controlsAfterPushOnly": {
+    "[data-chat-thinking-select=\"true\"]": {
+     "box": [
+      257,
+      795,
+      44,
+      44
+     ],
+     "text": "Default"
+    },
+    "[data-chat-model-select='true']": {
+     "box": [
+      171,
+      795,
+      86,
+      44
+     ],
+     "text": "Proof deep"
+    }
+   }
+  },
+  {
+   "name": "steady-820",
+   "navigatedFrom": "/chat/main/proof",
+   "load": [
+    {
+     "value": 0.0007288631952063465,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-controls",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        559,
+        405,
+        114,
+        32
+       ],
+       "to": [
+        517,
+        405,
+        156,
+        32
+       ]
+      },
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        201,
+        452,
+        136,
+        26
+       ],
+       "to": [
+        184,
+        452,
+        104,
+        26
+       ]
+      },
+      {
+       "node": "span.new-session-page__trigger-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        108,
+        456,
+        80,
+        19
+       ],
+       "to": [
+        108,
+        461,
+        64,
+        8
+       ]
+      },
+      {
+       "node": "span.chat-controls__inline-select-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        525,
+        412,
+        75,
+        18
+       ],
+       "to": [
+        525,
+        417,
+        52,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.0032024607561819563,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-trail",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        195,
+        405,
+        548,
+        32
+       ],
+       "to": [
+        215,
+        405,
+        528,
+        32
+       ]
+      },
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        184,
+        452,
+        104,
+        26
+       ],
+       "to": [
+        256,
+        452,
+        104,
+        26
+       ]
+      },
+      {
+       "node": "div.agent-chat__welcome-identity-copy",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        376,
+        244,
+        69,
+        44
+       ],
+       "to": [
+        379,
+        244,
+        62,
+        44
+       ]
+      },
+      {
+       "node": "span.new-session-page__trigger-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        108,
+        461,
+        64,
+        8
+       ],
+       "to": [
+        108,
+        456,
+        136,
+        19
+       ]
+      }
+     ]
+    }
+   ],
+   "navigation": [
+    {
+     "value": 0.00012041522491349482,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-controls",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        512,
+        405,
+        161,
+        32
+       ],
+       "to": [
+        499,
+        405,
+        174,
+        32
+       ]
+      },
+      {
+       "node": "span.chat-controls__inline-select-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        507,
+        417,
+        52,
+        8
+       ],
+       "to": [
+        507,
+        412,
+        65,
+        18
+       ]
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "value": 0.0007774220925816525,
+     "hadRecentInput": true,
+     "sources": [
+      {
+       "node": "div.topnav-shell__content",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        360,
+        17,
+        101,
+        24
+       ],
+       "to": [
+        360,
+        8,
+        101,
+        42
+       ]
+      },
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        256,
+        452,
+        104,
+        26
+       ],
+       "to": [
+        201,
+        452,
+        104,
+        26
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.00024058992320027007,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.topnav-shell__content",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        360,
+        8,
+        101,
+        42
+       ],
+       "to": [
+        360,
+        17,
+        101,
+        24
+       ]
+      },
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        201,
+        452,
+        104,
+        26
+       ],
+       "to": [
+        184,
+        452,
+        104,
+        26
+       ]
+      },
+      {
+       "node": "span.new-session-page__trigger-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        108,
+        456,
+        80,
+        19
+       ],
+       "to": [
+        108,
+        461,
+        64,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.0013926687906152418,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-controls",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        499,
+        405,
+        174,
+        32
+       ],
+       "to": [
+        559,
+        405,
+        114,
+        32
+       ]
+      },
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        184,
+        452,
+        104,
+        26
+       ],
+       "to": [
+        256,
+        452,
+        104,
+        26
+       ]
+      },
+      {
+       "node": "span.new-session-page__trigger-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        108,
+        461,
+        64,
+        8
+       ],
+       "to": [
+        108,
+        456,
+        136,
+        19
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.0005646299265760823,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-controls",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        559,
+        405,
+        114,
+        32
+       ],
+       "to": [
+        499,
+        405,
+        174,
+        32
+       ]
+      },
+      {
+       "node": "span.chat-controls__inline-select-chevron",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        558,
+        415,
+        12,
+        12
+       ],
+       "to": [
+        576,
+        415,
+        12,
+        12
+       ]
+      }
+     ]
+    }
+   ],
+   "controlsBeforeRecovery": {
+    "[data-chat-thinking-select=\"true\"]": {
+     "box": [
+      599,
+      405,
+      74,
+      32
+     ],
+     "text": "Default"
+    },
+    "[data-chat-model-select='true']": {
+     "box": [
+      499,
+      405,
+      96,
+      32
+     ],
+     "text": "Proof deep"
+    }
+   },
+   "controlsAfterRecovery": {
+    "[data-chat-thinking-select=\"true\"]": {
+     "box": [
+      599,
+      405,
+      74,
+      32
+     ],
+     "text": "Default"
+    },
+    "[data-chat-model-select='true']": {
+     "box": [
+      499,
+      405,
+      96,
+      32
+     ],
+     "text": "Proof deep"
+    }
+   },
+   "stopsAfterRecovery": "default,ultra",
+   "shiftsOnPushOnly": [],
+   "controlsAfterPushOnly": {
+    "[data-chat-thinking-select=\"true\"]": {
+     "box": [
+      599,
+      405,
+      74,
+      32
+     ],
+     "text": "Default"
+    },
+    "[data-chat-model-select='true']": {
+     "box": [
+      499,
+      405,
+      96,
+      32
+     ],
+     "text": "Proof deep"
+    }
+   }
+  },
+  {
+   "name": "steady-1280",
+   "navigatedFrom": "/chat/main/proof",
+   "load": [
+    {
+     "value": 0.0003159327787511489,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-controls",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        988,
+        347,
+        114,
+        32
+       ],
+       "to": [
+        946,
+        347,
+        156,
+        32
+       ]
+      },
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        541,
+        394,
+        136,
+        26
+       ],
+       "to": [
+        525,
+        394,
+        104,
+        26
+       ]
+      },
+      {
+       "node": "span.new-session-page__trigger-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        449,
+        398,
+        80,
+        19
+       ],
+       "to": [
+        449,
+        403,
+        64,
+        8
+       ]
+      },
+      {
+       "node": "span.chat-controls__inline-select-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        954,
+        354,
+        75,
+        18
+       ],
+       "to": [
+        954,
+        359,
+        52,
+        8
+       ]
+      },
+      {
+       "node": "span.viewer-avatar__initials",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        22,
+        817,
+        8,
+        13
+       ],
+       "to": [
+        18,
+        817,
+        16,
+        13
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.0015072997149299173,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-trail",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        536,
+        347,
+        636,
+        32
+       ],
+       "to": [
+        556,
+        347,
+        616,
+        32
+       ]
+      },
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        525,
+        394,
+        104,
+        26
+       ],
+       "to": [
+        597,
+        394,
+        104,
+        26
+       ]
+      },
+      {
+       "node": "div.agent-chat__welcome-identity-copy",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        761,
+        186,
+        69,
+        44
+       ],
+       "to": [
+        764,
+        186,
+        62,
+        44
+       ]
+      },
+      {
+       "node": "span.new-session-page__trigger-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        449,
+        403,
+        64,
+        8
+       ],
+       "to": [
+        449,
+        398,
+        136,
+        19
+       ]
+      }
+     ]
+    }
+   ],
+   "navigation": [
+    {
+     "value": 5.122644761029412e-05,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-controls",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        941,
+        347,
+        161,
+        32
+       ],
+       "to": [
+        928,
+        347,
+        174,
+        32
+       ]
+      },
+      {
+       "node": "span.chat-controls__inline-select-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        936,
+        359,
+        52,
+        8
+       ],
+       "to": [
+        936,
+        354,
+        65,
+        18
+       ]
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "value": 0.0001650857364430147,
+     "hadRecentInput": true,
+     "sources": [
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        597,
+        394,
+        104,
+        26
+       ],
+       "to": [
+        541,
+        394,
+        104,
+        26
+       ]
+      }
+     ]
+    },
+    {
+     "value": 5.2871704101562505e-05,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        541,
+        394,
+        104,
+        26
+       ],
+       "to": [
+        525,
+        394,
+        104,
+        26
+       ]
+      },
+      {
+       "node": "span.new-session-page__trigger-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        449,
+        398,
+        80,
+        19
+       ],
+       "to": [
+        449,
+        403,
+        64,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.0003059064977309283,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        525,
+        394,
+        104,
+        26
+       ],
+       "to": [
+        597,
+        394,
+        104,
+        26
+       ]
+      },
+      {
+       "node": "span.new-session-page__trigger-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        449,
+        403,
+        64,
+        8
+       ],
+       "to": [
+        449,
+        398,
+        136,
+        19
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.0002402020622702206,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-controls",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        928,
+        347,
+        174,
+        32
+       ],
+       "to": [
+        988,
+        347,
+        114,
+        32
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.0002402020622702206,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-controls",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        988,
+        347,
+        114,
+        32
+       ],
+       "to": [
+        928,
+        347,
+        174,
+        32
+       ]
+      },
+      {
+       "node": "span.chat-controls__inline-select-chevron",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        987,
+        357,
+        12,
+        12
+       ],
+       "to": [
+        1005,
+        357,
+        12,
+        12
+       ]
+      }
+     ]
+    }
+   ],
+   "controlsBeforeRecovery": {
+    "[data-chat-thinking-select=\"true\"]": {
+     "box": [
+      1028,
+      347,
+      74,
+      32
+     ],
+     "text": "Default"
+    },
+    "[data-chat-model-select='true']": {
+     "box": [
+      928,
+      347,
+      96,
+      32
+     ],
+     "text": "Proof deep"
+    }
+   },
+   "controlsAfterRecovery": {
+    "[data-chat-thinking-select=\"true\"]": {
+     "box": [
+      1028,
+      347,
+      74,
+      32
+     ],
+     "text": "Default"
+    },
+    "[data-chat-model-select='true']": {
+     "box": [
+      928,
+      347,
+      96,
+      32
+     ],
+     "text": "Proof deep"
+    }
+   },
+   "stopsAfterRecovery": "default,ultra",
+   "shiftsOnPushOnly": [],
+   "controlsAfterPushOnly": {
+    "[data-chat-thinking-select=\"true\"]": {
+     "box": [
+      1028,
+      347,
+      74,
+      32
+     ],
+     "text": "Default"
+    },
+    "[data-chat-model-select='true']": {
+     "box": [
+      928,
+      347,
+      96,
+      32
+     ],
+     "text": "Proof deep"
+    }
+   }
+  }
+ ],
+ "7bf3ff8a668": [
+  {
+   "name": "clear-empty-1-after-reload",
+   "note": "saved high",
+   "picker": {
+    "trigger": "High",
+    "stops": "single:default",
+    "shown": "not selected"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "clear-empty-2-after-home",
+   "note": "Home pressed on the slider",
+   "picker": {
+    "trigger": "Default",
+    "stops": "single:default",
+    "shown": "selected"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{}}"
+   }
+  },
+  {
+   "name": "clear-empty-create",
+   "create": {
+    "agentId": "main"
+   }
+  },
+  {
+   "name": "clear-excluded-1-after-reload",
+   "note": "saved high",
+   "picker": {
+    "trigger": "High",
+    "stops": "single:default",
+    "shown": "not selected"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "clear-excluded-2-after-home",
+   "note": "Home pressed on the slider",
+   "picker": {
+    "trigger": "Low",
+    "stops": "low,medium",
+    "shown": "Default (Low)"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{}}"
+   }
+  },
+  {
+   "name": "clear-excluded-create",
+   "create": {
+    "agentId": "main"
+   }
+  },
+  {
+   "name": "clear-high-1-after-reload",
+   "note": "saved high",
+   "picker": {
+    "trigger": "High",
+    "stops": "default,low,medium,high",
+    "shown": "High"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "clear-high-2-after-home",
+   "note": "Home pressed on the slider",
+   "picker": {
+    "trigger": "Low",
+    "stops": "low,medium,high",
+    "shown": "Default (Low)"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{}}"
+   }
+  },
+  {
+   "name": "clear-high-create",
+   "create": {
+    "agentId": "main"
+   }
+  },
+  {
+   "name": "clear-noshared-1-after-reload",
+   "note": "saved high",
+   "picker": {
+    "trigger": "High",
+    "stops": "single:default",
+    "shown": "not selected"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "clear-noshared-2-after-home",
+   "note": "Home pressed on the slider",
+   "picker": {
+    "trigger": "Default",
+    "stops": "single:default",
+    "shown": "selected"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{}}"
+   }
+  },
+  {
+   "name": "clear-noshared-create",
+   "create": {
+    "agentId": "main"
+   }
+  },
+  {
+   "name": "clear-off-1-after-reload",
+   "note": "saved off",
+   "picker": {
+    "trigger": "Off",
+    "stops": "single:default",
+    "shown": "not selected"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"off\"}}}"
+   }
+  },
+  {
+   "name": "clear-off-2-after-home",
+   "note": "Home pressed on the slider",
+   "picker": {
+    "trigger": "Low",
+    "stops": "low,medium,high",
+    "shown": "Default (Low)"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{}}"
+   }
+  },
+  {
+   "name": "clear-off-create",
+   "create": {
+    "agentId": "main"
+   }
+  },
+  {
+   "name": "explicit-1-ultra",
+   "note": "explicit model, Ultra chosen",
+   "picker": {
+    "trigger": "Ultra",
+    "stops": "low,medium,ultra",
+    "shown": "Ultra"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"model\":\"proof/deep2\",\"thinkingLevel\":\"ultra\"}}}"
+   }
+  },
+  {
+   "name": "explicit-2-after-home",
+   "note": "Home pressed",
+   "picker": {
+    "trigger": "Low",
+    "stops": "low,medium,ultra",
+    "shown": "Low"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"model\":\"proof/deep2\",\"thinkingLevel\":\"low\"}}}"
+   }
+  },
+  {
+   "name": "explicit-create",
+   "create": {
+    "agentId": "main",
+    "model": "proof/deep2",
+    "thinkingLevel": "low"
+   }
+  },
+  {
+   "name": "nonreasoning",
+   "note": "non-reasoning row",
+   "picker": {
+    "trigger": "Default",
+    "stops": "default,ultra",
+    "shown": "Default"
+   },
+   "preference": {}
+  },
+  {
+   "name": "recovery-1-starting",
+   "note": "models.list fails, placeholder roster",
+   "picker": {
+    "trigger": "Default",
+    "stops": "default,ultra",
+    "shown": "Default"
+   },
+   "preference": {}
+  },
+  {
+   "name": "recovery-2-recovered",
+   "note": "same tab, catalog answered",
+   "picker": {
+    "trigger": "Low",
+    "stops": "low,medium,high",
+    "shown": "Default (Low)"
+   },
+   "preference": {}
+  },
+  {
+   "name": "recovery-3-picked",
+   "note": "Medium picked",
+   "picker": {
+    "trigger": "Medium",
+    "stops": "default,low,medium,high",
+    "shown": "Medium"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"medium\"}}}"
+   }
+  },
+  {
+   "name": "recovery-4-reloaded",
+   "note": "after reload",
+   "picker": {
+    "trigger": "Medium",
+    "stops": "default,low,medium,high",
+    "shown": "Medium"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"medium\"}}}"
+   }
+  },
+  {
+   "name": "recovery-create",
+   "create": {
+    "agentId": "main",
+    "thinkingLevel": "medium"
+   }
+  },
+  {
+   "name": "runtime-codex",
+   "note": "roster runtime codex",
+   "picker": {
+    "trigger": "Default",
+    "stops": "default,ultra",
+    "shown": "Default"
+   },
+   "preference": {}
+  },
+  {
+   "name": "runtime-openclaw",
+   "note": "roster runtime openclaw",
+   "picker": {
+    "trigger": "Default",
+    "stops": "default,ultra",
+    "shown": "Default"
+   },
+   "preference": {}
+  },
+  {
+   "name": "layout-400",
+   "navigatedFrom": "/chat/main/proof",
+   "load": [
+    {
+     "value": 0.04710045415224914,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.new-session-page__draft",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        0,
+        664,
+        400,
+        186
+       ],
+       "to": [
+        0,
+        626,
+        400,
+        224
+       ]
+      },
+      {
+       "node": "div.agent-chat__welcome-identity",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        0,
+        304,
+        400,
+        112
+       ],
+       "to": [
+        0,
+        285,
+        400,
+        112
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.0666239186851211,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.new-session-page__draft",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        0,
+        626,
+        400,
+        224
+       ],
+       "to": [
+        0,
+        664,
+        400,
+        186
+       ]
+      },
+      {
+       "node": "div.agent-chat__welcome-identity",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        0,
+        285,
+        400,
+        112
+       ],
+       "to": [
+        0,
+        304,
+        400,
+        112
+       ]
+      }
+     ]
+    }
+   ],
+   "navigation": [
+    {
+     "value": 0.001168007785467128,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "summary.chat-controls__inline-select-trigger.chat-controls__model-trigger",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        184,
+        795,
+        73,
+        44
+       ],
+       "to": [
+        126,
+        795,
+        132,
+        44
+       ]
+      },
+      {
+       "node": "span.chat-controls__inline-select-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        128,
+        813,
+        52,
+        8
+       ],
+       "to": [
+        128,
+        808,
+        111,
+        18
+       ]
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "value": 0.0011772151816608995,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "summary.chat-controls__inline-select-trigger.chat-controls__model-trigger",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        126,
+        795,
+        132,
+        44
+       ],
+       "to": [
+        153,
+        795,
+        104,
+        44
+       ]
+      },
+      {
+       "node": "svg.[object.SVGAnimatedString]",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        193,
+        675,
+        14,
+        14
+       ],
+       "to": [
+        137,
+        675,
+        14,
+        14
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.0013808654844290657,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "summary.chat-controls__inline-select-trigger.chat-controls__model-trigger",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        153,
+        795,
+        104,
+        44
+       ],
+       "to": [
+        184,
+        795,
+        73,
+        44
+       ]
+      },
+      {
+       "node": "svg.[object.SVGAnimatedString]",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        137,
+        675,
+        14,
+        14
+       ],
+       "to": [
+        57,
+        675,
+        14,
+        14
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.00018391955017301037,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "svg.[object.SVGAnimatedString]",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        57,
+        675,
+        14,
+        14
+       ],
+       "to": [
+        193,
+        675,
+        14,
+        14
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.00016775951557093427,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "summary.chat-controls__inline-select-trigger.chat-controls__model-trigger",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        184,
+        795,
+        73,
+        44
+       ],
+       "to": [
+        171,
+        795,
+        86,
+        44
+       ]
+      },
+      {
+       "node": "span.chat-controls__inline-select-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        173,
+        813,
+        52,
+        8
+       ],
+       "to": [
+        173,
+        808,
+        65,
+        18
+       ]
+      }
+     ]
+    }
+   ],
+   "controlsBeforeRecovery": {
+    "[data-chat-thinking-select=\"true\"]": {
+     "box": [
+      257,
+      795,
+      44,
+      44
+     ],
+     "text": "Default"
+    },
+    "[data-chat-model-select='true']": {
+     "box": [
+      126,
+      795,
+      132,
+      44
+     ],
+     "text": "Models unavailable"
+    }
+   },
+   "controlsAfterRecovery": {
+    "[data-chat-thinking-select=\"true\"]": {
+     "box": [
+      257,
+      795,
+      44,
+      44
+     ],
+     "text": "Low"
+    },
+    "[data-chat-model-select='true']": {
+     "box": [
+      171,
+      795,
+      86,
+      44
+     ],
+     "text": "Proof deep"
+    }
+   },
+   "stopsAfterRecovery": "low,medium,high",
+   "shiftsOnPushOnly": [],
+   "controlsAfterPushOnly": {
+    "[data-chat-thinking-select=\"true\"]": {
+     "box": [
+      257,
+      795,
+      44,
+      44
+     ],
+     "text": "Default"
+    },
+    "[data-chat-model-select='true']": {
+     "box": [
+      126,
+      795,
+      132,
+      44
+     ],
+     "text": "Models unavailable"
+    }
+   }
+  },
+  {
+   "name": "layout-820",
+   "navigatedFrom": "/chat/main/proof",
+   "load": [
+    {
+     "value": 0.0012167811629673392,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-controls",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        559,
+        405,
+        114,
+        32
+       ],
+       "to": [
+        494,
+        405,
+        179,
+        32
+       ]
+      },
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        201,
+        452,
+        136,
+        26
+       ],
+       "to": [
+        184,
+        452,
+        104,
+        26
+       ]
+      },
+      {
+       "node": "span.new-session-page__trigger-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        108,
+        456,
+        80,
+        19
+       ],
+       "to": [
+        108,
+        461,
+        64,
+        8
+       ]
+      },
+      {
+       "node": "span.chat-controls__inline-select-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        502,
+        412,
+        75,
+        18
+       ],
+       "to": [
+        502,
+        417,
+        52,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.0032024607561819563,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-trail",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        195,
+        405,
+        548,
+        32
+       ],
+       "to": [
+        215,
+        405,
+        528,
+        32
+       ]
+      },
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        184,
+        452,
+        104,
+        26
+       ],
+       "to": [
+        256,
+        452,
+        104,
+        26
+       ]
+      },
+      {
+       "node": "div.agent-chat__welcome-identity-copy",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        376,
+        244,
+        69,
+        44
+       ],
+       "to": [
+        379,
+        244,
+        62,
+        44
+       ]
+      },
+      {
+       "node": "span.new-session-page__trigger-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        108,
+        461,
+        64,
+        8
+       ],
+       "to": [
+        108,
+        456,
+        136,
+        19
+       ]
+      }
+     ]
+    }
+   ],
+   "navigation": [
+    {
+     "value": 0.00036195797113680475,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-controls",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        494,
+        405,
+        179,
+        32
+       ],
+       "to": [
+        531,
+        405,
+        142,
+        32
+       ]
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "value": 0.001201300900919909,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-controls",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        531,
+        405,
+        142,
+        32
+       ],
+       "to": [
+        559,
+        405,
+        114,
+        32
+       ]
+      },
+      {
+       "node": "div.topnav-shell__content",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        360,
+        17,
+        101,
+        24
+       ],
+       "to": [
+        360,
+        8,
+        101,
+        42
+       ]
+      },
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        256,
+        452,
+        104,
+        26
+       ],
+       "to": [
+        201,
+        452,
+        104,
+        26
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.0015877187948350074,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-controls",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        559,
+        405,
+        114,
+        32
+       ],
+       "to": [
+        494,
+        405,
+        179,
+        32
+       ]
+      },
+      {
+       "node": "div.topnav-shell__content",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        360,
+        8,
+        101,
+        42
+       ],
+       "to": [
+        360,
+        17,
+        101,
+        24
+       ]
+      },
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        201,
+        452,
+        104,
+        26
+       ],
+       "to": [
+        184,
+        452,
+        104,
+        26
+       ]
+      },
+      {
+       "node": "span.new-session-page__trigger-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        108,
+        456,
+        80,
+        19
+       ],
+       "to": [
+        108,
+        461,
+        64,
+        8
+       ]
+      },
+      {
+       "node": "span.chat-controls__inline-select-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        502,
+        412,
+        75,
+        18
+       ],
+       "to": [
+        502,
+        417,
+        52,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.0007190777702759727,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        184,
+        452,
+        104,
+        26
+       ],
+       "to": [
+        256,
+        452,
+        104,
+        26
+       ]
+      },
+      {
+       "node": "span.new-session-page__trigger-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        108,
+        461,
+        64,
+        8
+       ],
+       "to": [
+        108,
+        456,
+        136,
+        19
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.0001328719723183391,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-controls",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        494,
+        405,
+        179,
+        32
+       ],
+       "to": [
+        481,
+        405,
+        192,
+        32
+       ]
+      },
+      {
+       "node": "span.chat-controls__inline-select-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        489,
+        417,
+        52,
+        8
+       ],
+       "to": [
+        489,
+        412,
+        65,
+        18
+       ]
+      }
+     ]
+    }
+   ],
+   "controlsBeforeRecovery": {
+    "[data-chat-thinking-select=\"true\"]": null,
+    "[data-chat-model-select='true']": {
+     "box": [
+      531,
+      405,
+      142,
+      32
+     ],
+     "text": "Models unavailable"
+    }
+   },
+   "controlsAfterRecovery": {
+    "[data-chat-thinking-select=\"true\"]": {
+     "box": [
+      581,
+      405,
+      92,
+      32
+     ],
+     "text": "Low"
+    },
+    "[data-chat-model-select='true']": {
+     "box": [
+      481,
+      405,
+      96,
+      32
+     ],
+     "text": "Proof deep"
+    }
+   },
+   "stopsAfterRecovery": "low,medium,high",
+   "shiftsOnPushOnly": [],
+   "controlsAfterPushOnly": {
+    "[data-chat-thinking-select=\"true\"]": null,
+    "[data-chat-model-select='true']": {
+     "box": [
+      531,
+      405,
+      142,
+      32
+     ],
+     "text": "Models unavailable"
+    }
+   }
+  },
+  {
+   "name": "layout-1280",
+   "navigatedFrom": "/chat/main/proof",
+   "load": [
+    {
+     "value": 0.0005267734303193934,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-controls",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        988,
+        347,
+        114,
+        32
+       ],
+       "to": [
+        923,
+        347,
+        179,
+        32
+       ]
+      },
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        541,
+        394,
+        136,
+        26
+       ],
+       "to": [
+        525,
+        394,
+        104,
+        26
+       ]
+      },
+      {
+       "node": "span.new-session-page__trigger-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        449,
+        398,
+        80,
+        19
+       ],
+       "to": [
+        449,
+        403,
+        64,
+        8
+       ]
+      },
+      {
+       "node": "span.chat-controls__inline-select-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        931,
+        354,
+        75,
+        18
+       ],
+       "to": [
+        931,
+        359,
+        52,
+        8
+       ]
+      },
+      {
+       "node": "span.viewer-avatar__initials",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        22,
+        817,
+        8,
+        13
+       ],
+       "to": [
+        18,
+        817,
+        16,
+        13
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.0015072997149299173,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-trail",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        536,
+        347,
+        636,
+        32
+       ],
+       "to": [
+        556,
+        347,
+        616,
+        32
+       ]
+      },
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        525,
+        394,
+        104,
+        26
+       ],
+       "to": [
+        597,
+        394,
+        104,
+        26
+       ]
+      },
+      {
+       "node": "div.agent-chat__welcome-identity-copy",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        761,
+        186,
+        69,
+        44
+       ],
+       "to": [
+        764,
+        186,
+        62,
+        44
+       ]
+      },
+      {
+       "node": "span.new-session-page__trigger-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        449,
+        403,
+        64,
+        8
+       ],
+       "to": [
+        449,
+        398,
+        136,
+        19
+       ]
+      }
+     ]
+    }
+   ],
+   "navigation": [
+    {
+     "value": 0.00015398236443014705,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-controls",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        923,
+        347,
+        179,
+        32
+       ],
+       "to": [
+        961,
+        347,
+        142,
+        32
+       ]
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "value": 0.00034414026596966914,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-controls",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        961,
+        347,
+        142,
+        32
+       ],
+       "to": [
+        988,
+        347,
+        114,
+        32
+       ]
+      },
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        597,
+        394,
+        104,
+        26
+       ],
+       "to": [
+        541,
+        394,
+        104,
+        26
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.00047865492876838237,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-controls",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        988,
+        347,
+        114,
+        32
+       ],
+       "to": [
+        923,
+        347,
+        179,
+        32
+       ]
+      },
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        541,
+        394,
+        104,
+        26
+       ],
+       "to": [
+        525,
+        394,
+        104,
+        26
+       ]
+      },
+      {
+       "node": "span.new-session-page__trigger-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        449,
+        398,
+        80,
+        19
+       ],
+       "to": [
+        449,
+        403,
+        64,
+        8
+       ]
+      },
+      {
+       "node": "span.chat-controls__inline-select-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        931,
+        354,
+        75,
+        18
+       ],
+       "to": [
+        931,
+        359,
+        52,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.0003059064977309283,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        525,
+        394,
+        104,
+        26
+       ],
+       "to": [
+        597,
+        394,
+        104,
+        26
+       ]
+      },
+      {
+       "node": "span.new-session-page__trigger-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        449,
+        403,
+        64,
+        8
+       ],
+       "to": [
+        449,
+        398,
+        136,
+        19
+       ]
+      }
+     ]
+    },
+    {
+     "value": 5.652573529411765e-05,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-controls",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        923,
+        347,
+        179,
+        32
+       ],
+       "to": [
+        910,
+        347,
+        192,
+        32
+       ]
+      },
+      {
+       "node": "span.chat-controls__inline-select-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        918,
+        359,
+        52,
+        8
+       ],
+       "to": [
+        918,
+        354,
+        65,
+        18
+       ]
+      }
+     ]
+    }
+   ],
+   "controlsBeforeRecovery": {
+    "[data-chat-thinking-select=\"true\"]": null,
+    "[data-chat-model-select='true']": {
+     "box": [
+      961,
+      347,
+      142,
+      32
+     ],
+     "text": "Models unavailable"
+    }
+   },
+   "controlsAfterRecovery": {
+    "[data-chat-thinking-select=\"true\"]": {
+     "box": [
+      1010,
+      347,
+      92,
+      32
+     ],
+     "text": "Low"
+    },
+    "[data-chat-model-select='true']": {
+     "box": [
+      910,
+      347,
+      96,
+      32
+     ],
+     "text": "Proof deep"
+    }
+   },
+   "stopsAfterRecovery": "low,medium,high",
+   "shiftsOnPushOnly": [],
+   "controlsAfterPushOnly": {
+    "[data-chat-thinking-select=\"true\"]": null,
+    "[data-chat-model-select='true']": {
+     "box": [
+      961,
+      347,
+      142,
+      32
+     ],
+     "text": "Models unavailable"
+    }
+   }
+  },
+  {
+   "name": "steady-400",
+   "navigatedFrom": "/chat/main/proof",
+   "load": [
+    {
+     "value": 0.04710045415224914,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.new-session-page__draft",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        0,
+        664,
+        400,
+        186
+       ],
+       "to": [
+        0,
+        626,
+        400,
+        224
+       ]
+      },
+      {
+       "node": "div.agent-chat__welcome-identity",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        0,
+        304,
+        400,
+        112
+       ],
+       "to": [
+        0,
+        285,
+        400,
+        112
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.00018391955017301037,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "svg.[object.SVGAnimatedString]",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        57,
+        637,
+        14,
+        14
+       ],
+       "to": [
+        193,
+        637,
+        14,
+        14
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.029150843425605536,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.new-session-page__draft",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        0,
+        626,
+        400,
+        224
+       ],
+       "to": [
+        0,
+        664,
+        400,
+        186
+       ]
+      },
+      {
+       "node": "div.agent-chat__welcome-identity",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        0,
+        285,
+        400,
+        112
+       ],
+       "to": [
+        0,
+        304,
+        400,
+        112
+       ]
+      }
+     ]
+    }
+   ],
+   "navigation": [
+    {
+     "value": 0.00016775951557093427,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "summary.chat-controls__inline-select-trigger.chat-controls__model-trigger",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        184,
+        795,
+        73,
+        44
+       ],
+       "to": [
+        171,
+        795,
+        86,
+        44
+       ]
+      },
+      {
+       "node": "span.chat-controls__inline-select-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        173,
+        813,
+        52,
+        8
+       ],
+       "to": [
+        173,
+        808,
+        65,
+        18
+       ]
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "value": 7.496237024221452e-05,
+     "hadRecentInput": true,
+     "sources": [
+      {
+       "node": "svg.[object.SVGAnimatedString]",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        193,
+        675,
+        14,
+        14
+       ],
+       "to": [
+        137,
+        675,
+        14,
+        14
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.00010895717993079583,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "svg.[object.SVGAnimatedString]",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        137,
+        675,
+        14,
+        14
+       ],
+       "to": [
+        57,
+        675,
+        14,
+        14
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.002330898788927336,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "summary.chat-controls__inline-select-trigger.chat-controls__model-trigger",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        171,
+        795,
+        86,
+        44
+       ],
+       "to": [
+        153,
+        795,
+        104,
+        44
+       ]
+      },
+      {
+       "node": "svg.[object.SVGAnimatedString]",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        57,
+        675,
+        14,
+        14
+       ],
+       "to": [
+        193,
+        675,
+        14,
+        14
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.0003268473183391003,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "summary.chat-controls__inline-select-trigger.chat-controls__model-trigger",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        153,
+        795,
+        104,
+        44
+       ],
+       "to": [
+        171,
+        795,
+        86,
+        44
+       ]
+      },
+      {
+       "node": "span.oc-menu-heading__value.chat-controls__effort-value",
+       "isOrInsideEffort": true,
+       "containsEffort": false,
+       "from": [
+        331,
+        682,
+        41,
+        15
+       ],
+       "to": [
+        326,
+        682,
+        46,
+        15
+       ]
+      }
+     ]
+    }
+   ],
+   "controlsBeforeRecovery": {
+    "[data-chat-thinking-select=\"true\"]": {
+     "box": [
+      257,
+      795,
+      44,
+      44
+     ],
+     "text": "Default"
+    },
+    "[data-chat-model-select='true']": {
+     "box": [
+      171,
+      795,
+      86,
+      44
+     ],
+     "text": "Proof deep"
+    }
+   },
+   "controlsAfterRecovery": {
+    "[data-chat-thinking-select=\"true\"]": {
+     "box": [
+      257,
+      795,
+      44,
+      44
+     ],
+     "text": "Medium"
+    },
+    "[data-chat-model-select='true']": {
+     "box": [
+      171,
+      795,
+      86,
+      44
+     ],
+     "text": "Proof deep"
+    }
+   },
+   "stopsAfterRecovery": "low,medium,high",
+   "shiftsOnPushOnly": [],
+   "controlsAfterPushOnly": {
+    "[data-chat-thinking-select=\"true\"]": {
+     "box": [
+      257,
+      795,
+      44,
+      44
+     ],
+     "text": "Default"
+    },
+    "[data-chat-model-select='true']": {
+     "box": [
+      171,
+      795,
+      86,
+      44
+     ],
+     "text": "Proof deep"
+    }
+   }
+  },
+  {
+   "name": "steady-820",
+   "navigatedFrom": "/chat/main/proof",
+   "load": [
+    {
+     "value": 0.0012167811629673392,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-controls",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        559,
+        405,
+        114,
+        32
+       ],
+       "to": [
+        494,
+        405,
+        179,
+        32
+       ]
+      },
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        201,
+        452,
+        136,
+        26
+       ],
+       "to": [
+        184,
+        452,
+        104,
+        26
+       ]
+      },
+      {
+       "node": "span.new-session-page__trigger-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        108,
+        456,
+        80,
+        19
+       ],
+       "to": [
+        108,
+        461,
+        64,
+        8
+       ]
+      },
+      {
+       "node": "span.chat-controls__inline-select-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        502,
+        412,
+        75,
+        18
+       ],
+       "to": [
+        502,
+        417,
+        52,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.0032024607561819563,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-trail",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        195,
+        405,
+        548,
+        32
+       ],
+       "to": [
+        215,
+        405,
+        528,
+        32
+       ]
+      },
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        184,
+        452,
+        104,
+        26
+       ],
+       "to": [
+        256,
+        452,
+        104,
+        26
+       ]
+      },
+      {
+       "node": "div.agent-chat__welcome-identity-copy",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        376,
+        244,
+        69,
+        44
+       ],
+       "to": [
+        379,
+        244,
+        62,
+        44
+       ]
+      },
+      {
+       "node": "span.new-session-page__trigger-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        108,
+        461,
+        64,
+        8
+       ],
+       "to": [
+        108,
+        456,
+        136,
+        19
+       ]
+      }
+     ]
+    }
+   ],
+   "navigation": [
+    {
+     "value": 0.0001328719723183391,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-controls",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        494,
+        405,
+        179,
+        32
+       ],
+       "to": [
+        481,
+        405,
+        192,
+        32
+       ]
+      },
+      {
+       "node": "span.chat-controls__inline-select-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        489,
+        417,
+        52,
+        8
+       ],
+       "to": [
+        489,
+        412,
+        65,
+        18
+       ]
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "value": 0.0007774220925816525,
+     "hadRecentInput": true,
+     "sources": [
+      {
+       "node": "div.topnav-shell__content",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        360,
+        17,
+        101,
+        24
+       ],
+       "to": [
+        360,
+        8,
+        101,
+        42
+       ]
+      },
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        256,
+        452,
+        104,
+        26
+       ],
+       "to": [
+        201,
+        452,
+        104,
+        26
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.00024058992320027007,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.topnav-shell__content",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        360,
+        8,
+        101,
+        42
+       ],
+       "to": [
+        360,
+        17,
+        101,
+        24
+       ]
+      },
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        201,
+        452,
+        104,
+        26
+       ],
+       "to": [
+        184,
+        452,
+        104,
+        26
+       ]
+      },
+      {
+       "node": "span.new-session-page__trigger-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        108,
+        456,
+        80,
+        19
+       ],
+       "to": [
+        108,
+        461,
+        64,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.0008025507954257744,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        184,
+        452,
+        104,
+        26
+       ],
+       "to": [
+        256,
+        452,
+        104,
+        26
+       ]
+      },
+      {
+       "node": "span.new-session-page__trigger-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        108,
+        461,
+        64,
+        8
+       ],
+       "to": [
+        108,
+        456,
+        136,
+        19
+       ]
+      },
+      {
+       "node": "span.oc-menu-heading__value.chat-controls__effort-value",
+       "isOrInsideEffort": true,
+       "containsEffort": false,
+       "from": [
+        620,
+        339,
+        41,
+        15
+       ],
+       "to": [
+        615,
+        339,
+        46,
+        15
+       ]
+      }
+     ]
+    }
+   ],
+   "controlsBeforeRecovery": {
+    "[data-chat-thinking-select=\"true\"]": {
+     "box": [
+      581,
+      405,
+      92,
+      32
+     ],
+     "text": "Default"
+    },
+    "[data-chat-model-select='true']": {
+     "box": [
+      481,
+      405,
+      96,
+      32
+     ],
+     "text": "Proof deep"
+    }
+   },
+   "controlsAfterRecovery": {
+    "[data-chat-thinking-select=\"true\"]": {
+     "box": [
+      581,
+      405,
+      92,
+      32
+     ],
+     "text": "Medium"
+    },
+    "[data-chat-model-select='true']": {
+     "box": [
+      481,
+      405,
+      96,
+      32
+     ],
+     "text": "Proof deep"
+    }
+   },
+   "stopsAfterRecovery": "low,medium,high",
+   "shiftsOnPushOnly": [],
+   "controlsAfterPushOnly": {
+    "[data-chat-thinking-select=\"true\"]": {
+     "box": [
+      581,
+      405,
+      92,
+      32
+     ],
+     "text": "Default"
+    },
+    "[data-chat-model-select='true']": {
+     "box": [
+      481,
+      405,
+      96,
+      32
+     ],
+     "text": "Proof deep"
+    }
+   }
+  },
+  {
+   "name": "steady-1280",
+   "navigatedFrom": "/chat/main/proof",
+   "load": [
+    {
+     "value": 0.0005267734303193934,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-controls",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        988,
+        347,
+        114,
+        32
+       ],
+       "to": [
+        923,
+        347,
+        179,
+        32
+       ]
+      },
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        541,
+        394,
+        136,
+        26
+       ],
+       "to": [
+        525,
+        394,
+        104,
+        26
+       ]
+      },
+      {
+       "node": "span.new-session-page__trigger-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        449,
+        398,
+        80,
+        19
+       ],
+       "to": [
+        449,
+        403,
+        64,
+        8
+       ]
+      },
+      {
+       "node": "span.chat-controls__inline-select-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        931,
+        354,
+        75,
+        18
+       ],
+       "to": [
+        931,
+        359,
+        52,
+        8
+       ]
+      },
+      {
+       "node": "span.viewer-avatar__initials",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        22,
+        817,
+        8,
+        13
+       ],
+       "to": [
+        18,
+        817,
+        16,
+        13
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.0015072997149299173,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-trail",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        536,
+        347,
+        636,
+        32
+       ],
+       "to": [
+        556,
+        347,
+        616,
+        32
+       ]
+      },
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        525,
+        394,
+        104,
+        26
+       ],
+       "to": [
+        597,
+        394,
+        104,
+        26
+       ]
+      },
+      {
+       "node": "div.agent-chat__welcome-identity-copy",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        761,
+        186,
+        69,
+        44
+       ],
+       "to": [
+        764,
+        186,
+        62,
+        44
+       ]
+      },
+      {
+       "node": "span.new-session-page__trigger-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        449,
+        403,
+        64,
+        8
+       ],
+       "to": [
+        449,
+        398,
+        136,
+        19
+       ]
+      }
+     ]
+    }
+   ],
+   "navigation": [
+    {
+     "value": 5.652573529411765e-05,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-controls",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        923,
+        347,
+        179,
+        32
+       ],
+       "to": [
+        910,
+        347,
+        192,
+        32
+       ]
+      },
+      {
+       "node": "span.chat-controls__inline-select-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        918,
+        359,
+        52,
+        8
+       ],
+       "to": [
+        918,
+        354,
+        65,
+        18
+       ]
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "value": 0.0001650857364430147,
+     "hadRecentInput": true,
+     "sources": [
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        597,
+        394,
+        104,
+        26
+       ],
+       "to": [
+        541,
+        394,
+        104,
+        26
+       ]
+      }
+     ]
+    },
+    {
+     "value": 5.2871704101562505e-05,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        541,
+        394,
+        104,
+        26
+       ],
+       "to": [
+        525,
+        394,
+        104,
+        26
+       ]
+      },
+      {
+       "node": "span.new-session-page__trigger-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        449,
+        398,
+        80,
+        19
+       ],
+       "to": [
+        449,
+        403,
+        64,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.0006775760426240809,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-controls",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        910,
+        347,
+        192,
+        32
+       ],
+       "to": [
+        988,
+        347,
+        114,
+        32
+       ]
+      },
+      {
+       "node": "span.new-session-page__select.new-session-page__select--project",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        525,
+        394,
+        104,
+        26
+       ],
+       "to": [
+        597,
+        394,
+        104,
+        26
+       ]
+      },
+      {
+       "node": "span.new-session-page__trigger-label",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        449,
+        403,
+        64,
+        8
+       ],
+       "to": [
+        449,
+        398,
+        136,
+        19
+       ]
+      }
+     ]
+    },
+    {
+     "value": 0.0003443933823529412,
+     "hadRecentInput": false,
+     "sources": [
+      {
+       "node": "div.agent-chat__composer-controls",
+       "isOrInsideEffort": false,
+       "containsEffort": true,
+       "from": [
+        988,
+        347,
+        114,
+        32
+       ],
+       "to": [
+        910,
+        347,
+        192,
+        32
+       ]
+      },
+      {
+       "node": "span.chat-controls__inline-select-chevron",
+       "isOrInsideEffort": false,
+       "containsEffort": false,
+       "from": [
+        969,
+        357,
+        12,
+        12
+       ],
+       "to": [
+        987,
+        357,
+        12,
+        12
+       ]
+      }
+     ]
+    }
+   ],
+   "controlsBeforeRecovery": {
+    "[data-chat-thinking-select=\"true\"]": {
+     "box": [
+      1010,
+      347,
+      92,
+      32
+     ],
+     "text": "Default"
+    },
+    "[data-chat-model-select='true']": {
+     "box": [
+      910,
+      347,
+      96,
+      32
+     ],
+     "text": "Proof deep"
+    }
+   },
+   "controlsAfterRecovery": {
+    "[data-chat-thinking-select=\"true\"]": {
+     "box": [
+      1010,
+      347,
+      92,
+      32
+     ],
+     "text": "Medium"
+    },
+    "[data-chat-model-select='true']": {
+     "box": [
+      910,
+      347,
+      96,
+      32
+     ],
+     "text": "Proof deep"
+    }
+   },
+   "stopsAfterRecovery": "low,medium,high",
+   "shiftsOnPushOnly": [],
+   "controlsAfterPushOnly": {
+    "[data-chat-thinking-select=\"true\"]": {
+     "box": [
+      1010,
+      347,
+      92,
+      32
+     ],
+     "text": "Default"
+    },
+    "[data-chat-model-select='true']": {
+     "box": [
+      910,
+      347,
+      96,
+      32
+     ],
+     "text": "Proof deep"
+    }
+   }
+  }
+ ]
+}
