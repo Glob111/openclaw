@@ -1,0 +1,559 @@
+{
+ "merge base c0c9ec385e1": [
+  {
+   "name": "clear-empty-1-after-reload",
+   "note": "saved high",
+   "picker": {
+    "trigger": "High",
+    "stops": "single:default",
+    "shown": "not selected"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "clear-empty-2-after-home",
+   "note": "Home pressed on the slider",
+   "picker": {
+    "trigger": "Default",
+    "stops": "single:default",
+    "shown": "selected"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{}}"
+   }
+  },
+  {
+   "name": "clear-empty-create",
+   "create": {
+    "agentId": "main"
+   }
+  },
+  {
+   "name": "clear-excluded-1-after-reload",
+   "note": "saved high",
+   "picker": {
+    "trigger": "High",
+    "stops": "single:default",
+    "shown": "not selected"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "clear-excluded-2-after-home",
+   "note": "Home pressed on the slider",
+   "picker": {
+    "trigger": "Default",
+    "stops": "single:default",
+    "shown": "selected"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{}}"
+   }
+  },
+  {
+   "name": "clear-excluded-create",
+   "create": {
+    "agentId": "main"
+   }
+  },
+  {
+   "name": "clear-high-1-after-reload",
+   "note": "saved high",
+   "picker": {
+    "trigger": "High",
+    "stops": "single:default",
+    "shown": "not selected"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "clear-high-2-after-home",
+   "note": "Home pressed on the slider",
+   "picker": {
+    "trigger": "Default",
+    "stops": "single:default",
+    "shown": "selected"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{}}"
+   }
+  },
+  {
+   "name": "clear-high-create",
+   "create": {
+    "agentId": "main"
+   }
+  },
+  {
+   "name": "clear-noshared-1-after-reload",
+   "note": "saved high",
+   "picker": {
+    "trigger": "High",
+    "stops": "single:default",
+    "shown": "not selected"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "clear-noshared-2-after-home",
+   "note": "Home pressed on the slider",
+   "picker": {
+    "trigger": "Default",
+    "stops": "single:default",
+    "shown": "selected"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{}}"
+   }
+  },
+  {
+   "name": "clear-noshared-create",
+   "create": {
+    "agentId": "main"
+   }
+  },
+  {
+   "name": "clear-off-1-after-reload",
+   "note": "saved off",
+   "picker": {
+    "trigger": "Off",
+    "stops": "single:default",
+    "shown": "not selected"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"off\"}}}"
+   }
+  },
+  {
+   "name": "clear-off-2-after-home",
+   "note": "Home pressed on the slider",
+   "picker": {
+    "trigger": "Default",
+    "stops": "single:default",
+    "shown": "selected"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{}}"
+   }
+  },
+  {
+   "name": "clear-off-create",
+   "create": {
+    "agentId": "main"
+   }
+  },
+  {
+   "name": "explicit-1-ultra",
+   "note": "explicit model, Ultra chosen",
+   "picker": {
+    "trigger": "Ultra",
+    "stops": "low,medium,ultra",
+    "shown": "Ultra"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"model\":\"proof/deep2\",\"thinkingLevel\":\"ultra\"}}}"
+   }
+  },
+  {
+   "name": "explicit-2-after-home",
+   "note": "Home pressed",
+   "picker": {
+    "trigger": "Low",
+    "stops": "low,medium,ultra",
+    "shown": "Low"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"model\":\"proof/deep2\",\"thinkingLevel\":\"low\"}}}"
+   }
+  },
+  {
+   "name": "explicit-create",
+   "create": {
+    "agentId": "main",
+    "model": "proof/deep2",
+    "thinkingLevel": "low"
+   }
+  },
+  {
+   "name": "layout-1280",
+   "layoutShiftOnLoad": 0.0018,
+   "layoutShiftOnRecovery": 0.0001
+  },
+  {
+   "name": "layout-400",
+   "layoutShiftOnLoad": 0.068,
+   "layoutShiftOnRecovery": 0
+  },
+  {
+   "name": "layout-820",
+   "layoutShiftOnLoad": 0.0039,
+   "layoutShiftOnRecovery": 0.0002
+  },
+  {
+   "name": "nonreasoning",
+   "note": "non-reasoning row",
+   "picker": {
+    "trigger": "Default",
+    "stops": "default,ultra",
+    "shown": "Default"
+   },
+   "preference": {}
+  },
+  {
+   "name": "recovery-1-starting",
+   "note": "models.list fails, placeholder roster",
+   "picker": {
+    "trigger": "Default",
+    "stops": "default,ultra",
+    "shown": "Default"
+   },
+   "preference": {}
+  },
+  {
+   "name": "recovery-2-recovered",
+   "note": "same tab, catalog answered",
+   "picker": {
+    "trigger": "Default",
+    "stops": "default,ultra",
+    "shown": "Default"
+   },
+   "preference": {}
+  },
+  {
+   "name": "recovery-3-picked",
+   "note": "Medium picked",
+   "picker": {
+    "trigger": "Default",
+    "stops": "default,ultra",
+    "shown": "Default"
+   },
+   "preference": {}
+  },
+  {
+   "name": "recovery-4-reloaded",
+   "note": "after reload",
+   "picker": {
+    "trigger": "Default",
+    "stops": "default,ultra",
+    "shown": "Default"
+   },
+   "preference": {}
+  },
+  {
+   "name": "recovery-create",
+   "create": {
+    "agentId": "main"
+   }
+  },
+  {
+   "name": "runtime-codex",
+   "note": "roster runtime codex",
+   "picker": {
+    "trigger": "Default",
+    "stops": "default,ultra",
+    "shown": "Default"
+   },
+   "preference": {}
+  },
+  {
+   "name": "runtime-openclaw",
+   "note": "roster runtime openclaw",
+   "picker": {
+    "trigger": "Default",
+    "stops": "default,ultra",
+    "shown": "Default"
+   },
+   "preference": {}
+  }
+ ],
+ "f3086abd222": [
+  {
+   "name": "clear-empty-1-after-reload",
+   "note": "saved high",
+   "picker": {
+    "trigger": "High",
+    "stops": "single:default",
+    "shown": "not selected"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "clear-empty-2-after-home",
+   "note": "Home pressed on the slider",
+   "picker": {
+    "trigger": "Default",
+    "stops": "single:default",
+    "shown": "selected"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{}}"
+   }
+  },
+  {
+   "name": "clear-empty-create",
+   "create": {
+    "agentId": "main"
+   }
+  },
+  {
+   "name": "clear-excluded-1-after-reload",
+   "note": "saved high",
+   "picker": {
+    "trigger": "High",
+    "stops": "single:default",
+    "shown": "not selected"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "clear-excluded-2-after-home",
+   "note": "Home pressed on the slider",
+   "picker": {
+    "trigger": "Low",
+    "stops": "low,medium",
+    "shown": "Default (Low)"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{}}"
+   }
+  },
+  {
+   "name": "clear-excluded-create",
+   "create": {
+    "agentId": "main"
+   }
+  },
+  {
+   "name": "clear-high-1-after-reload",
+   "note": "saved high",
+   "picker": {
+    "trigger": "High",
+    "stops": "default,low,medium,high",
+    "shown": "High"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "clear-high-2-after-home",
+   "note": "Home pressed on the slider",
+   "picker": {
+    "trigger": "Low",
+    "stops": "low,medium,high",
+    "shown": "Default (Low)"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{}}"
+   }
+  },
+  {
+   "name": "clear-high-create",
+   "create": {
+    "agentId": "main"
+   }
+  },
+  {
+   "name": "clear-noshared-1-after-reload",
+   "note": "saved high",
+   "picker": {
+    "trigger": "High",
+    "stops": "single:default",
+    "shown": "not selected"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "clear-noshared-2-after-home",
+   "note": "Home pressed on the slider",
+   "picker": {
+    "trigger": "Default",
+    "stops": "single:default",
+    "shown": "selected"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{}}"
+   }
+  },
+  {
+   "name": "clear-noshared-create",
+   "create": {
+    "agentId": "main"
+   }
+  },
+  {
+   "name": "clear-off-1-after-reload",
+   "note": "saved off",
+   "picker": {
+    "trigger": "Off",
+    "stops": "single:default",
+    "shown": "not selected"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"off\"}}}"
+   }
+  },
+  {
+   "name": "clear-off-2-after-home",
+   "note": "Home pressed on the slider",
+   "picker": {
+    "trigger": "Low",
+    "stops": "low,medium,high",
+    "shown": "Default (Low)"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{}}"
+   }
+  },
+  {
+   "name": "clear-off-create",
+   "create": {
+    "agentId": "main"
+   }
+  },
+  {
+   "name": "explicit-1-ultra",
+   "note": "explicit model, Ultra chosen",
+   "picker": {
+    "trigger": "Ultra",
+    "stops": "low,medium,ultra",
+    "shown": "Ultra"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"model\":\"proof/deep2\",\"thinkingLevel\":\"ultra\"}}}"
+   }
+  },
+  {
+   "name": "explicit-2-after-home",
+   "note": "Home pressed",
+   "picker": {
+    "trigger": "Low",
+    "stops": "low,medium,ultra",
+    "shown": "Low"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"model\":\"proof/deep2\",\"thinkingLevel\":\"low\"}}}"
+   }
+  },
+  {
+   "name": "explicit-create",
+   "create": {
+    "agentId": "main",
+    "model": "proof/deep2",
+    "thinkingLevel": "low"
+   }
+  },
+  {
+   "name": "layout-1280",
+   "layoutShiftOnLoad": 0.0019,
+   "layoutShiftOnRecovery": 0
+  },
+  {
+   "name": "layout-400",
+   "layoutShiftOnLoad": 0.0679,
+   "layoutShiftOnRecovery": 0
+  },
+  {
+   "name": "layout-820",
+   "layoutShiftOnLoad": 0.0039,
+   "layoutShiftOnRecovery": 0.0002
+  },
+  {
+   "name": "nonreasoning",
+   "note": "non-reasoning row",
+   "picker": {
+    "trigger": "Default",
+    "stops": "default,ultra",
+    "shown": "Default"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{}}"
+   }
+  },
+  {
+   "name": "recovery-1-starting",
+   "note": "models.list fails, placeholder roster",
+   "picker": {
+    "trigger": "Default",
+    "stops": "default,ultra",
+    "shown": "Default"
+   },
+   "preference": {}
+  },
+  {
+   "name": "recovery-2-recovered",
+   "note": "same tab, catalog answered",
+   "picker": {
+    "trigger": "Low",
+    "stops": "low,medium,high",
+    "shown": "Default (Low)"
+   },
+   "preference": {}
+  },
+  {
+   "name": "recovery-3-picked",
+   "note": "Medium picked",
+   "picker": {
+    "trigger": "Medium",
+    "stops": "default,low,medium,high",
+    "shown": "Medium"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"medium\"}}}"
+   }
+  },
+  {
+   "name": "recovery-4-reloaded",
+   "note": "after reload",
+   "picker": {
+    "trigger": "Medium",
+    "stops": "default,low,medium,high",
+    "shown": "Medium"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"medium\"}}}"
+   }
+  },
+  {
+   "name": "recovery-create",
+   "create": {
+    "agentId": "main",
+    "thinkingLevel": "medium"
+   }
+  },
+  {
+   "name": "runtime-codex",
+   "note": "roster runtime codex",
+   "picker": {
+    "trigger": "Default",
+    "stops": "default,ultra",
+    "shown": "Default"
+   },
+   "preference": {}
+  },
+  {
+   "name": "runtime-openclaw",
+   "note": "roster runtime openclaw",
+   "picker": {
+    "trigger": "Default",
+    "stops": "default,ultra",
+    "shown": "Default"
+   },
+   "preference": {}
+  }
+ ]
+}
