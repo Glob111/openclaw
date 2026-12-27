@@ -1,0 +1,747 @@
+{
+ "testedCommit": "f75158f409e7551b1c4dd40deddad6fb2d4662a2",
+ "oldAsset": "index-CrEAHY68.js",
+ "newAsset": "index-C6jPxZ7F.js",
+ "newSessionChunk": "new-session-page-entry-KJQnLVjb.js",
+ "upgrade-failed": [
+  {
+   "name": "rpc",
+   "browser": "a",
+   "method": "users.prefs.get",
+   "response": {}
+  },
+  {
+   "name": "rpc",
+   "browser": "a",
+   "method": "users.prefs.set",
+   "params": {
+    "entries": {
+     "new-session.migration.v1": true
+    }
+   }
+  },
+  {
+   "name": "rpc",
+   "browser": "a",
+   "method": "users.prefs.get",
+   "response": {}
+  },
+  {
+   "name": "rpc",
+   "browser": "a",
+   "method": "users.prefs.set",
+   "params": {
+    "entries": {
+     "new-session.v1:main": {
+      "model": "",
+      "thinkingLevel": "low"
+     }
+    }
+   }
+  },
+  {
+   "name": "rpc",
+   "browser": "a",
+   "method": "users.prefs.get",
+   "response": {
+    "new-session.v1:main": {
+     "model": "",
+     "thinkingLevel": "low"
+    }
+   }
+  },
+  {
+   "name": "rpc",
+   "browser": "a",
+   "method": "users.prefs.get",
+   "response": {}
+  },
+  {
+   "name": "rpc",
+   "browser": "a",
+   "method": "users.prefs.set",
+   "params": {
+    "entries": {
+     "new-session.v1:main": {
+      "thinkingLevel": "medium",
+      "model": ""
+     }
+    }
+   }
+  },
+  {
+   "name": "rpc",
+   "browser": "a",
+   "method": "users.prefs.get",
+   "response": {
+    "new-session.v1:main": {
+     "thinkingLevel": "medium",
+     "model": ""
+    }
+   }
+  },
+  {
+   "name": "rpc",
+   "browser": "a",
+   "method": "users.prefs.get",
+   "response": {}
+  },
+  {
+   "name": "rpc",
+   "browser": "a",
+   "method": "users.prefs.set",
+   "params": {
+    "entries": {
+     "new-session.v1:main": {
+      "thinkingLevel": "high",
+      "model": ""
+     }
+    }
+   }
+  },
+  {
+   "name": "rpc",
+   "browser": "a",
+   "method": "users.prefs.get",
+   "response": {}
+  },
+  {
+   "name": "old-asset",
+   "assets": [
+    "index-CrEAHY68.js"
+   ]
+  },
+  {
+   "name": "a-1-v2026.12.21-high",
+   "note": "v2026.12.21, High saved",
+   "picker": {
+    "trigger": "High",
+    "stops": "low,medium,high",
+    "shown": "High"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "rpc",
+   "browser": "a",
+   "method": "users.prefs.get",
+   "response": {
+    "new-session.v1:main": {
+     "thinkingLevel": "high",
+     "model": ""
+    }
+   }
+  },
+  {
+   "name": "rpc",
+   "browser": "a",
+   "method": "users.prefs.get",
+   "response": {}
+  },
+  {
+   "name": "rpc",
+   "browser": "a",
+   "method": "users.prefs.get",
+   "response": {
+    "new-session.v1:main": {
+     "thinkingLevel": "high",
+     "model": ""
+    }
+   }
+  },
+  {
+   "name": "rpc",
+   "browser": "a",
+   "method": "models.list",
+   "response": "error (rewritten)"
+  },
+  {
+   "name": "new-asset",
+   "assets": [
+    "index-C6jPxZ7F.js"
+   ]
+  },
+  {
+   "name": "failed-read-inputs",
+   "catalogSent": "error",
+   "rosterSent": {
+    "thinkingLevels": [
+     {
+      "id": "low",
+      "label": "low"
+     },
+     {
+      "id": "medium",
+      "label": "medium"
+     },
+     {
+      "id": "high",
+      "label": "high"
+     }
+    ],
+    "thinkingDefault": "low"
+   }
+  },
+  {
+   "name": "a-2-upgraded-failed-read",
+   "note": "upgraded, first models.list fails",
+   "picker": {
+    "trigger": "High",
+    "stops": "low,medium,high",
+    "shown": "High"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "rpc",
+   "browser": "a",
+   "method": "models.list",
+   "response": "error (rewritten)"
+  },
+  {
+   "name": "upgrade-failed-create",
+   "create": {
+    "agentId": "main",
+    "thinkingLevel": "high"
+   }
+  }
+ ],
+ "runtime-absent": [
+  {
+   "name": "rpc",
+   "browser": "a",
+   "method": "users.prefs.get",
+   "response": {}
+  },
+  {
+   "name": "rpc",
+   "browser": "a",
+   "method": "users.prefs.set",
+   "params": {
+    "entries": {
+     "new-session.migration.v1": true
+    }
+   }
+  },
+  {
+   "name": "rpc",
+   "browser": "a",
+   "method": "users.prefs.get",
+   "response": {}
+  },
+  {
+   "name": "rpc",
+   "browser": "a",
+   "method": "users.prefs.set",
+   "params": {
+    "entries": {
+     "new-session.v1:main": {
+      "model": "",
+      "thinkingLevel": "low"
+     }
+    }
+   }
+  },
+  {
+   "name": "rpc",
+   "browser": "a",
+   "method": "users.prefs.get",
+   "response": {
+    "new-session.v1:main": {
+     "model": "",
+     "thinkingLevel": "low"
+    }
+   }
+  },
+  {
+   "name": "rpc",
+   "browser": "a",
+   "method": "users.prefs.get",
+   "response": {}
+  },
+  {
+   "name": "rpc",
+   "browser": "a",
+   "method": "users.prefs.set",
+   "params": {
+    "entries": {
+     "new-session.v1:main": {
+      "thinkingLevel": "medium",
+      "model": ""
+     }
+    }
+   }
+  },
+  {
+   "name": "rpc",
+   "browser": "a",
+   "method": "users.prefs.get",
+   "response": {
+    "new-session.v1:main": {
+     "thinkingLevel": "medium",
+     "model": ""
+    }
+   }
+  },
+  {
+   "name": "rpc",
+   "browser": "a",
+   "method": "users.prefs.get",
+   "response": {}
+  },
+  {
+   "name": "rpc",
+   "browser": "a",
+   "method": "users.prefs.set",
+   "params": {
+    "entries": {
+     "new-session.v1:main": {
+      "thinkingLevel": "high",
+      "model": ""
+     }
+    }
+   }
+  },
+  {
+   "name": "rpc",
+   "browser": "a",
+   "method": "users.prefs.get",
+   "response": {}
+  },
+  {
+   "name": "b-1-primary-high",
+   "note": "primary runtime, High saved",
+   "picker": {
+    "trigger": "High",
+    "stops": "low,medium,high",
+    "shown": "High"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "rpc",
+   "browser": "a",
+   "method": "users.prefs.get",
+   "response": {}
+  },
+  {
+   "name": "rpc",
+   "browser": "a",
+   "method": "users.prefs.get",
+   "response": {
+    "new-session.v1:main": {
+     "thinkingLevel": "high",
+     "model": ""
+    }
+   }
+  },
+  {
+   "name": "runtime-inputs",
+   "catalogSent": [
+    {
+     "id": "deep",
+     "name": "Proof deep",
+     "provider": "proof",
+     "available": true,
+     "reasoning": true,
+     "agentRuntime": {
+      "id": "openclaw",
+      "source": "model"
+     },
+     "thinkingLevels": [
+      {
+       "id": "low",
+       "label": "low"
+      },
+      {
+       "id": "medium",
+       "label": "medium"
+      },
+      {
+       "id": "high",
+       "label": "high"
+      }
+     ],
+     "thinkingDefault": "low"
+    }
+   ],
+   "rosterSent": {
+    "thinkingLevels": [
+     {
+      "id": "low",
+      "label": "low"
+     },
+     {
+      "id": "medium",
+      "label": "medium"
+     },
+     {
+      "id": "high",
+      "label": "high"
+     }
+    ],
+    "thinkingDefault": "low",
+    "agentRuntime": {
+     "id": "alternative",
+     "source": "agent"
+    }
+   }
+  },
+  {
+   "name": "b-2-runtime-absent",
+   "note": "inherited runtime has no catalog row",
+   "picker": {
+    "control": "absent"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "runtime-absent-create",
+   "create": {
+    "agentId": "main"
+   }
+  }
+ ],
+ "second-browser": [
+  {
+   "name": "rpc",
+   "browser": "first",
+   "method": "users.prefs.get",
+   "response": {}
+  },
+  {
+   "name": "rpc",
+   "browser": "first",
+   "method": "users.prefs.set",
+   "params": {
+    "entries": {
+     "new-session.migration.v1": true
+    }
+   }
+  },
+  {
+   "name": "rpc",
+   "browser": "first",
+   "method": "users.prefs.get",
+   "response": {}
+  },
+  {
+   "name": "rpc",
+   "browser": "first",
+   "method": "users.prefs.set",
+   "params": {
+    "entries": {
+     "new-session.v1:main": {
+      "model": "",
+      "thinkingLevel": "low"
+     }
+    }
+   }
+  },
+  {
+   "name": "rpc",
+   "browser": "first",
+   "method": "users.prefs.get",
+   "response": {
+    "new-session.v1:main": {
+     "model": "",
+     "thinkingLevel": "low"
+    }
+   }
+  },
+  {
+   "name": "rpc",
+   "browser": "first",
+   "method": "users.prefs.get",
+   "response": {}
+  },
+  {
+   "name": "rpc",
+   "browser": "first",
+   "method": "users.prefs.set",
+   "params": {
+    "entries": {
+     "new-session.v1:main": {
+      "thinkingLevel": "medium",
+      "model": ""
+     }
+    }
+   }
+  },
+  {
+   "name": "rpc",
+   "browser": "first",
+   "method": "users.prefs.get",
+   "response": {
+    "new-session.v1:main": {
+     "thinkingLevel": "medium",
+     "model": ""
+    }
+   }
+  },
+  {
+   "name": "rpc",
+   "browser": "first",
+   "method": "users.prefs.get",
+   "response": {}
+  },
+  {
+   "name": "rpc",
+   "browser": "first",
+   "method": "users.prefs.set",
+   "params": {
+    "entries": {
+     "new-session.v1:main": {
+      "thinkingLevel": "high",
+      "model": ""
+     }
+    }
+   }
+  },
+  {
+   "name": "rpc",
+   "browser": "first",
+   "method": "users.prefs.get",
+   "response": {}
+  },
+  {
+   "name": "first-browser-inputs",
+   "catalogSent": [
+    {
+     "id": "deep",
+     "name": "Proof deep",
+     "provider": "proof",
+     "available": true,
+     "reasoning": true,
+     "agentRuntime": {
+      "id": "openclaw",
+      "source": "model"
+     },
+     "thinkingLevels": [
+      {
+       "id": "low",
+       "label": "low"
+      },
+      {
+       "id": "medium",
+       "label": "medium"
+      }
+     ],
+     "thinkingDefault": "low",
+     "supportsFastMode": true
+    }
+   ],
+   "rosterSent": {
+    "thinkingLevels": [
+     {
+      "id": "low",
+      "label": "low"
+     },
+     {
+      "id": "medium",
+      "label": "medium"
+     },
+     {
+      "id": "high",
+      "label": "high"
+     }
+    ],
+    "thinkingDefault": "low"
+   }
+  },
+  {
+   "name": "c-1-first-withheld",
+   "note": "first browser, High withheld",
+   "picker": {
+    "trigger": "Low",
+    "stops": "low,medium",
+    "shown": "Default (Low)"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "rpc",
+   "browser": "second",
+   "method": "users.prefs.get",
+   "response": {
+    "new-session.v1:main": {
+     "thinkingLevel": "high",
+     "model": ""
+    }
+   }
+  },
+  {
+   "name": "rpc",
+   "browser": "second",
+   "method": "users.prefs.get",
+   "response": {}
+  },
+  {
+   "name": "rpc",
+   "browser": "second",
+   "method": "users.prefs.set",
+   "params": {
+    "entries": {
+     "new-session.v1:main": {
+      "thinkingLevel": "low",
+      "model": ""
+     }
+    }
+   }
+  },
+  {
+   "name": "rpc",
+   "browser": "first",
+   "method": "users.prefs.get",
+   "response": {}
+  },
+  {
+   "name": "rpc",
+   "browser": "second",
+   "method": "users.prefs.get",
+   "response": {
+    "new-session.v1:main": {
+     "thinkingLevel": "low",
+     "model": ""
+    }
+   }
+  },
+  {
+   "name": "rpc",
+   "browser": "second",
+   "method": "users.prefs.get",
+   "response": {}
+  },
+  {
+   "name": "rpc",
+   "browser": "second",
+   "method": "users.prefs.set",
+   "params": {
+    "entries": {
+     "new-session.v1:main": {
+      "thinkingLevel": "medium",
+      "model": ""
+     }
+    }
+   }
+  },
+  {
+   "name": "rpc",
+   "browser": "first",
+   "method": "users.prefs.get",
+   "response": {}
+  },
+  {
+   "name": "rpc",
+   "browser": "second",
+   "method": "users.prefs.get",
+   "response": {}
+  },
+  {
+   "name": "c-2-second-medium",
+   "note": "second browser saves Medium",
+   "picker": {
+    "trigger": "Medium",
+    "stops": "low,medium,high",
+    "shown": "Medium"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"medium\"}}}"
+   }
+  },
+  {
+   "name": "fast-change"
+  },
+  {
+   "name": "rpc",
+   "browser": "first",
+   "method": "users.prefs.get",
+   "response": {
+    "new-session.v1:main": {
+     "thinkingLevel": "medium",
+     "model": ""
+    }
+   }
+  },
+  {
+   "name": "rpc",
+   "browser": "first",
+   "method": "users.prefs.set",
+   "params": {
+    "entries": {
+     "new-session.v1:main": {
+      "thinkingLevel": "medium",
+      "model": "",
+      "fastMode": true
+     }
+    }
+   }
+  },
+  {
+   "name": "rpc",
+   "browser": "first",
+   "method": "users.prefs.get",
+   "response": {}
+  },
+  {
+   "name": "c-3-first-after-fast",
+   "note": "first browser after Fast change",
+   "picker": {
+    "trigger": "Low",
+    "stops": "low,medium",
+    "shown": "Default (Low)"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"medium\",\"fastMode\":true}}}"
+   }
+  },
+  {
+   "name": "rpc",
+   "browser": "readback",
+   "method": "users.prefs.get",
+   "response": {
+    "new-session.v1:main": {
+     "thinkingLevel": "medium",
+     "model": "",
+     "fastMode": true
+    }
+   }
+  },
+  {
+   "name": "rpc",
+   "browser": "readback",
+   "method": "users.prefs.get",
+   "response": {}
+  },
+  {
+   "name": "c-4-readback-medium",
+   "note": "fresh browser readback",
+   "picker": {
+    "trigger": "Medium",
+    "stops": "low,medium,high",
+    "shown": "Medium"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"medium\",\"fastMode\":true}}}"
+   }
+  },
+  {
+   "name": "readback-create",
+   "create": {
+    "agentId": "main",
+    "thinkingLevel": "medium",
+    "fastMode": true
+   }
+  }
+ ]
+}
