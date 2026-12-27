@@ -1,0 +1,120 @@
+{
+ "merge base c0c9ec385e1": [
+  {
+   "name": "recovery-1-starting",
+   "note": "catalog read fails, roster has placeholders",
+   "picker": {
+    "trigger": "Default",
+    "stops": "default,ultra",
+    "shown": "Default"
+   },
+   "preference": {}
+  },
+  {
+   "name": "recovery-2-recovered",
+   "note": "catalog recovered, same tab, no reload",
+   "picker": {
+    "trigger": "Default",
+    "stops": "default,ultra",
+    "shown": "Default"
+   },
+   "preference": {}
+  },
+  {
+   "name": "recovery-create",
+   "create": {
+    "agentId": "main"
+   }
+  },
+  {
+   "name": "saved-0-chosen",
+   "note": "High chosen on a normal load",
+   "picker": {
+    "trigger": "High",
+    "stops": "low,medium,high",
+    "shown": "High"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "saved-1-recovered",
+   "note": "High saved, reload during startup, catalog recovered",
+   "picker": {
+    "trigger": "High",
+    "stops": "default,ultra",
+    "shown": "High"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "saved-create",
+   "create": {
+    "agentId": "main",
+    "thinkingLevel": "high"
+   }
+  }
+ ],
+ "02ffc4267d6": [
+  {
+   "name": "recovery-1-starting",
+   "note": "catalog read fails, roster has placeholders",
+   "picker": {
+    "trigger": "Default",
+    "stops": "default,ultra",
+    "shown": "Default"
+   },
+   "preference": {}
+  },
+  {
+   "name": "recovery-2-recovered",
+   "note": "catalog recovered, same tab, no reload",
+   "picker": {
+    "trigger": "Medium",
+    "stops": "low,medium,high,ultra",
+    "shown": "Default (Medium)"
+   },
+   "preference": {}
+  },
+  {
+   "name": "recovery-create",
+   "create": {
+    "agentId": "main"
+   }
+  },
+  {
+   "name": "saved-0-chosen",
+   "note": "High chosen on a normal load",
+   "picker": {
+    "trigger": "High",
+    "stops": "low,medium,high",
+    "shown": "High"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "saved-1-recovered",
+   "note": "High saved, reload during startup, catalog recovered",
+   "picker": {
+    "trigger": "High",
+    "stops": "low,medium,high,ultra",
+    "shown": "High"
+   },
+   "preference": {
+    "openclaw.new-session.preferences.v1": "{\"agents\":{\"main\":{\"thinkingLevel\":\"high\"}}}"
+   }
+  },
+  {
+   "name": "saved-create",
+   "create": {
+    "agentId": "main",
+    "thinkingLevel": "high"
+   }
+  }
+ ]
+}
