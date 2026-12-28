@@ -1,0 +1,206 @@
+## Start limit
+=== generated unit, restart right after start
+RestartUSec=5s KillMode=mixed StartLimitIntervalUSec=5min StartLimitBurst=10
+old pid 612
+safe restart requested; gateway will restart momentarily
+new pid 921 readyz 200 NRestarts=1
+[  464.047972] host node[612]: [gateway] restart mode: full process restart (supervisor restart)
+[  469.241538] host systemd[79]: openclaw-gateway.service: Scheduled restart job, restart counter is at 1.
+[  469.244425] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[  472.897173] host node[921]: [gateway] ready
+=== generated unit, restart after the 300 s window
+RestartUSec=5s KillMode=mixed StartLimitIntervalUSec=5min StartLimitBurst=10
+old pid 1119
+safe restart requested; gateway will restart momentarily
+new pid 1426 readyz 200 NRestarts=0
+[  788.708794] host node[1119]: [gateway] restart mode: full process restart (supervisor restart)
+[  788.775865] host systemd[79]: Stopped openclaw-gateway.service - OpenClaw Gateway.
+[  788.776410] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[  792.337244] host node[1426]: [gateway] ready
+=== StartLimitBurst=1 StartLimitIntervalSec=8s, extra wait 0s
+RestartUSec=5s KillMode=mixed StartLimitIntervalUSec=8s StartLimitBurst=1
+old pid 1625
+safe restart requested; gateway will restart momentarily
+new pid 1837 readyz 200 NRestarts=1
+[  809.601311] host node[1625]: [gateway] restart mode: full process restart (supervisor restart)
+[  814.740377] host systemd[79]: openclaw-gateway.service: Scheduled restart job, restart counter is at 1.
+[  814.742591] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[  818.323089] host node[1837]: [gateway] ready
+state=active result=success
+=== StartLimitBurst=1 StartLimitIntervalSec=8s, extra wait 10s
+RestartUSec=5s KillMode=mixed StartLimitIntervalUSec=8s StartLimitBurst=1
+old pid 2051
+safe restart requested; gateway will restart momentarily
+new pid 2339 readyz 200 NRestarts=0
+[  846.548552] host node[2051]: [gateway] restart mode: full process restart (supervisor restart)
+[  846.625816] host systemd[79]: Stopped openclaw-gateway.service - OpenClaw Gateway.
+[  846.626345] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[  850.263889] host node[2339]: [gateway] ready
+state=active result=success
+
+## Other cases
+=== three safe restarts
+old pid 2547
+safe restart requested; gateway will restart momentarily
+new pid 2832 readyz 200 NRestarts=0
+[  866.931945] host node[2547]: [gateway] restart mode: full process restart (supervisor restart)
+[  867.025442] host systemd[79]: Stopped openclaw-gateway.service - OpenClaw Gateway.
+[  867.025933] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[  870.617350] host node[2832]: [gateway] ready
+old pid 2832
+safe restart requested; gateway will restart momentarily
+new pid 3064 readyz 200 NRestarts=0
+[  874.094482] host node[2832]: [gateway] restart mode: full process restart (supervisor restart)
+[  874.195174] host systemd[79]: Stopped openclaw-gateway.service - OpenClaw Gateway.
+[  874.195662] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[  877.862641] host node[3064]: [gateway] ready
+old pid 3064
+safe restart requested; gateway will restart momentarily
+new pid 3298 readyz 200 NRestarts=0
+[  881.330457] host node[3064]: [gateway] restart mode: full process restart (supervisor restart)
+[  881.432281] host systemd[79]: Stopped openclaw-gateway.service - OpenClaw Gateway.
+[  881.432748] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[  885.032523] host node[3298]: [gateway] ready
+=== kill -9
+old 3298 new 3495 readyz 200
+[  887.513512] host systemd[79]: openclaw-gateway.service: Main process exited, code=killed, status=9/KILL
+[  887.520455] host systemd[79]: openclaw-gateway.service: Failed with result 'signal'.
+[  892.736526] host systemd[79]: openclaw-gateway.service: Scheduled restart job, restart counter is at 1.
+[  892.739414] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[  896.368719] host node[3495]: [gateway] ready
+=== handoff refuse
+old pid 3661
+1 active gateway request(s): idle-task
+new pid 3975 readyz 200 NRestarts=1
+[  905.429558] host node[3661]: [gateway] restart mode: full process restart (supervisor restart)
+[  905.459777] host shim[3952]: shim: refused try-restart
+[  910.740570] host systemd[79]: openclaw-gateway.service: Scheduled restart job, restart counter is at 1.
+[  910.742911] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[  914.384736] host node[3975]: [gateway] ready
+=== handoff hang
+old pid 4171
+safe restart requested; gateway will restart momentarily
+new pid 4479 readyz 200 NRestarts=1
+[  924.457149] host node[4171]: [gateway] restart mode: full process restart (supervisor restart)
+[  924.516824] host shim[4454]: shim: hanging try-restart
+[  930.238802] host systemd[79]: openclaw-gateway.service: Scheduled restart job, restart counter is at 1.
+[  930.241542] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[  933.892263] host node[4479]: [gateway] ready
+=== RestartSec=20
+old pid 4677
+safe restart requested; gateway will restart momentarily
+new pid 5041 readyz 200 NRestarts=1
+[  945.147315] host node[4677]: [gateway] restart mode: full process restart (supervisor restart)
+[  965.488772] host systemd[79]: openclaw-gateway.service: Scheduled restart job, restart counter is at 1.
+[  965.491232] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[  969.390686] host node[5041]: [gateway] ready
+=== RestartKillSignal=SIGKILL
+old pid 5250
+safe restart requested; gateway will restart momentarily
+new pid 5553 readyz 200 NRestarts=1
+[  980.519447] host node[5250]: [gateway] restart mode: full process restart (supervisor restart)
+[  985.741361] host systemd[79]: openclaw-gateway.service: Scheduled restart job, restart counter is at 1.
+[  985.743738] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[  989.896190] host node[5553]: [gateway] ready
+=== RestartMode=direct
+old pid 5753
+safe restart requested; gateway will restart momentarily
+new pid 6056 readyz 200 NRestarts=1
+[ 1000.674639] host node[5753]: [gateway] restart mode: full process restart (supervisor restart)
+[ 1005.991199] host systemd[79]: openclaw-gateway.service: Scheduled restart job, restart counter is at 1.
+[ 1005.992451] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[ 1009.666646] host node[6056]: [gateway] ready
+=== KillSignal=SIGINT
+old pid 6252
+safe restart requested; gateway will restart momentarily
+new pid 6555 readyz 200 NRestarts=1
+[ 1020.214811] host node[6252]: [gateway] restart mode: full process restart (supervisor restart)
+[ 1025.491444] host systemd[79]: openclaw-gateway.service: Scheduled restart job, restart counter is at 1.
+[ 1025.494043] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[ 1029.248282] host node[6555]: [gateway] ready
+=== SendSIGHUP=yes
+old pid 6744
+safe restart requested; gateway will restart momentarily
+new pid 7047 readyz 200 NRestarts=1
+[ 1039.764841] host node[6744]: [gateway] restart mode: full process restart (supervisor restart)
+[ 1044.991369] host systemd[79]: openclaw-gateway.service: Scheduled restart job, restart counter is at 1.
+[ 1044.994259] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[ 1048.654652] host node[7047]: [gateway] ready
+=== RestartSteps, three restarts in a row
+old pid 7245
+safe restart requested; gateway will restart momentarily
+new pid 7548 readyz 200 NRestarts=1
+[ 1059.452231] host node[7245]: [gateway] restart mode: full process restart (supervisor restart)
+[ 1064.737145] host systemd[79]: openclaw-gateway.service: Scheduled restart job, restart counter is at 1.
+[ 1064.740116] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[ 1068.428126] host node[7548]: [gateway] ready
+next delay 7.937005s
+old pid 7548
+safe restart requested; gateway will restart momentarily
+new pid 7811 readyz 200 NRestarts=2
+[ 1071.921786] host node[7548]: [gateway] restart mode: full process restart (supervisor restart)
+[ 1079.987197] host systemd[79]: openclaw-gateway.service: Scheduled restart job, restart counter is at 2.
+[ 1079.988440] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[ 1083.626600] host node[7811]: [gateway] ready
+next delay 12.599210s
+old pid 7811
+safe restart requested; gateway will restart momentarily
+new pid 8094 readyz 200 NRestarts=3
+[ 1087.175707] host node[7811]: [gateway] restart mode: full process restart (supervisor restart)
+[ 1099.988675] host systemd[79]: openclaw-gateway.service: Scheduled restart job, restart counter is at 3.
+[ 1099.991070] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[ 1103.631708] host node[8094]: [gateway] ready
+next delay 20s
+=== stop +0s after safe restart: inactive MainPID=0
+[ 1113.678637] host node[8291]: [gateway] restart mode: full process restart (supervisor restart)
+=== stop +0.3s after safe restart: inactive MainPID=0
+[ 1129.414442] host node[8585]: [gateway] restart mode: full process restart (supervisor restart)
+[ 1129.512125] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+=== stop +0.6s after safe restart: inactive MainPID=0
+[ 1145.692665] host node[8890]: [gateway] restart mode: full process restart (supervisor restart)
+[ 1145.789968] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+=== stop +1s after safe restart: inactive MainPID=0
+[ 1163.309348] host node[9249]: [gateway] restart mode: full process restart (supervisor restart)
+[ 1163.403078] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+=== stop +1.5s after safe restart: inactive MainPID=0
+[ 1181.322490] host node[9626]: [gateway] restart mode: full process restart (supervisor restart)
+[ 1181.430831] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+=== RemainAfterExit=yes
+1 active gateway request(s): idle-task
+ActiveState=active SubState=exited MainPID=0
+[ 1199.717933] host node[10003]: [gateway] restart mode: full process restart (supervisor restart)
+=== ExitType=cgroup with a live child
+child=10301
+safe restart requested; gateway will restart momentarily
+ActiveState=active child_alive=yes
+[ 1219.362044] host node[10299]: [gateway] restart mode: full process restart (supervisor restart)
+=== ExecStop
+old pid 10599
+safe restart requested; gateway will restart momentarily
+new pid 10905 readyz 200 NRestarts=1
+[ 1238.823883] host node[10599]: [gateway] restart mode: full process restart (supervisor restart)
+[ 1238.929840] host hook[10882]: ExecStop MAINPID=[]
+[ 1243.991279] host systemd[79]: openclaw-gateway.service: Scheduled restart job, restart counter is at 1.
+[ 1243.993839] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[ 1247.627828] host node[10905]: [gateway] ready
+=== ExecStopPost, KillMode=mixed, child outlives the Gateway
+child=12784 before restart alive=yes
+old pid 12782
+safe restart requested; gateway will restart momentarily
+new pid 13097 readyz 200 NRestarts=1
+[ 1338.499847] host node[12782]: [gateway] restart mode: full process restart (supervisor restart)
+[ 1338.604769] host hook[13071]: ExecStopPost child=12784 state=gone cgroup=
+[ 1343.738537] host systemd[79]: openclaw-gateway.service: Scheduled restart job, restart counter is at 1.
+[ 1343.756115] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[ 1347.364797] host node[13097]: [gateway] ready
+old child alive after=no
+=== companion with BindsTo
+BoundBy=companion.service companion=active
+old pid 11630
+safe restart requested; gateway will restart momentarily
+new pid 11938 readyz 200 NRestarts=1
+[ 1278.129581] host node[11630]: [gateway] restart mode: full process restart (supervisor restart)
+[ 1283.239863] host systemd[79]: openclaw-gateway.service: Scheduled restart job, restart counter is at 1.
+[ 1283.242046] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[ 1286.881392] host node[11938]: [gateway] ready
+companion after: inactive
