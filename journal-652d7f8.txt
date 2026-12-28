@@ -1,0 +1,56 @@
+Debian trixie container, systemd 257, unit written by 'openclaw gateway install', synthetic state.
+Companion: PartOf= and Before= the Gateway unit, JobTimeoutSec=5s. A Gateway child keeps cgroup cleanup busy for 8 s.
+
+===== 7a0dbfc (before): companion restart job times out, companion is not restarted =====
+OpenClaw 2026.12.21 (7a0dbfc)
+RequiredBy= RequisiteOf= BoundBy= ConsistsOf=gateway-companion.service 
+PartOf=openclaw-gateway.service Before=openclaw-gateway.service shutdown.target JobTimeoutUSec=5s 
+gateway pid 402 companion pid 634
+safe restart requested; gateway will restart momentarily
+gateway pid 739 readyz 200 NRestarts=0
+companion active pid 634
+[  162.639173] host node[402]: [gateway] shutdown budget at shutdown: drain=314987ms shutdown=324987ms reserve=10000ms exitMargin=5000ms; source=systemd user openclaw-gateway.service TimeoutStopUSec=3
+[  162.912813] host node[402]: [gateway] restart mode: full process restart (supervisor restart)
+[  162.943010] host systemd[79]: Stopping openclaw-gateway.service - OpenClaw Gateway...
+[  167.977782] host systemd[79]: gateway-companion.service: Job gateway-companion.service/restart timed out.
+[  167.977830] host systemd[79]: Timed out stopping gateway-companion.service - Gateway companion.
+[  167.977863] host systemd[79]: gateway-companion.service: Job gateway-companion.service/restart failed with result 'timeout'.
+[  171.016642] host hook[736]: slow child finished cleanup
+[  171.017281] host systemd[79]: Stopped openclaw-gateway.service - OpenClaw Gateway.
+[  171.017308] host systemd[79]: openclaw-gateway.service: Consumed 10.940s CPU time, 1.3G memory peak.
+[  171.018306] host systemd[79]: Starting openclaw-gateway.service - OpenClaw Gateway...
+[  171.029986] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[  172.703795] host node[739]: [gateway] shutdown budget at startup: drain=315000ms shutdown=325000ms reserve=10000ms exitMargin=5000ms; source=systemd user openclaw-gateway.service TimeoutStopUSec=33
+[  174.644204] host node[739]: [gateway] ready
+
+===== 652d7f8 (after): automatic restart, companion restarted =====
+OpenClaw 2026.12.21 (652d7f8)
+RequiredBy= RequisiteOf= BoundBy= ConsistsOf=gateway-companion.service 
+PartOf=openclaw-gateway.service Before=shutdown.target openclaw-gateway.service JobTimeoutUSec=5s 
+gateway pid 1120 companion pid 1320
+safe restart requested; gateway will restart momentarily
+gateway pid 1481 readyz 200 NRestarts=1
+companion active pid 1479
+[  548.364468] host node[1120]: [gateway] shutdown budget at shutdown: drain=314988ms shutdown=324988ms reserve=10000ms exitMargin=5000ms; source=systemd user openclaw-gateway.service TimeoutStopUSec=
+[  548.772509] host node[1120]: [gateway] restart mode: full process restart (supervisor restart)
+[  556.881059] host hook[1457]: slow child finished cleanup
+[  556.882097] host systemd[79]: openclaw-gateway.service: Consumed 11.953s CPU time, 1.4G memory peak.
+[  561.957752] host systemd[79]: openclaw-gateway.service: Scheduled restart job, restart counter is at 1.
+[  561.958123] host systemd[79]: Stopping gateway-companion.service - Gateway companion...
+[  561.958865] host systemd[79]: Stopped gateway-companion.service - Gateway companion.
+[  561.961659] host systemd[79]: Started gateway-companion.service - Gateway companion.
+[  561.962675] host systemd[79]: Starting openclaw-gateway.service - OpenClaw Gateway...
+[  561.974900] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[  563.671476] host node[1481]: [gateway] shutdown budget at startup: drain=315000ms shutdown=325000ms reserve=10000ms exitMargin=5000ms; source=systemd user openclaw-gateway.service TimeoutStopUSec=3
+[  565.592322] host node[1481]: [gateway] ready
+
+===== 652d7f8: no dependents, replacement starts right away =====
+=== generated unit without dependents
+RequiredBy= RequisiteOf= BoundBy= ConsistsOf= 
+old pid 1774
+safe restart requested; gateway will restart momentarily
+new pid 2062 readyz 200 NRestarts=0
+[  590.686292] host node[1774]: [gateway] restart mode: full process restart (supervisor restart)
+[  590.786349] host systemd[79]: Stopped openclaw-gateway.service - OpenClaw Gateway.
+[  590.786853] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[  594.413025] host node[2062]: [gateway] ready
