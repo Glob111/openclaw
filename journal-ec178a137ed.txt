@@ -1,0 +1,217 @@
+## Generated unit: three safe restarts and kill -9
+Restart=always
+RestartMode=normal
+RestartUSec=5s
+RestartSteps=0
+RestartPreventExitStatus=78
+MainPID=5394
+DelegateSubgroup=gateway
+KillMode=mixed
+KillSignal=15
+RestartKillSignal=15
+SendSIGHUP=no
+0::/user.slice/user-1001.slice/user@1001.service/app.slice/openclaw-gateway.service/gateway
+== safe restart 1
+old pid 5394
+safe restart requested; gateway will restart momentarily
+new pid 5683 readyz 200 NRestarts=0
+[  634.625195] host node[5394]: [gateway] received SIGUSR2; restarting; blockers=[]
+[  634.903968] host node[5394]: [gateway] restart mode: full process restart (supervisor restart)
+[  634.933358] host systemd[79]: openclaw-gateway.service: Changed running -> stop-sigterm
+[  634.997739] host systemd[79]: openclaw-gateway.service: Main process exited, code=exited, status=0/SUCCESS (success)
+[  634.997963] host systemd[79]: Stopped openclaw-gateway.service - OpenClaw Gateway.
+[  634.998507] host systemd[79]: openclaw-gateway.service: Changed dead -> running
+[  634.998519] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[  638.668505] host node[5683]: [gateway] ready
+== safe restart 2
+old pid 5683
+safe restart requested; gateway will restart momentarily
+new pid 5976 readyz 200 NRestarts=0
+[  644.570600] host node[5683]: [gateway] received SIGUSR2; restarting; blockers=[]
+[  644.850441] host node[5683]: [gateway] restart mode: full process restart (supervisor restart)
+[  644.880183] host systemd[79]: openclaw-gateway.service: Changed running -> stop-sigterm
+[  644.948166] host systemd[79]: openclaw-gateway.service: Main process exited, code=exited, status=0/SUCCESS (success)
+[  644.948379] host systemd[79]: Stopped openclaw-gateway.service - OpenClaw Gateway.
+[  644.948892] host systemd[79]: openclaw-gateway.service: Changed dead -> running
+[  644.948904] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[  648.660258] host node[5976]: [gateway] ready
+== safe restart 3
+old pid 5976
+safe restart requested; gateway will restart momentarily
+new pid 6269 readyz 200 NRestarts=0
+[  654.518060] host node[5976]: [gateway] received SIGUSR2; restarting; blockers=[]
+[  654.817805] host node[5976]: [gateway] restart mode: full process restart (supervisor restart)
+[  654.847934] host systemd[79]: openclaw-gateway.service: Changed running -> stop-sigterm
+[  654.916447] host systemd[79]: openclaw-gateway.service: Main process exited, code=exited, status=0/SUCCESS (success)
+[  654.916649] host systemd[79]: Stopped openclaw-gateway.service - OpenClaw Gateway.
+[  654.917179] host systemd[79]: openclaw-gateway.service: Changed dead -> running
+[  654.917192] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[  658.605198] host node[6269]: [gateway] ready
+== kill -9
+old 6269 new 6532 readyz 200
+[  663.804239] host systemd[79]: openclaw-gateway.service: Main process exited, code=killed, status=9/KILL
+[  663.805426] host systemd[79]: openclaw-gateway.service: Failed with result 'signal'.
+[  663.805586] host systemd[79]: openclaw-gateway.service: Changed failed-before-auto-restart -> auto-restart
+[  668.858257] host systemd[79]: openclaw-gateway.service: Scheduled restart job, restart counter is at 1.
+[  668.858273] host systemd[79]: openclaw-gateway.service: Changed auto-restart -> auto-restart-queued
+[  668.860772] host systemd[79]: openclaw-gateway.service: Changed auto-restart-queued -> running
+[  668.860858] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[  672.539330] host node[6532]: [gateway] ready
+## Refused and hung handoff
+=== handoff refuse
+old pid 13667
+safe restart requested; gateway will restart momentarily
+new pid 13981 readyz 200 NRestarts=1
+[  981.546833] host node[13667]: [gateway] received SIGUSR2; restarting; blockers=[]
+[  981.860832] host node[13667]: [gateway] restart mode: full process restart (supervisor restart)
+[  981.890728] host shim[13958]: shim: refused try-restart
+[  981.963251] host systemd[79]: openclaw-gateway.service: Main process exited, code=exited, status=0/SUCCESS (success)
+[  981.963365] host systemd[79]: openclaw-gateway.service: Changed running -> dead-before-auto-restart
+[  981.963509] host systemd[79]: openclaw-gateway.service: Changed dead-before-auto-restart -> auto-restart
+[  987.109481] host systemd[79]: openclaw-gateway.service: Scheduled restart job, restart counter is at 1.
+[  987.109499] host systemd[79]: openclaw-gateway.service: Changed auto-restart -> auto-restart-queued
+[  987.111835] host systemd[79]: openclaw-gateway.service: Changed auto-restart-queued -> running
+[  987.111912] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[  990.802129] host node[13981]: [gateway] ready
+=== handoff hang
+old pid 14179
+safe restart requested; gateway will restart momentarily
+new pid 14493 readyz 200 NRestarts=1
+[ 1001.609178] host node[14179]: [gateway] received SIGUSR2; restarting; blockers=[]
+[ 1001.895262] host node[14179]: [gateway] restart mode: full process restart (supervisor restart)
+[ 1001.925265] host shim[14468]: shim: hanging try-restart
+[ 1002.531579] host systemd[79]: openclaw-gateway.service: Main process exited, code=exited, status=0/SUCCESS (success)
+[ 1002.531676] host systemd[79]: openclaw-gateway.service: Changed running -> dead-before-auto-restart
+[ 1002.531815] host systemd[79]: openclaw-gateway.service: Changed dead-before-auto-restart -> auto-restart
+[ 1007.609522] host systemd[79]: openclaw-gateway.service: Scheduled restart job, restart counter is at 1.
+[ 1007.609538] host systemd[79]: openclaw-gateway.service: Changed auto-restart -> auto-restart-queued
+[ 1007.611867] host systemd[79]: openclaw-gateway.service: Changed auto-restart-queued -> running
+[ 1007.611933] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[ 1011.403323] host node[14493]: [gateway] ready
+inactive
+## Custom drop-ins and concurrent stop
+=== RestartSteps
+old pid 7680
+safe restart requested; gateway will restart momentarily
+new pid 7984 readyz 200 NRestarts=1
+[  710.300631] host node[7680]: [gateway] received SIGUSR2; restarting; blockers=[]
+[  710.582224] host node[7680]: [gateway] restart mode: full process restart (supervisor restart)
+[  710.677021] host systemd[79]: openclaw-gateway.service: Main process exited, code=exited, status=0/SUCCESS (success)
+[  710.677126] host systemd[79]: openclaw-gateway.service: Changed running -> dead-before-auto-restart
+[  710.677266] host systemd[79]: openclaw-gateway.service: Changed dead-before-auto-restart -> auto-restart
+[  715.860991] host systemd[79]: openclaw-gateway.service: Scheduled restart job, restart counter is at 1.
+[  715.861038] host systemd[79]: openclaw-gateway.service: Changed auto-restart -> auto-restart-queued
+[  715.863418] host systemd[79]: openclaw-gateway.service: Changed auto-restart-queued -> running
+[  715.863489] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[  719.582439] host node[7984]: [gateway] ready
+=== SIGKILL restart signal
+old pid 8183
+safe restart requested; gateway will restart after active work drains (bounded wait; may force after the timeout expires)
+1 active gateway request(s): idle-task
+new pid 8490 readyz 200 NRestarts=1
+[  730.597400] host node[8183]: [gateway] received SIGUSR2; restarting; blockers=[]
+[  730.877193] host node[8183]: [gateway] restart mode: full process restart (supervisor restart)
+[  730.974037] host systemd[79]: openclaw-gateway.service: Main process exited, code=exited, status=0/SUCCESS (success)
+[  730.974150] host systemd[79]: openclaw-gateway.service: Changed running -> dead-before-auto-restart
+[  730.974294] host systemd[79]: openclaw-gateway.service: Changed dead-before-auto-restart -> auto-restart
+[  736.113217] host systemd[79]: openclaw-gateway.service: Scheduled restart job, restart counter is at 1.
+[  736.113238] host systemd[79]: openclaw-gateway.service: Changed auto-restart -> auto-restart-queued
+[  736.115850] host systemd[79]: openclaw-gateway.service: Changed auto-restart-queued -> running
+[  736.115975] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[  739.888483] host node[8490]: [gateway] ready
+=== RestartSec=20
+old pid 8686
+safe restart requested; gateway will restart momentarily
+new pid 9048 readyz 200 NRestarts=1
+[  750.205520] host node[8686]: [gateway] received SIGUSR2; restarting; blockers=[]
+[  750.496304] host node[8686]: [gateway] restart mode: full process restart (supervisor restart)
+[  750.597389] host systemd[79]: openclaw-gateway.service: Main process exited, code=exited, status=0/SUCCESS (success)
+[  750.597486] host systemd[79]: openclaw-gateway.service: Changed running -> dead-before-auto-restart
+[  750.597639] host systemd[79]: openclaw-gateway.service: Changed dead-before-auto-restart -> auto-restart
+[  770.611423] host systemd[79]: openclaw-gateway.service: Scheduled restart job, restart counter is at 1.
+[  770.611434] host systemd[79]: openclaw-gateway.service: Changed auto-restart -> auto-restart-queued
+[  770.614535] host systemd[79]: openclaw-gateway.service: Changed auto-restart-queued -> running
+[  770.614601] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[  774.588052] host node[9048]: [gateway] ready
+=== direct with PartOf companion
+old pid 9263
+safe restart requested; gateway will restart after active work drains (bounded wait; may force after the timeout expires)
+1 active gateway request(s): idle-task
+new pid 9573 readyz 200 NRestarts=1
+[  786.586077] host node[9263]: [gateway] received SIGUSR2; restarting; blockers=[]
+[  786.867288] host node[9263]: [gateway] restart mode: full process restart (supervisor restart)
+[  786.962857] host systemd[79]: openclaw-gateway.service: Main process exited, code=exited, status=0/SUCCESS (success)
+[  786.962961] host systemd[79]: openclaw-gateway.service: Changed running -> auto-restart
+[  792.113090] host systemd[79]: openclaw-gateway.service: Scheduled restart job, restart counter is at 1.
+[  792.113113] host systemd[79]: openclaw-gateway.service: Changed auto-restart -> auto-restart-queued
+[  792.115449] host systemd[79]: openclaw-gateway.service: Changed auto-restart-queued -> running
+[  792.115524] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[  795.799291] host node[9573]: [gateway] ready
+companion before 9491 after 9491 active
+=== stop +0s after safe restart: inactive MainPID=0
+[  806.175995] host node[9775]: [gateway] received SIGUSR2; restarting; blockers=[]
+[  806.285034] host node[9775]: [gateway] received SIGTERM during shutdown; finishing shutdown without restart
+[  806.457760] host node[9775]: [gateway] restart mode: full process restart (supervisor restart)
+[  806.540315] host systemd[79]: openclaw-gateway.service: Main process exited, code=exited, status=0/SUCCESS (success)
+[  806.540532] host systemd[79]: Stopped openclaw-gateway.service - OpenClaw Gateway.
+=== stop +0.3s after safe restart: inactive MainPID=0
+[  822.431689] host node[10071]: [gateway] received SIGUSR2; restarting; blockers=[]
+[  822.738657] host node[10071]: [gateway] restart mode: full process restart (supervisor restart)
+[  822.839569] host systemd[79]: openclaw-gateway.service: Main process exited, code=exited, status=0/SUCCESS (success)
+[  822.839788] host systemd[79]: Stopped openclaw-gateway.service - OpenClaw Gateway.
+[  822.840364] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[  822.850955] host systemd[79]: openclaw-gateway.service: Main process exited, code=killed, status=15/TERM (success)
+[  822.851115] host systemd[79]: Stopped openclaw-gateway.service - OpenClaw Gateway.
+=== stop +0.6s after safe restart: inactive MainPID=0
+[  838.751998] host node[10371]: [gateway] received SIGUSR2; restarting; blockers=[]
+[  839.035755] host node[10371]: [gateway] restart mode: full process restart (supervisor restart)
+[  839.132271] host systemd[79]: openclaw-gateway.service: Main process exited, code=exited, status=0/SUCCESS (success)
+[  839.132480] host systemd[79]: Stopped openclaw-gateway.service - OpenClaw Gateway.
+[  839.133017] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[  840.483378] host systemd[79]: openclaw-gateway.service: Main process exited, code=exited, status=143/n/a (success)
+[  840.483579] host systemd[79]: Stopped openclaw-gateway.service - OpenClaw Gateway.
+=== stop +1s after safe restart: inactive MainPID=0
+[  856.348915] host node[10730]: [gateway] received SIGUSR2; restarting; blockers=[]
+[  856.666635] host node[10730]: [gateway] restart mode: full process restart (supervisor restart)
+[  856.766517] host systemd[79]: openclaw-gateway.service: Main process exited, code=exited, status=0/SUCCESS (success)
+[  856.766749] host systemd[79]: Stopped openclaw-gateway.service - OpenClaw Gateway.
+[  856.767308] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[  858.413146] host systemd[79]: openclaw-gateway.service: Main process exited, code=exited, status=143/n/a (success)
+[  858.413350] host systemd[79]: Stopped openclaw-gateway.service - OpenClaw Gateway.
+=== stop +1.5s after safe restart: inactive MainPID=0
+[  874.269979] host node[11107]: [gateway] received SIGUSR2; restarting; blockers=[]
+[  874.553044] host node[11107]: [gateway] restart mode: full process restart (supervisor restart)
+[  874.650059] host systemd[79]: openclaw-gateway.service: Main process exited, code=exited, status=0/SUCCESS (success)
+[  874.650275] host systemd[79]: Stopped openclaw-gateway.service - OpenClaw Gateway.
+[  874.650803] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[  876.273987] host systemd[79]: openclaw-gateway.service: Main process exited, code=exited, status=143/n/a (success)
+[  876.274209] host systemd[79]: Stopped openclaw-gateway.service - OpenClaw Gateway.
+## Companion with BindsTo
+BoundBy=companion.service companion=active
+old pid 11500
+safe restart requested; gateway will restart after active work drains (bounded wait; may force after the timeout expires)
+1 active gateway request(s): idle-task
+new pid 11813 readyz 200 NRestarts=1
+[  893.862313] host node[11500]: [gateway] received SIGUSR2; restarting; blockers=[]
+[  894.188954] host node[11500]: [gateway] restart mode: full process restart (supervisor restart)
+[  894.302236] host systemd[79]: openclaw-gateway.service: Main process exited, code=exited, status=0/SUCCESS (success)
+[  894.302334] host systemd[79]: openclaw-gateway.service: Changed running -> dead-before-auto-restart
+[  894.302508] host systemd[79]: openclaw-gateway.service: Changed dead-before-auto-restart -> auto-restart
+[  899.359951] host systemd[79]: openclaw-gateway.service: Scheduled restart job, restart counter is at 1.
+[  899.359967] host systemd[79]: openclaw-gateway.service: Changed auto-restart -> auto-restart-queued
+[  899.362464] host systemd[79]: openclaw-gateway.service: Changed auto-restart-queued -> running
+[  899.362536] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[  903.054052] host node[11813]: [gateway] ready
+companion after: inactive
+=== generated unit again, no companion
+old pid 12093
+safe restart requested; gateway will restart momentarily
+new pid 12379 readyz 200 NRestarts=0
+[  916.426884] host node[12093]: [gateway] received SIGUSR2; restarting; blockers=[]
+[  916.707381] host node[12093]: [gateway] restart mode: full process restart (supervisor restart)
+[  916.737116] host systemd[79]: openclaw-gateway.service: Changed running -> stop-sigterm
+[  916.804096] host systemd[79]: openclaw-gateway.service: Main process exited, code=exited, status=0/SUCCESS (success)
+[  916.804313] host systemd[79]: Stopped openclaw-gateway.service - OpenClaw Gateway.
+[  916.804855] host systemd[79]: openclaw-gateway.service: Changed dead -> running
+[  916.804868] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[  920.584174] host node[12379]: [gateway] ready
