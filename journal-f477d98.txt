@@ -1,0 +1,261 @@
+Package built from f477d98b115, sha256 5d7fec8fc47037124dd449e758e60fe2326d0c3a5ccb5bc0a7a82761e03f7705.
+Docker, Debian trixie, systemd 257, synthetic state. journalctl --user -o short-monotonic, host and dates redacted.
+
+##### Run 1: cases 1, control, 2-5
+OpenClaw 2026.12.21 (f477d98)
+systemd 257 (257.13-1~deb13u1)
+waiting out the 300 s start limit window
+RestartUSec=5s KillMode=mixed StartLimitIntervalUSec=5min StartLimitBurst=10 
+
+=== 1. eligible generated unit, unchanged, older than its start limit window
+added to unit file:
+StartLimitIntervalUSec=5min
+DropInPaths= uptime_s=312
+old pid 2439
+safe restart requested; gateway will restart momentarily
+new pid 2754 readyz 200 NRestarts=0
+[ 1374.484370] host node[2439]: [gateway] shutdown budget at shutdown: drain=314984ms shutdown=324984ms reserve=10000ms exitMargin=5000ms; source=systemd user openclaw-gateway.service TimeoutStopUSec=
+[ 1374.860637] host node[2439]: [gateway] restart mode: full process restart (supervisor restart)
+[ 1374.896178] host systemd[79]: Stopping openclaw-gateway.service - OpenClaw Gateway...
+[ 1374.946640] host systemd[79]: Stopped openclaw-gateway.service - OpenClaw Gateway.
+[ 1374.946656] host systemd[79]: openclaw-gateway.service: Consumed 16.925s CPU time, 1.3G memory peak.
+[ 1374.947395] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[ 1376.809961] host node[2754]: [gateway] shutdown budget at startup: drain=315000ms shutdown=325000ms reserve=10000ms exitMargin=5000ms; source=systemd user openclaw-gateway.service TimeoutStopUSec=3
+[ 1378.534088] host node[2754]: [gateway] worker startup state: {"workerCount":7,"sqliteReaderMetrics":[{"operation":"plugins.metadata.read","count":1,"readBytes":0},{"operation":"gatewayOwnerLease.re
+[ 1378.883660] host node[2754]: [gateway] ready
+
+=== control: same unit with only the start limit off
+added to unit file:
+  StartLimitIntervalSec=0
+StartLimitIntervalUSec=0
+DropInPaths= uptime_s=7
+old pid 3029
+safe restart requested; gateway will restart momentarily
+new pid 3321 readyz 200 NRestarts=0
+[ 1395.497241] host node[3029]: [gateway] shutdown budget at shutdown: drain=314983ms shutdown=324983ms reserve=10000ms exitMargin=5000ms; source=systemd user openclaw-gateway.service TimeoutStopUSec=
+[ 1395.783063] host node[3029]: [gateway] restart mode: full process restart (supervisor restart)
+[ 1395.814367] host systemd[79]: Stopping openclaw-gateway.service - OpenClaw Gateway...
+[ 1395.882593] host systemd[79]: Stopped openclaw-gateway.service - OpenClaw Gateway.
+[ 1395.882608] host systemd[79]: openclaw-gateway.service: Consumed 11.109s CPU time, 1.3G memory peak.
+[ 1395.883214] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[ 1397.600921] host node[3321]: [gateway] shutdown budget at startup: drain=315000ms shutdown=325000ms reserve=10000ms exitMargin=5000ms; source=systemd user openclaw-gateway.service TimeoutStopUSec=3
+[ 1399.254465] host node[3321]: [gateway] worker startup state: {"workerCount":7,"sqliteReaderMetrics":[{"operation":"plugins.metadata.read","count":1,"readBytes":0},{"operation":"gatewayOwnerLease.re
+[ 1399.636243] host node[3321]: [gateway] ready
+
+=== 2. KillMode=control-group with a child that needs 8 s to clean up
+added to unit file:
+  StartLimitIntervalSec=0
+  KillMode=control-group
+  ExecStartPost=/bin/sh -c "setsid /home/gw/counted-child.sh >/dev/null 2>&1 &"
+StartLimitIntervalUSec=0
+DropInPaths= uptime_s=7
+old pid 3594
+1 active gateway request(s): idle-task
+new pid 3948 readyz 200 NRestarts=1
+[ 1416.457495] host node[3594]: [gateway] shutdown budget at shutdown: drain=314983ms shutdown=324983ms reserve=10000ms exitMargin=5000ms; source=systemd user openclaw-gateway.service TimeoutStopUSec=
+[ 1416.735178] host node[3594]: [gateway] restart mode: full process restart (supervisor restart)
+[ 1416.886524] host hook[3892]: child got SIGTERM
+[ 1424.896421] host hook[3928]: slow child finished cleanup
+[ 1424.897575] host systemd[79]: openclaw-gateway.service: Consumed 10.860s CPU time, 1.4G memory peak.
+[ 1429.983926] host systemd[79]: openclaw-gateway.service: Scheduled restart job, restart counter is at 1.
+[ 1429.986991] host systemd[79]: Starting openclaw-gateway.service - OpenClaw Gateway...
+[ 1430.002385] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[ 1431.909940] host node[3948]: [gateway] shutdown budget at startup: drain=315000ms shutdown=325000ms reserve=10000ms exitMargin=5000ms; source=systemd user openclaw-gateway.service TimeoutStopUSec=3
+[ 1433.588333] host node[3948]: [gateway] worker startup state: {"workerCount":7,"sqliteReaderMetrics":[{"operation":"plugins.metadata.read","count":1,"readBytes":0},{"operation":"gatewayOwnerLease.re
+[ 1433.945090] host node[3948]: [gateway] ready
+
+=== 3. PropagatesStopTo= companion ordered Before= with JobTimeoutSec=5s
+added to unit file:
+  StartLimitIntervalSec=0
+  PropagatesStopTo=gateway-companion.service
+  ExecStartPost=/bin/sh -c "setsid /home/gw/slow-child.sh >/dev/null 2>&1 &"
+StartLimitIntervalUSec=0
+DropInPaths= uptime_s=9
+old pid 4238
+safe restart requested; gateway will restart momentarily
+new pid 4557 readyz 200 NRestarts=1
+[ 1460.471826] host node[4238]: [gateway] shutdown budget at shutdown: drain=314986ms shutdown=324986ms reserve=10000ms exitMargin=5000ms; source=systemd user openclaw-gateway.service TimeoutStopUSec=
+[ 1460.758495] host node[4238]: [gateway] restart mode: full process restart (supervisor restart)
+[ 1460.861103] host systemd[79]: openclaw-gateway.service: Killing process 4240 (slow-child.sh) with signal SIGKILL.
+[ 1460.861138] host systemd[79]: openclaw-gateway.service: Killing process 4243 (sleep) with signal SIGKILL.
+[ 1460.861550] host systemd[79]: openclaw-gateway.service: Consumed 11.190s CPU time, 1.4G memory peak.
+[ 1460.861603] host systemd[79]: Stopping gateway-companion.service - Gateway companion...
+[ 1460.861809] host systemd[79]: Stopped gateway-companion.service - Gateway companion.
+[ 1465.988946] host systemd[79]: openclaw-gateway.service: Scheduled restart job, restart counter is at 1.
+[ 1465.994155] host systemd[79]: Starting openclaw-gateway.service - OpenClaw Gateway...
+[ 1466.008900] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[ 1467.765382] host node[4557]: [gateway] shutdown budget at startup: drain=315000ms shutdown=325000ms reserve=10000ms exitMargin=5000ms; source=systemd user openclaw-gateway.service TimeoutStopUSec=3
+[ 1469.905993] host node[4557]: [gateway] worker startup state: {"workerCount":7,"sqliteReaderMetrics":[{"operation":"plugins.metadata.read","count":1,"readBytes":0},{"operation":"gatewayOwnerLease.re
+[ 1470.245528] host node[4557]: [gateway] ready
+companion inactive
+prepare.service is inactive before the restart
+
+=== 4. Requires= and After= a oneshot with JobTimeoutSec=5s
+added to unit file:
+  StartLimitIntervalSec=0
+  Requires=prepare.service
+  After=prepare.service
+  ExecStartPost=/bin/sh -c "setsid /home/gw/slow-child.sh >/dev/null 2>&1 &"
+StartLimitIntervalUSec=0
+DropInPaths= uptime_s=7
+old pid 4846
+safe restart requested; gateway will restart momentarily
+new pid 5169 readyz 200 NRestarts=1
+[ 1487.241362] host node[4846]: [gateway] shutdown budget at shutdown: drain=314984ms shutdown=324984ms reserve=10000ms exitMargin=5000ms; source=systemd user openclaw-gateway.service TimeoutStopUSec=
+[ 1487.526365] host node[4846]: [gateway] restart mode: full process restart (supervisor restart)
+[ 1487.630777] host systemd[79]: openclaw-gateway.service: Killing process 4848 (slow-child.sh) with signal SIGKILL.
+[ 1487.630813] host systemd[79]: openclaw-gateway.service: Killing process 4850 (sleep) with signal SIGKILL.
+[ 1487.631234] host systemd[79]: openclaw-gateway.service: Consumed 10.845s CPU time, 1.3G memory peak.
+[ 1492.735776] host systemd[79]: openclaw-gateway.service: Scheduled restart job, restart counter is at 1.
+[ 1492.737741] host systemd[79]: Starting prepare.service - prepare...
+[ 1492.755805] host hook[5166]: prepare ran
+[ 1492.756423] host systemd[79]: Finished prepare.service - prepare.
+[ 1492.757231] host systemd[79]: Starting openclaw-gateway.service - OpenClaw Gateway...
+[ 1492.760307] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[ 1494.663025] host node[5169]: [gateway] shutdown budget at startup: drain=315000ms shutdown=325000ms reserve=10000ms exitMargin=5000ms; source=systemd user openclaw-gateway.service TimeoutStopUSec=3
+[ 1496.554049] host node[5169]: [gateway] worker startup state: {"workerCount":7,"sqliteReaderMetrics":[{"operation":"plugins.metadata.read","count":1,"readBytes":0},{"operation":"gatewayOwnerLease.re
+[ 1496.905530] host node[5169]: [gateway] ready
+
+=== 5. OnSuccess= hook with OnSuccessJobMode=flush
+added to unit file:
+  StartLimitIntervalSec=0
+  OnSuccess=cleanup-hook.service
+  OnSuccessJobMode=flush
+StartLimitIntervalUSec=0
+DropInPaths= uptime_s=7
+old pid 5448
+safe restart requested; gateway will restart momentarily
+new pid 5760 readyz 200 NRestarts=1
+[ 1513.771766] host node[5448]: [gateway] shutdown budget at shutdown: drain=314977ms shutdown=324977ms reserve=10000ms exitMargin=5000ms; source=systemd user openclaw-gateway.service TimeoutStopUSec=
+[ 1514.274417] host node[5448]: [gateway] restart mode: full process restart (supervisor restart)
+[ 1514.431774] host systemd[79]: openclaw-gateway.service: Consumed 12.573s CPU time, 1.3G memory peak.
+[ 1514.431791] host systemd[79]: openclaw-gateway.service: Triggering OnSuccess= dependencies.
+[ 1514.433151] host systemd[79]: Starting cleanup-hook.service - cleanup-hook...
+[ 1514.445511] host hook[5739]: success hook ran
+[ 1514.446091] host systemd[79]: Finished cleanup-hook.service - cleanup-hook.
+[ 1519.478505] host systemd[79]: openclaw-gateway.service: Scheduled restart job, restart counter is at 1.
+[ 1519.480363] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[ 1522.182835] host node[5760]: [gateway] shutdown budget at startup: drain=315000ms shutdown=325000ms reserve=10000ms exitMargin=5000ms; source=systemd user openclaw-gateway.service TimeoutStopUSec=3
+[ 1524.486357] host node[5760]: [gateway] worker startup state: {"workerCount":7,"sqliteReaderMetrics":[{"operation":"plugins.metadata.read","count":1,"readBytes":0},{"operation":"gatewayOwnerLease.re
+[ 1524.928283] host node[5760]: [gateway] ready
+DONE
+
+##### Run 2: cases 3 and 4 with KillMode=control-group
+OpenClaw 2026.12.21 (f477d98)
+systemd 257 (257.13-1~deb13u1)
+Failed to connect to user scope bus via local transport: No such file or directory
+Failed to connect to user scope bus via local transport: No such file or directory
+
+=== 3b. KillMode=control-group, PropagatesStopTo= companion ordered Before= with JobTimeoutSec=5s
+added to unit file:
+  StartLimitIntervalSec=0
+  PropagatesStopTo=gateway-companion.service
+  KillMode=control-group
+  ExecStartPost=/bin/sh -c "setsid /home/gw/counted-child.sh >/dev/null 2>&1 &"
+StartLimitIntervalUSec=0
+DropInPaths= uptime_s=10
+old pid 117
+safe restart requested; gateway will restart momentarily
+new pid 489 readyz 200 NRestarts=1
+[   12.059503] host node[117]: [gateway] shutdown budget at shutdown: drain=314988ms shutdown=324988ms reserve=10000ms exitMargin=5000ms; source=systemd user openclaw-gateway.service TimeoutStopUSec=3
+[   12.333363] host node[117]: [gateway] restart mode: full process restart (supervisor restart)
+[   12.422371] host systemd[106]: Stopping gateway-companion.service - Gateway companion...
+[   12.422551] host systemd[106]: Stopped gateway-companion.service - Gateway companion.
+[   12.425485] host hook[431]: child got SIGTERM
+[   20.443770] host hook[466]: slow child finished cleanup
+[   20.444828] host systemd[106]: openclaw-gateway.service: Consumed 12.023s CPU time.
+[   25.683911] host systemd[106]: openclaw-gateway.service: Scheduled restart job, restart counter is at 1.
+[   25.685360] host systemd[106]: Starting openclaw-gateway.service - OpenClaw Gateway...
+[   25.695931] host systemd[106]: Started openclaw-gateway.service - OpenClaw Gateway.
+[   27.436279] host node[489]: [gateway] shutdown budget at startup: drain=315000ms shutdown=325000ms reserve=10000ms exitMargin=5000ms; source=systemd user openclaw-gateway.service TimeoutStopUSec=33
+[   29.059240] host node[489]: [gateway] worker startup state: {"workerCount":7,"sqliteReaderMetrics":[{"operation":"plugins.metadata.read","count":1,"readBytes":0},{"operation":"gatewayOwnerLease.rea
+[   29.391992] host node[489]: [gateway] ready
+companion inactive
+prepare.service is inactive before the restart
+
+=== 4b. KillMode=control-group, Requires= and After= a oneshot with JobTimeoutSec=5s
+added to unit file:
+  StartLimitIntervalSec=0
+  Requires=prepare.service
+  After=prepare.service
+  KillMode=control-group
+  ExecStartPost=/bin/sh -c "setsid /home/gw/counted-child.sh >/dev/null 2>&1 &"
+StartLimitIntervalUSec=0
+DropInPaths= uptime_s=6
+old pid 785
+safe restart requested; gateway will restart momentarily
+new pid 1140 readyz 200 NRestarts=1
+[   53.611078] host node[785]: [gateway] shutdown budget at shutdown: drain=314985ms shutdown=324985ms reserve=10000ms exitMargin=5000ms; source=systemd user openclaw-gateway.service TimeoutStopUSec=3
+[   53.879580] host node[785]: [gateway] restart mode: full process restart (supervisor restart)
+[   53.981725] host hook[1079]: child got SIGTERM
+[   61.999104] host hook[1113]: slow child finished cleanup
+[   61.999939] host systemd[106]: openclaw-gateway.service: Consumed 10.322s CPU time.
+[   67.030774] host systemd[106]: openclaw-gateway.service: Scheduled restart job, restart counter is at 1.
+[   67.032834] host systemd[106]: Starting prepare.service - prepare...
+[   67.054042] host hook[1137]: prepare ran
+[   67.054626] host systemd[106]: Finished prepare.service - prepare.
+[   67.055656] host systemd[106]: Starting openclaw-gateway.service - OpenClaw Gateway...
+[   67.060591] host systemd[106]: Started openclaw-gateway.service - OpenClaw Gateway.
+[   68.732490] host node[1140]: [gateway] shutdown budget at startup: drain=315000ms shutdown=325000ms reserve=10000ms exitMargin=5000ms; source=systemd user openclaw-gateway.service TimeoutStopUSec=3
+[   70.335204] host node[1140]: [gateway] worker startup state: {"workerCount":7,"sqliteReaderMetrics":[{"operation":"plugins.metadata.read","count":1,"readBytes":0},{"operation":"gatewayOwnerLease.re
+[   70.662409] host node[1140]: [gateway] ready
+DONE
+
+##### Upgrade survivor, update-restart-auth (published baseline to this package)
+==> upgrade-survivor:prepare-update-restart-probe
+==> upgrade-survivor:prepare-update-restart-probe passed 9s (total 56s)
+==> upgrade-survivor:assert-legacy-plugin-dependency-debris
+==> upgrade-survivor:assert-legacy-plugin-dependency-debris passed 0s (total 57s)
+==> upgrade-survivor:assert-baseline
+==> upgrade-survivor:assert-baseline passed 0s (total 57s)
+Updating baseline openclaw@2026.12.22 to target tarball:file:/tmp/openclaw-current.tgz (2026.12.21)
+==> upgrade-survivor:package-update-command launch attempted
+==> upgrade-survivor:package-update-command wrapper-exit=0 elapsed=43s
+==> upgrade-survivor:assert-automatic-migration
+==> upgrade-survivor:assert-automatic-migration passed 1s (total 172s)
+==> upgrade-survivor:assert-prepublish-requests
+==> upgrade-survivor:assert-prepublish-requests passed 2s (total 174s)
+==> upgrade-survivor:assert-package-local-dependency-cleanup
+==> upgrade-survivor:assert-package-local-dependency-cleanup passed 0s (total 174s)
+==> upgrade-survivor:assert-legacy-plugin-dependency-debris-cleaned
+==> upgrade-survivor:assert-legacy-plugin-dependency-debris-cleaned passed 0s (total 221s)
+==> upgrade-survivor:assert-legacy-runtime-deps-symlink-repaired
+==> upgrade-survivor:assert-legacy-runtime-deps-symlink-repaired passed 0s (total 221s)
+==> upgrade-survivor:assert-survival
+==> upgrade-survivor:assert-survival passed 0s (total 223s)
+==> upgrade-survivor:prepare-restart-inference
+==> upgrade-survivor:prepare-restart-inference passed 2s (total 226s)
+==> upgrade-survivor:prepare-restart-plugin-selectors
+==> upgrade-survivor:prepare-restart-plugin-selectors passed 0s (total 226s)
+==> upgrade-survivor:prepare-restart-fixture
+==> upgrade-survivor:prepare-restart-package
+==> upgrade-survivor:prepare-restart-package passed 5s (total 231s)
+==> upgrade-survivor:prepare-restart-runtime
+==> upgrade-survivor:prepare-restart-runtime passed 0s (total 231s)
+==> upgrade-survivor:prepare-restart-plugin-discord
+==> upgrade-survivor:prepare-restart-plugin-discord passed 0s (total 231s)
+==> upgrade-survivor:prepare-restart-plugin-whatsapp
+==> upgrade-survivor:prepare-restart-plugin-whatsapp passed 1s (total 232s)
+==> upgrade-survivor:prepare-restart-fixture passed 6s (total 232s)
+==> upgrade-survivor:prepare-restart-manager
+==> upgrade-survivor:prepare-restart-manager passed 0s (total 232s)
+==> upgrade-survivor:prepare-recovery-service
+==> upgrade-survivor:prepare-recovery-service passed 10s (total 242s)
+==> upgrade-survivor:prepared-gateway-auth
+==> upgrade-survivor:prepared-gateway-auth passed 2s (total 244s)
+==> upgrade-survivor:recovery-update-restart
+Updating baseline openclaw@2026.12.22 to target tarball:file:/tmp/openclaw-upgrade-survivor-runtime/restart-fixture.UOKOKz/future.tgz (2026.12.22-first-hop.0)
+==> upgrade-survivor:package-update-command launch attempted
+==> upgrade-survivor:package-update-command wrapper-exit=0 elapsed=65s
+==> upgrade-survivor:recovery-update-restart passed 67s (total 311s)
+==> upgrade-survivor:assert-restart-serving-turn
+==> upgrade-survivor:assert-restart-serving-turn passed 3s (total 400s)
+==> upgrade-survivor:assert-prepublish-recovery-requests
+==> upgrade-survivor:assert-prepublish-recovery-requests passed 2s (total 402s)
+==> upgrade-survivor:gateway-start
+==> upgrade-survivor:gateway-start passed 0s (total 402s)
+==> upgrade-survivor:gateway-probes
+==> upgrade-survivor:gateway-probes passed 0s (total 402s)
+==> upgrade-survivor:gateway-status
+==> upgrade-survivor:gateway-status passed 2s (total 404s)
+Upgrade survivor Docker E2E passed baseline=openclaw@2026.12.22 scenario=base candidate=2026.12.21 updateRestartMode=auto-auth idempotence=n/as startup=10s updateRestart=66s healthz=1s readyz=1s status=2s.
