@@ -1,0 +1,31 @@
+=== JobTimeoutSec=5s, KillMode=control-group, child takes 8 s to exit
+KillMode=control-group JobTimeoutUSec=5s JobRunningTimeoutUSec=5s 
+old pid 671
+safe restart requested; gateway will restart momentarily
+new pid 1016 readyz 200 NRestarts=1
+[  409.489573] host node[671]: [gateway] restart mode: full process restart (supervisor restart)
+[  417.595282] host hook[993]: slow child finished cleanup
+[  422.773746] host systemd[79]: openclaw-gateway.service: Scheduled restart job, restart counter is at 1.
+[  422.789128] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[  426.611908] host node[1016]: [gateway] ready
+state=active result=success
+=== JobRunningTimeoutSec=5s, KillMode=control-group, child takes 8 s to exit
+KillMode=control-group JobTimeoutUSec=infinity JobRunningTimeoutUSec=5s 
+old pid 1300
+1 active gateway request(s): idle-task
+new pid 1648 readyz 200 NRestarts=1
+[  448.968217] host node[1300]: [gateway] restart mode: full process restart (supervisor restart)
+[  457.072384] host hook[1627]: slow child finished cleanup
+[  462.245642] host systemd[79]: openclaw-gateway.service: Scheduled restart job, restart counter is at 1.
+[  462.263749] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[  465.866891] host node[1648]: [gateway] ready
+state=active result=success
+=== generated unit without a job deadline
+JobTimeoutUSec=infinity JobRunningTimeoutUSec=infinity 
+old pid 1932
+1 active gateway request(s): idle-task
+new pid 2223 readyz 200 NRestarts=0
+[  488.323005] host node[1932]: [gateway] restart mode: full process restart (supervisor restart)
+[  488.421683] host systemd[79]: Stopped openclaw-gateway.service - OpenClaw Gateway.
+[  488.422174] host systemd[79]: Started openclaw-gateway.service - OpenClaw Gateway.
+[  492.034657] host node[2223]: [gateway] ready
