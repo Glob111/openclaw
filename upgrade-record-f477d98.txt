@@ -1,0 +1,185 @@
+Upgrade record from the same update-restart-auth run as journal-f477d98.txt. Synthetic state.
+
+### update.json.settled
+{
+  "runId": "9aec5539-c125-4681-95d5-54f042757eb2",
+  "createdAtMs": 1798491647291,
+  "updatedAtMs": 1798491696767,
+  "trigger": "cli",
+  "phase": "finished",
+  "status": "succeeded",
+  "reason": null,
+  "origin": {
+    "cause": "none"
+  },
+  "target": {
+    "kind": "package",
+    "version": "2026.12.21"
+  },
+  "before": {
+    "version": "2026.12.22"
+  },
+  "after": {
+    "version": "2026.12.21",
+    "buildId": "2026.12.21-f477d98b115b-2026-12-28T20-47-34.432Z"
+  },
+  "steps": [
+    {
+      "step": "requested",
+      "status": "completed",
+      "startedAtMs": 1798491647291,
+      "endedAtMs": 1798491648856
+    },
+    {
+      "step": "staging",
+      "status": "completed",
+      "startedAtMs": 1798491648856,
+      "endedAtMs": 1798491684422
+    },
+    {
+      "step": "prepare:databases",
+      "status": "completed",
+      "startedAtMs": 1798491648900,
+      "endedAtMs": 1798491649158
+    },
+    {
+      "step": "prepare:pack",
+      "status": "completed",
+      "startedAtMs": 1798491649163,
+      "endedAtMs": 1798491650920
+    },
+    {
+      "step": "prepare:install",
+      "status": "completed",
+      "startedAtMs": 1798491650930,
+      "endedAtMs": 1798491684406
+    },
+    {
+      "step": "validating",
+      "status": "completed",
+      "startedAtMs": 1798491684422,
+      "endedAtMs": 1798491688738
+    },
+    {
+      "step": "candidate-release-check",
+      "status": "completed",
+      "startedAtMs": 1798491684436,
+      "endedAtMs": 1798491685650
+    },
+    {
+      "step": "service-definition",
+      "status": "completed",
+      "detail": "Refreshed Gateway service definition. Backup: ~/.config/systemd/user/openclaw-gateway.service.reconcile-f56adef4-c90e-4738-ab1d-75b6c9545d29.bak, ~/.openclaw/gateway.systemd.env.reconcile-f56adef4-c90e-4738-ab1d-75b6c9545d29.bak, ~/.config/systemd/user/openclaw-gateway.service.reconcile-f56adef4-c90e-4738-ab1d-75b6c9545d29.receipt.bak"
+    },
+    {
+      "step": "activating",
+      "status": "completed",
+      "startedAtMs": 1798491688738,
+      "endedAtMs": 1798491696757
+    },
+    {
+      "step": "notice:activating",
+      "status": "skipped",
+      "endedAtMs": 1798491695971,
+      "detail": "no delivery target"
+    },
+    {
+      "step": "restarting",
+      "status": "completed",
+      "endedAtMs": 1798491696664
+    }
+  ],
+  "verification": {
+    "booted": true,
+    "runningVersion": "2026.12.21",
+    "runningBuildId": "2026.12.21-f477d98b115b-2026-12-28T20-47-34.432Z",
+    "serviceRunning": true,
+    "versionMatch": true,
+    "coreReady": true
+  },
+  "repair": [],
+  "confirmedAtMs": 1798491696664,
+  "finishedAtMs": 1798491696767,
+  "downtimeMs": null
+}
+
+### update.json.trial.after
+{"runId":"9aec5539-c125-4681-95d5-54f042757eb2","target":"releases/ee4b0057-076f-4955-a96e-d758abb4d8bc/openclaw","previous":"/tmp/openclaw-upgrade-survivor-runtime/npm-prefix/lib/node_modules/openclaw","version":"2026.12.21","buildId":"2026.12.21-f477d98b115b-2026-12-28T20-47-34.432Z","acceptCapabilities":false,"v":2,"phase":"committed","createdAt":1798491688966,"attempts":1,"config":"/home/appuser/.openclaw/openclaw.json","outcome":{"status":"succeeded","buildId":"2026.12.21-f477d98b115b-2026-12-28T20-47-34.432Z","at":1798491696664},"reported":true}
+### pending-activation.json
+{
+  "status": "passed",
+  "runId": "9aec5539-c125-4681-95d5-54f042757eb2",
+  "version": "2026.12.21"
+}
+
+### systemctl-shim-gateway.log.start-definition-before.json
+{"unit":"4d75fa4c24066ee45e8bbf22c2269a2c92340658a26cc1956059f3caafc8a78c","dotenv":"268d3b4c594378670f0be3d3583814af01966908dad866768bb73df8905682d2","serviceEnv":"e80ac61f994a178f3b2e66d3f87ea19cabb9253ddb79840fb36d3913f9ca2b84"}
+
+### systemctl-shim-gateway.log.start-definition-after.json
+{"unit":"4d75fa4c24066ee45e8bbf22c2269a2c92340658a26cc1956059f3caafc8a78c","dotenv":"268d3b4c594378670f0be3d3583814af01966908dad866768bb73df8905682d2","serviceEnv":"e80ac61f994a178f3b2e66d3f87ea19cabb9253ddb79840fb36d3913f9ca2b84"}
+
+### summary.json (selected)
+{
+ "status": "passed",
+ "baseline": {
+  "spec": "openclaw@2026.12.22",
+  "version": "2026.12.22"
+ },
+ "scenario": "base",
+ "candidate": {
+  "kind": "tarball",
+  "spec": "/tmp/openclaw-current.tgz",
+  "version": "2026.12.21"
+ },
+ "candidateInstallMode": "updater",
+ "updateRestartMode": "auto-auth",
+ "updateOutcome": "success",
+ "updateRestartSource": "candidate-to-future",
+ "restartRuntimeFixture": {
+  "method": "candidate-same-schema-runtime-fixture",
+  "sourceVersion": "2026.12.21",
+  "targetVersion": "2026.12.22-first-hop.0",
+  "sourceSha256": "71bd571c3dafcee4e9fbc5f5c7e1fb47cc91227136380844d8c53584b9b87746",
+  "targetSha256": "a1c082d79a6ffffee23a3e71d81b19932f614269ad4c2240a2f4dd30024d3a59",
+  "members": {
+   "sourceSha256": "d60d92f32f2a3da4df2a9dfe849af96a0e5b46c13c8101d180dc205b86f3692f",
+   "targetSha256": "13f467a9f9d488d84e30d17d82b3890c30bccfdd0ad18f4da2014be5e0f65973",
+   "changes": [
+    {
+     "path": "package.json",
+     "before": "5d05609f41ac6af8fc5f559775e41cf76fc74a67bfa4961d5ff05c256f61388b",
+     "after": "b038e9d2147140923365232e0d472c9f8b0a806b3819fe318b22ca44d044ac7e"
+    }
+   ]
+  },
+  "name": "@openclaw/codex"
+ },
+ "timings": {
+  "startupSeconds": 10,
+  "updateRestartSeconds": 66,
+  "idempotenceSeconds": null,
+  "idempotenceBudgetSeconds": null,
+  "healthzSeconds": 1,
+  "readyzSeconds": 1,
+  "statusSeconds": 2
+ }
+}
+
+### doctor.log schema lines
+Doctor: schema admission
+Doctor: database migrations
+Doctor: state schema
+Doctor: state schema
+Doctor: Agent memory schema
+Doctor: Runtime tool schemas
+│  override=inherit, effective=sqlite; observed=sqlite; schema=43,                                                                                                      │
+│  (mismatch unknown); schema=unknown, expected=43, pending=unknown;                                                                                                    │
+│  schema=50, expected=50, pending=0; connectivity=local; namespace=not                                                                                                 │
+│  schema=50, expected=50, pending=0; connectivity=local; namespace=not                                                                                                 │
+│  (mismatch unknown); schema=unknown, expected=unknown, pending=unknown;                                                                                               │
+│  (mismatch unknown); schema=unknown, expected=unknown, pending=unknown;                                                                                               │
+│  observed=unknown (mismatch unknown); schema=unknown, expected=unknown,                                                                                               │
+│  effective=sqlite; observed=sqlite; schema=2, expected=2, pending=0;                                                                                                  │
+│  schema=unversioned, expected=not applicable, pending=unknown;                                                                                                        │
+│  schema=unversioned, expected=not applicable, pending=unknown;                                                                                                        │
+│  effective=sqlite; observed=sqlite; schema=1, expected=1, pending=0;                                                                                                  │
